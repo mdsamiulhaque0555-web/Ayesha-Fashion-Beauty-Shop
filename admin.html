@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Ayesha Fashion &amp; Beauty Shop</title>
+  <style>
+    :root {
+      --primary: #6a0f49;
+      --primary-dark: #4c0934;
+      --accent: #f5b942;
+      --bg: #f4f2f6;
+      --card: #ffffff;
+      --text: #1f1a24;
+      --muted: #6b6372;
+      --border: #e5dfe8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    }
+
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .login-card h2 {
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 1.35rem;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .btn-accent { background: var(--accent); color: #1f1a24; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-light { background: #eee; color: var(--text); }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      position: sticky;
+      top: 56px;
+      z-index: 30;
+    }
+
+    .tab-btn {
+      background: #f5f2f7;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Alert Box */
+    .alert-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    /* Card & Form */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8f6fa;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-bad { background: #fee2e2; color: #991b1b; }
+
+    .search-bar {
+      width: 100%;
+      max-width: 320px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <h2>Admin Panel</h2>
+      <p>Ayesha Fashion &amp; Beauty Shop — Sign in to manage store</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label for="adminPin">Admin Password / PIN</label>
+          <input type="password" id="adminPin" placeholder="Default: 1234" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;">
+          Log In
+        </button>
+      </form>
+      <p style="margin-top:12px; font-size:0.76rem; color:var(--muted);">
+        Demo PIN is <b>1234</b> (Change it in Settings after login).
+      </p>
+    </div>
+  </div>
+
+  <!-- Admin App -->
+  <div id="adminApp" style="display:none;">
+    <header>
+      <h1>Ayesha Fashion &amp; Beauty Admin</h1>
+      <div class="header-btns">
+        <a href="index.html" class="btn btn-accent">View Store</a>
+        <button class="btn btn-light" onclick="logout()">Log out</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
+      <button class="tab-btn" onclick="switchTab('orders', this)">Orders</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">Products &amp; Stock</button>
+      <button class="tab-btn" onclick="switchTab('accounts', this)">Accounts / Due</button>
+      <button class="tab-btn" onclick="switchTab('settings', this)">Settings</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="section active">
+        <div id="lowStockAlert"></div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Today's Sales</div>
+            <div class="stat-val" id="statToday">৳0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Sales</div>
+            <div class="stat-val" id="statTotal">৳0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">New Orders</div>
+            <div class="stat-val" id="statOrders">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Est. Profit (20%)</div>
+            <div class="stat-val" id="statProfit">৳0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Stock Pieces</div>
+            <div class="stat-val" id="statStock">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Due</div>
+            <div class="stat-val" id="statDue">৳0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Purchases</div>
+            <div class="stat-val" id="statPurchases">৳15000</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Returns</div>
+            <div class="stat-val" id="statReturns">0</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Orders</h3>
+          <div class="table-wrap" id="recentOrdersBox"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="tab-orders" class="section">
+        <div class="panel">
+          <h3>Manage Orders</h3>
+          <input type="search" id="orderSearch" class="search-bar" placeholder="Search by Order ID, Name or Phone..." oninput="renderOrders()" />
+          <div class="table-wrap" id="ordersTableBox"></div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS & STOCK -->
+      <section id="tab-products" class="section">
+        <div class="panel">
+          <h3>Add New Product</h3>
+          <form onsubmit="addProduct(event)" class="form-grid">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="pName" required placeholder="e.g. Beauty Serum / Gold Jhumka" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="pCat">
+                <option value="Clothing">Clothing</option>
+                <option value="Beauty">Beauty</option>
+                <option value="Jewellery">Jewellery</option>
+                <option value="Bridal">Bridal</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Price (BDT ৳)</label>
+              <input type="number" id="pPrice" required min="1" placeholder="1200" />
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity</label>
+              <input type="number" id="pStock" required min="0" placeholder="10" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">+ Save Product</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Inventory / Stock List</h3>
+          <div class="table-wrap" id="productsTableBox"></div>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS / DUE -->
+      <section id="tab-accounts" class="section">
+        <div class="panel">
+          <h3>Add Due / Cash Entry</h3>
+          <form onsubmit="addDueEntry(event)" class="form-grid">
+            <div class="form-group">
+              <label>Party / Customer Name</label>
+              <input type="text" id="dName" required placeholder="Name" />
+            </div>
+            <div class="form-group">
+              <label>Amount (BDT ৳)</label>
+              <input type="number" id="dAmount" required min="1" placeholder="1500" />
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <select id="dType">
+                <option value="Due">Customer Due (বকেয়া)</option>
+                <option value="Paid">Payment Received (জমা)</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary">Save Entry</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Due &amp; Cash Ledger</h3>
+          <div class="table-wrap" id="dueTableBox"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="section">
+        <div class="panel">
+          <h3>Change Admin PIN</h3>
+          <form onsubmit="changePin(event)" class="form-grid">
+            <div class="form-group">
+              <label>New PIN</label>
+              <input type="password" id="newPin" required minlength="4" placeholder="Enter new PIN" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn btn-primary">Update PIN</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Supabase Connection Info</h3>
+          <p style="font-size:0.86rem; color:var(--muted); line-height:1.5;">
+            এই অ্যাডমিন প্যানেলটি আপনার ব্রাউজারের LocalStorage থেকে <code>index.html</code>-এর অর্ডারগুলো পড়ে।
+            পরবর্তীতে লাইভ ক্লাউড ডেটাবেসের জন্য আপনার <b>Supabase Project URL</b> ও <b>Anon Key</b> দিয়ে টেবিল কানেক্ট করতে পারবেন।
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const getPin = () => localStorage.getItem("afbs_admin_pin") || "1234";
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminPin").value.trim();
+      if (input === getPin()) {
+        sessionStorage.setItem("afbs_admin_logged", "1");
+        showApp();
+      } else {
+        alert("Wrong PIN! Try 1234.");
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("afbs_admin_logged");
+      location.reload();
+    }
+
+    function showApp() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("adminApp").style.display = "block";
+      renderAll();
+    }
+
+    if (sessionStorage.getItem("afbs_admin_logged") === "1") {
+      showApp();
+    }
+
+    const loadOrders = () => JSON.parse(localStorage.getItem("afbs_orders") || "[]");
+    const saveOrders = (arr) => localStorage.setItem("afbs_orders", JSON.stringify(arr));
+
+    const defaultProducts = [
+      { id: 1, name: "Royal Red Banarasi Katan Saree", cat: "Clothing", price: 3200, stock: 7 },
+      { id: 2, name: "Velvet Matte Lipstick & Beauty Duo", cat: "Beauty", price: 850, stock: 4 },
+      { id: 3, name: "Gold Plated Bridal Kundan Set", cat: "Bridal", price: 2450, stock: 3 },
+      { id: 4, name: "Pearl & Stone Jhumka Earrings", cat: "Jewellery", price: 650, stock: 12 }
+    ];
+
+    const loadProducts = () => JSON.parse(localStorage.getItem("afbs_admin_products") || JSON.stringify(defaultProducts));
+    const saveProducts = (arr) => localStorage.setItem("afbs_admin_products", JSON.stringify(arr));
+
+    const loadDues = () => JSON.parse(localStorage.getItem("afbs_dues") || '[{"id":1,"name":"Sample Party","amount":4700,"type":"Due","date":"Today"}]');
+    const saveDues = (arr) => localStorage.setItem("afbs_dues", JSON.stringify(arr));
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderAll() {
+      const orders = loadOrders();
+      const products = loadProducts();
+      const dues = loadDues();
+
+      const totalSales = orders.reduce((s, o) => s + Number(o.totalBDT || 0), 0);
+      const todayStr = new Date().toLocaleDateString();
+      const todaySales = orders
+        .filter(o => o.date === todayStr)
+        .reduce((s, o) => s + Number(o.totalBDT || 0), 0);
+      const totalStock = products.reduce((s, p) => s + Number(p.stock || 0), 0);
+      const totalDue = dues.reduce((s, d) => s + (d.type === "Due" ? Number(d.amount) : -Number(d.amount)), 0);
+      const returns = orders.filter(o => o.status === "Returned").length;
+
+      document.getElementById("statToday").textContent = "৳" + todaySales;
+      document.getElementById("statTotal").textContent = "৳" + totalSales;
+      document.getElementById("statOrders").textContent = orders.length;
+      document.getElementById("statProfit").textContent = "৳" + Math.round(totalSales * 0.2);
+      document.getElementById("statStock").textContent = totalStock;
+      document.getElementById("statDue").textContent = "৳" + Math.max(0, totalDue);
+      document.getElementById("statReturns").textContent = returns;
+
+      const lowItems = products.filter(p => Number(p.stock) <= 5);
+      document.getElementById("lowStockAlert").innerHTML = lowItems.length
+        ? `<div class="alert-box"><b>⚠️ Low Stock Alert:</b> ${lowItems.map(i => `${i.name} (${i.stock} left)`).join(", ")}</div>`
+        : "";
+
+      renderOrders();
+      renderProducts();
+      renderDues();
+    }
+
+    function renderOrders() {
+      const orders = loadOrders();
+      const q = (document.getElementById("orderSearch")?.value || "").toLowerCase();
+      const filtered = orders.filter(o =>
+        (o.id || "").toLowerCase().includes(q) ||
+        (o.name || "").toLowerCase().includes(q) ||
+        (o.phone || "").toLowerCase().includes(q)
+      );
+
+      const makeTable = (list) => {
+        if (!list.length) return `<p style="color:var(--muted); font-size:0.86rem;">No orders found.</p>`;
+        return `
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(o => `
+                <tr>
+                  <td><b>${o.id}</b></td>
+                  <td>${o.name}</td>
+                  <td>${o.phone}</td>
+                  <td>৳${o.totalBDT}</td>
+                  <td>
+                    <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border);">
+                      ${["Order Received (Processing)", "Shipped", "Delivered", "Returned", "Cancelled"].map(st =>
+                        `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+                      ).join("")}
+                    </select>
+                  </td>
+                  <td>
+                    <button class="btn btn-light" onclick="printInvoice('${o.id}')">🖨️ Invoice</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      };
+
+      document.getElementById("ordersTableBox").innerHTML = makeTable(filtered);
+      document.getElementById("recentOrdersBox").innerHTML = makeTable(orders.slice(0, 5));
+    }
+
+    function updateOrderStatus(id, status) {
+      const orders = loadOrders();
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx > -1) {
+        orders[idx].status = status;
+        saveOrders(orders);
+        renderAll();
+      }
+    }
+
+    function printInvoice(id) {
+      const o = loadOrders().find(x => x.id === id);
+      if (!o) return;
+      const w = window.open("", "_blank", "width=420,height=520");
+      w.document.write(`
+        <html><head><title>Invoice ${o.id}</title></head>
+        <body style="font-family:sans-serif; padding:20px;">
+          <h2 style="color:#6a0f49; margin:0;">Ayesha Fashion &amp; Beauty Shop</h2>
+          <p style="font-size:12px; color:#555;">Invoice / Memo</p><hr/>
+          <p><b>Order ID:</b> ${o.id}</p>
+          <p><b>Date:</b> ${o.date}</p>
+          <p><b>Customer:</b> ${o.name}</p>
+          <p><b>Phone:</b> ${o.phone}</p>
+          <p><b>Address:</b> ${o.addr}</p>
+          <p><b>Payment:</b> ${o.payment}</p>
+          <h3>Total: ৳${o.totalBDT}</h3>
+          <p><b>Status:</b> ${o.status}</p>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const products = loadProducts();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById("pName").value.trim(),
+        cat: document.getElementById("pCat").value,
+        price: Number(document.getElementById("pPrice").value),
+        stock: Number(document.getElementById("pStock").value)
+      });
+      saveProducts(products);
+      e.target.reset();
+      renderAll();
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Delete this product?")) return;
+      saveProducts(loadProducts().filter(p => p.id !== id));
+      renderAll();
+    }
+
+    function renderProducts() {
+      const products = loadProducts();
+      document.getElementById("productsTableBox").innerHTML = products.length ? `
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${products.map(p => `
+              <tr>
+                <td><b>${p.name}</b></td>
+                <td>${p.cat}</td>
+                <td>৳${p.price}</td>
+                <td>
+                  <span class="badge ${p.stock <= 5 ? 'b-bad' : 'b-ok'}">${p.stock} pcs</span>
+                </td>
+                <td>
+                  <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Delete</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<p style="color:var(--muted);">No products added.</p>`;
+    }
+
+    function addDueEntry(e) {
+      e.preventDefault();
+      const dues = loadDues();
+      dues.unshift({
+        id: Date.now(),
+        name: document.getElementById("dName").value.trim(),
+        amount: Number(document.getElementById("dAmount").value),
+        type: document.getElementById("dType").value,
+        date: new Date().toLocaleDateString()
+      });
+      saveDues(dues);
+      e.target.reset();
+      renderAll();
+    }
+
+    function renderDues() {
+      const dues = loadDues();
+      document.getElementById("dueTableBox").innerHTML = dues.length ? `
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Party</th>
+              <th>Type</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${dues.map(d => `
+              <tr>
+                <td>${d.date}</td>
+                <td>${d.name}</td>
+                <td><span class="badge ${d.type === 'Due' ? 'b-warn' : 'b-ok'}">${d.type}</span></td>
+                <td><b>৳${d.amount}</b></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<p style="color:var(--muted);">No entries yet.</p>`;
+    }
+
+    function changePin(e) {
+      e.preventDefault();
+      const np = document.getElementById("newPin").value.trim();
+      localStorage.setItem("afbs_admin_pin", np);
+      alert("Admin PIN updated!");
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
