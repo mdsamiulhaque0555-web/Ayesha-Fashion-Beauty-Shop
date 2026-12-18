@@ -569,19 +569,10 @@
       const now = new Date();
       return orders.filter(o => {
         const dt = parseOrderDate(o);
-        if (period === "today") {
-          return dt.toDateString() === now.toDateString();
-        }
-        if (period === "weekly") {
-          const diffDays = (now - dt) / (1000 * 60 * 60 * 24);
-          return diffDays <= 7;
-        }
-        if (period === "monthly") {
-          return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
-        }
-        if (period === "yearly") {
-          return dt.getFullYear() === now.getFullYear();
-        }
+        if (period === "today") return dt.toDateString() === now.toDateString();
+        if (period === "weekly") return (now - dt) / (1000 * 60 * 60 * 24) <= 7;
+        if (period === "monthly") return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
+        if (period === "yearly") return dt.getFullYear() === now.getFullYear();
         return true;
       });
     }
@@ -626,24 +617,19 @@
 
       document.getElementById("kpiTodaySales").textContent = "৳" + m.todaySales;
       document.getElementById("kpiTodayOrders").textContent = `${m.todayList.length} orders today`;
-
       document.getElementById("kpiWeeklySales").textContent = "৳" + m.weeklySales;
       document.getElementById("kpiWeeklyProfit").textContent = `Est. Profit: ৳${Math.round(m.weeklySales * 0.2)}`;
-
       document.getElementById("kpiMonthlySales").textContent = "৳" + m.monthlySales;
       document.getElementById("kpiMonthlyOrders").textContent = `${m.monthlyList.length} orders this month`;
-
       document.getElementById("kpiYearlySales").textContent = "৳" + m.yearlySales;
       document.getElementById("kpiYearlyProfit").textContent = `Est. Profit: ৳${Math.round(m.yearlySales * 0.2)}`;
 
       const lowItems = m.products.filter(p => Number(p.stock) <= 5);
       document.getElementById("kpiStockQty").textContent = m.stockQty;
       document.getElementById("kpiLowStockSub").textContent = `${lowItems.length} low-stock items`;
-
       document.getElementById("kpiStockCost").textContent = "৳" + m.stockCost;
       document.getElementById("kpiStockSell").textContent = "৳" + m.stockSell;
       document.getElementById("kpiStockMargin").textContent = `Margin: ৳${Math.max(0, m.stockSell - m.stockCost)}`;
-
       document.getElementById("kpiNetDue").textContent = "৳" + m.netDue;
       document.getElementById("kpiPaidSub").textContent = `Paid In: ৳${m.paidSum}`;
 
