@@ -17,23 +17,13 @@
       --success: #16a34a;
       --danger: #dc2626;
       --warn: #d97706;
-      --radius: 12px;
+      --info: #2563eb;
+      --radius: 14px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    /* Login Screen */
     .login-wrap {
       min-height: 100vh;
       display: flex;
@@ -42,7 +32,6 @@
       padding: 16px;
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     }
-
     .login-card {
       background: #fff;
       width: 100%;
@@ -51,20 +40,9 @@
       border-radius: 16px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
+    .login-card h2 { color: var(--primary); margin-bottom: 4px; font-size: 1.35rem; }
+    .login-card p { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
 
-    .login-card h2 {
-      color: var(--primary);
-      margin-bottom: 4px;
-      font-size: 1.35rem;
-    }
-
-    .login-card p {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 16px;
-    }
-
-    /* Top Header */
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
@@ -77,16 +55,8 @@
       z-index: 40;
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
     }
-
-    header h1 {
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
-
-    .header-btns {
-      display: flex;
-      gap: 8px;
-    }
+    header h1 { font-size: 1.05rem; color: var(--accent); }
+    .header-btns { display: flex; gap: 8px; }
 
     .btn {
       border: none;
@@ -100,13 +70,12 @@
       gap: 5px;
       text-decoration: none;
     }
-
     .btn-accent { background: var(--accent); color: #1f1a24; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-light { background: #eee; color: var(--text); }
+    .btn-success { background: var(--success); color: #fff; }
 
-    /* Nav Tabs */
     .nav-tabs {
       background: #fff;
       border-bottom: 1px solid var(--border);
@@ -118,7 +87,6 @@
       top: 56px;
       z-index: 30;
     }
-
     .tab-btn {
       background: #f5f2f7;
       color: var(--text);
@@ -130,55 +98,38 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Main Content */
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
+    main { max-width: 1180px; margin: 0 auto; padding: 16px; }
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Stats Grid */
-    .stats-grid {
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
+    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
 
-    @media (min-width: 720px) {
-      .stats-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .stat-card {
+    .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: var(--radius);
       padding: 14px;
     }
+    .kpi-card.gold { border-left-color: var(--accent); }
+    .kpi-card.green { border-left-color: var(--success); }
+    .kpi-card.red { border-left-color: var(--danger); }
+    .kpi-card.blue { border-left-color: var(--info); }
 
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .kpi-sub { font-size: 0.75rem; color: var(--muted); }
 
-    .stat-val {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    /* Alert Box */
     .alert-box {
       background: #fef2f2;
       border: 1px solid #fecaca;
@@ -189,7 +140,6 @@
       margin-bottom: 16px;
     }
 
-    /* Card & Form */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -197,32 +147,48 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-
-    .panel h3 {
-      font-size: 1rem;
-      margin-bottom: 12px;
-      color: var(--primary);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 12px;
     }
+    .panel h3 { font-size: 1rem; color: var(--primary); }
 
-    @media (min-width: 680px) {
-      .form-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .form-group label {
-      display: block;
+    .period-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .period-btn {
+      background: #f5f2f7;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 4px;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .period-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .form-group input,
-    .form-group select {
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 720px) { .summary-strip { grid-template-columns: repeat(4, 1fr); } }
+    .mini-box {
+      background: #faf8fc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .mini-box span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .mini-box strong { font-size: 1.08rem; color: var(--primary); }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 680px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid var(--border);
@@ -230,37 +196,12 @@
       font-size: 0.88rem;
     }
 
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #f8f6fa; color: var(--muted); font-weight: 700; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f8f6fa;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
     .b-ok { background: #dcfce7; color: #166534; }
     .b-warn { background: #fef3c7; color: #92400e; }
     .b-bad { background: #fee2e2; color: #991b1b; }
@@ -274,11 +215,15 @@
       margin-bottom: 12px;
       font-size: 0.86rem;
     }
+
+    .bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 90px; gap: 10px; align-items: center; font-size: 0.82rem; }
+    .bar-track { height: 12px; background: #eee8f2; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
   </style>
 </head>
 <body>
 
-  <!-- Login Screen -->
   <div id="loginScreen" class="login-wrap">
     <div class="login-card">
       <h2>Admin Panel</h2>
@@ -298,7 +243,6 @@
     </div>
   </div>
 
-  <!-- Admin App -->
   <div id="adminApp" style="display:none;">
     <header>
       <h1>Ayesha Fashion &amp; Beauty Admin</h1>
@@ -309,72 +253,120 @@
     </header>
 
     <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
-      <button class="tab-btn" onclick="switchTab('orders', this)">Orders</button>
-      <button class="tab-btn" onclick="switchTab('products', this)">Products &amp; Stock</button>
+      <button class="tab-btn active" onclick="switchTab('dashboard', this)">KPI &amp; Dashboard</button>
+      <button class="tab-btn" onclick="switchTab('reports', this)">Reports (W/M/Y)</button>
+      <button class="tab-btn" onclick="switchTab('orders', this)">Orders &amp; Invoices</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">Inventory &amp; Stock</button>
       <button class="tab-btn" onclick="switchTab('accounts', this)">Accounts / Due</button>
+      <button class="tab-btn" onclick="switchTab('closing', this)">Daily Closing</button>
       <button class="tab-btn" onclick="switchTab('settings', this)">Settings</button>
     </nav>
 
     <main>
-      <!-- DASHBOARD -->
       <section id="tab-dashboard" class="section active">
         <div id="lowStockAlert"></div>
 
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Today's Sales</div>
-            <div class="stat-val" id="statToday">৳0</div>
+        <div class="kpi-grid">
+          <div class="kpi-card gold">
+            <div class="kpi-top"><span class="kpi-label">TODAY'S SALES</span><span>💰</span></div>
+            <div class="kpi-val" id="kpiTodaySales">৳0</div>
+            <div class="kpi-sub" id="kpiTodayOrders">0 orders today</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Total Sales</div>
-            <div class="stat-val" id="statTotal">৳0</div>
+          <div class="kpi-card green">
+            <div class="kpi-top"><span class="kpi-label">WEEKLY SALES (7D)</span><span>📅</span></div>
+            <div class="kpi-val" id="kpiWeeklySales">৳0</div>
+            <div class="kpi-sub" id="kpiWeeklyProfit">Est. Profit: ৳0</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">New Orders</div>
-            <div class="stat-val" id="statOrders">0</div>
+          <div class="kpi-card blue">
+            <div class="kpi-top"><span class="kpi-label">MONTHLY SALES</span><span>🗓️</span></div>
+            <div class="kpi-val" id="kpiMonthlySales">৳0</div>
+            <div class="kpi-sub" id="kpiMonthlyOrders">0 orders this month</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Est. Profit (20%)</div>
-            <div class="stat-val" id="statProfit">৳0</div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">YEARLY SALES</span><span>📈</span></div>
+            <div class="kpi-val" id="kpiYearlySales">৳0</div>
+            <div class="kpi-sub" id="kpiYearlyProfit">Est. Profit: ৳0</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Total Stock Pieces</div>
-            <div class="stat-val" id="statStock">0</div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">TOTAL STOCK PIECES</span><span>📦</span></div>
+            <div class="kpi-val" id="kpiStockQty">0</div>
+            <div class="kpi-sub" id="kpiLowStockSub">0 low-stock items</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Total Due</div>
-            <div class="stat-val" id="statDue">৳0</div>
+          <div class="kpi-card gold">
+            <div class="kpi-top"><span class="kpi-label">STOCK VALUE (COST)</span><span>🏷️</span></div>
+            <div class="kpi-val" id="kpiStockCost">৳0</div>
+            <div class="kpi-sub">Inventory purchase value</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Purchases</div>
-            <div class="stat-val" id="statPurchases">৳15000</div>
+          <div class="kpi-card green">
+            <div class="kpi-top"><span class="kpi-label">STOCK VALUE (RETAIL)</span><span>🛍️</span></div>
+            <div class="kpi-val" id="kpiStockSell">৳0</div>
+            <div class="kpi-sub" id="kpiStockMargin">Margin: ৳0</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-label">Returns</div>
-            <div class="stat-val" id="statReturns">0</div>
+          <div class="kpi-card red">
+            <div class="kpi-top"><span class="kpi-label">NET CUSTOMER DUE</span><span>⏳</span></div>
+            <div class="kpi-val" id="kpiNetDue">৳0</div>
+            <div class="kpi-sub" id="kpiPaidSub">Paid In: ৳0</div>
           </div>
         </div>
 
         <div class="panel">
-          <h3>Recent Orders</h3>
+          <div class="panel-head">
+            <h3>Period Snapshot (Weekly / Monthly / Yearly)</h3>
+            <button class="btn btn-light" onclick="switchTabByName('reports')">Full Reports →</button>
+          </div>
+          <div class="table-wrap" id="dashPeriodTable"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Recent Orders &amp; Invoices</h3>
           <div class="table-wrap" id="recentOrdersBox"></div>
         </div>
       </section>
 
-      <!-- ORDERS -->
+      <section id="tab-reports" class="section">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Sales &amp; Profit Reports</h3>
+            <div class="period-pills">
+              <button class="period-btn active" data-period="weekly" onclick="setReportPeriod('weekly', this)">Weekly</button>
+              <button class="period-btn" data-period="monthly" onclick="setReportPeriod('monthly', this)">Monthly</button>
+              <button class="period-btn" data-period="yearly" onclick="setReportPeriod('yearly', this)">Yearly</button>
+              <button class="btn btn-light" onclick="printPeriodReport()">🖨️ Print Report</button>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div class="mini-box"><span>Period Sales</span><strong id="repSales">৳0</strong></div>
+            <div class="mini-box"><span>Orders Count</span><strong id="repOrders">0</strong></div>
+            <div class="mini-box"><span>Est. Profit (20%)</span><strong id="repProfit">৳0</strong></div>
+            <div class="mini-box"><span>Avg. Order Value</span><strong id="repAvg">৳0</strong></div>
+          </div>
+
+          <div class="bar-list" id="repBreakdownBars"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Yearly Monthly-Breakdown Ledger</h3>
+          <div class="table-wrap" id="yearlyLedgerBox"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Filtered Orders in Selected Period</h3>
+          <div class="table-wrap" id="repOrdersBox"></div>
+        </div>
+      </section>
+
       <section id="tab-orders" class="section">
         <div class="panel">
-          <h3>Manage Orders</h3>
+          <h3>Manage Orders &amp; Print Invoices</h3>
           <input type="search" id="orderSearch" class="search-bar" placeholder="Search by Order ID, Name or Phone..." oninput="renderOrders()" />
           <div class="table-wrap" id="ordersTableBox"></div>
         </div>
       </section>
 
-      <!-- PRODUCTS & STOCK -->
       <section id="tab-products" class="section">
         <div class="panel">
-          <h3>Add New Product</h3>
+          <h3>Add / Stock New Product</h3>
           <form onsubmit="addProduct(event)" class="form-grid">
             <div class="form-group">
               <label>Product Name</label>
@@ -391,26 +383,35 @@
               </select>
             </div>
             <div class="form-group">
-              <label>Price (BDT ৳)</label>
+              <label>Cost Price (BDT ৳)</label>
+              <input type="number" id="pCost" required min="0" placeholder="800" />
+            </div>
+            <div class="form-group">
+              <label>Sell Price (BDT ৳)</label>
               <input type="number" id="pPrice" required min="1" placeholder="1200" />
             </div>
             <div class="form-group">
               <label>Stock Quantity</label>
               <input type="number" id="pStock" required min="0" placeholder="10" />
             </div>
-            <div style="grid-column: 1 / -1;">
+            <div style="display:flex; align-items:flex-end;">
               <button type="submit" class="btn btn-primary">+ Save Product</button>
             </div>
           </form>
         </div>
 
         <div class="panel">
-          <h3>Inventory / Stock List</h3>
+          <h3>Business Inventory &amp; Stock Valuation</h3>
+          <div class="summary-strip">
+            <div class="mini-box"><span>Total Pieces</span><strong id="invPieces">0</strong></div>
+            <div class="mini-box"><span>Total Cost Value</span><strong id="invCost">৳0</strong></div>
+            <div class="mini-box"><span>Total Retail Value</span><strong id="invSell">৳0</strong></div>
+            <div class="mini-box"><span>Potential Margin</span><strong id="invMargin">৳0</strong></div>
+          </div>
           <div class="table-wrap" id="productsTableBox"></div>
         </div>
       </section>
 
-      <!-- ACCOUNTS / DUE -->
       <section id="tab-accounts" class="section">
         <div class="panel">
           <h3>Add Due / Cash Entry</h3>
@@ -442,7 +443,37 @@
         </div>
       </section>
 
-      <!-- SETTINGS -->
+      <section id="tab-closing" class="section">
+        <div class="panel">
+          <h3>Daily Closing (Day Close)</h3>
+          <div class="summary-strip">
+            <div class="mini-box"><span>Today's Sales</span><strong id="dcSales">৳0</strong></div>
+            <div class="mini-box"><span>Cash / Paid In</span><strong id="dcPaid">৳0</strong></div>
+            <div class="mini-box"><span>Net Due</span><strong id="dcDue">৳0</strong></div>
+            <div class="mini-box"><span>Stock Value (Cost)</span><strong id="dcStockVal">৳0</strong></div>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label>Opening Cash (৳)</label>
+              <input type="number" id="dcOpening" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label>Closing Note</label>
+              <input type="text" id="dcNote" placeholder="e.g. Evening shift closed" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="saveDailyClosing()">🔒 Close Day &amp; Save Report</button>
+            <button class="btn btn-light" onclick="printClosingReport()">🖨️ Print Day Close</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Saved Daily Closing History</h3>
+          <div class="table-wrap" id="closingHistoryBox"></div>
+        </div>
+      </section>
+
       <section id="tab-settings" class="section">
         <div class="panel">
           <h3>Change Admin PIN</h3>
@@ -458,10 +489,9 @@
         </div>
 
         <div class="panel">
-          <h3>Supabase Connection Info</h3>
+          <h3>LocalStorage &amp; Supabase Info</h3>
           <p style="font-size:0.86rem; color:var(--muted); line-height:1.5;">
-            এই অ্যাডমিন প্যানেলটি আপনার ব্রাউজারের LocalStorage থেকে <code>index.html</code>-এর অর্ডারগুলো পড়ে।
-            পরবর্তীতে লাইভ ক্লাউড ডেটাবেসের জন্য আপনার <b>Supabase Project URL</b> ও <b>Anon Key</b> দিয়ে টেবিল কানেক্ট করতে পারবেন।
+            বর্তমানে অর্ডার, ইনভেন্টরি, বকেয়া, Weekly/Monthly/Yearly রিপোর্ট ও Daily Closing আপনার ব্রাউজারের <code>localStorage</code>-এ সংরক্ষিত থাকে। একাধিক ডিভাইসে সিংক করতে চাইলে পরবর্তীতে Supabase যুক্ত করতে পারবেন।
           </p>
         </div>
       </section>
@@ -469,6 +499,7 @@
   </div>
 
   <script>
+    let activePeriod = "weekly";
     const getPin = () => localStorage.getItem("afbs_admin_pin") || "1234";
 
     function handleLogin(e) {
@@ -501,55 +532,242 @@
     const saveOrders = (arr) => localStorage.setItem("afbs_orders", JSON.stringify(arr));
 
     const defaultProducts = [
-      { id: 1, name: "Royal Red Banarasi Katan Saree", cat: "Clothing", price: 3200, stock: 7 },
-      { id: 2, name: "Velvet Matte Lipstick & Beauty Duo", cat: "Beauty", price: 850, stock: 4 },
-      { id: 3, name: "Gold Plated Bridal Kundan Set", cat: "Bridal", price: 2450, stock: 3 },
-      { id: 4, name: "Pearl & Stone Jhumka Earrings", cat: "Jewellery", price: 650, stock: 12 }
+      { id: 1, name: "Royal Red Banarasi Katan Saree", cat: "Clothing", cost: 2200, price: 3200, stock: 7 },
+      { id: 2, name: "Velvet Matte Lipstick & Beauty Duo", cat: "Beauty", cost: 550, price: 850, stock: 4 },
+      { id: 3, name: "Gold Plated Bridal Kundan Set", cat: "Bridal", cost: 1650, price: 2450, stock: 3 },
+      { id: 4, name: "Pearl & Stone Jhumka Earrings", cat: "Jewellery", cost: 400, price: 650, stock: 12 }
     ];
-
     const loadProducts = () => JSON.parse(localStorage.getItem("afbs_admin_products") || JSON.stringify(defaultProducts));
     const saveProducts = (arr) => localStorage.setItem("afbs_admin_products", JSON.stringify(arr));
 
     const loadDues = () => JSON.parse(localStorage.getItem("afbs_dues") || '[{"id":1,"name":"Sample Party","amount":4700,"type":"Due","date":"Today"}]');
     const saveDues = (arr) => localStorage.setItem("afbs_dues", JSON.stringify(arr));
 
+    const loadClosings = () => JSON.parse(localStorage.getItem("afbs_day_closings") || "[]");
+    const saveClosings = (arr) => localStorage.setItem("afbs_day_closings", JSON.stringify(arr));
+
     function switchTab(id, btn) {
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("tab-" + id).classList.add("active");
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
     }
 
-    function renderAll() {
+    function switchTabByName(id) {
+      const idx = ["dashboard", "reports", "orders", "products", "accounts", "closing", "settings"].indexOf(id);
+      const btns = document.querySelectorAll(".tab-btn");
+      switchTab(id, btns[idx]);
+    }
+
+    function parseOrderDate(o) {
+      if (o.ts) return new Date(o.ts);
+      const d = new Date(o.date);
+      return isNaN(d.getTime()) ? new Date() : d;
+    }
+
+    function filterOrdersByPeriod(orders, period) {
+      const now = new Date();
+      return orders.filter(o => {
+        const dt = parseOrderDate(o);
+        if (period === "today") {
+          return dt.toDateString() === now.toDateString();
+        }
+        if (period === "weekly") {
+          const diffDays = (now - dt) / (1000 * 60 * 60 * 24);
+          return diffDays <= 7;
+        }
+        if (period === "monthly") {
+          return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
+        }
+        if (period === "yearly") {
+          return dt.getFullYear() === now.getFullYear();
+        }
+        return true;
+      });
+    }
+
+    function sumSales(list) {
+      return list.reduce((s, o) => s + Number(o.totalBDT || 0), 0);
+    }
+
+    function getMetrics() {
       const orders = loadOrders();
       const products = loadProducts();
       const dues = loadDues();
 
-      const totalSales = orders.reduce((s, o) => s + Number(o.totalBDT || 0), 0);
-      const todayStr = new Date().toLocaleDateString();
-      const todaySales = orders
-        .filter(o => o.date === todayStr)
-        .reduce((s, o) => s + Number(o.totalBDT || 0), 0);
-      const totalStock = products.reduce((s, p) => s + Number(p.stock || 0), 0);
-      const totalDue = dues.reduce((s, d) => s + (d.type === "Due" ? Number(d.amount) : -Number(d.amount)), 0);
-      const returns = orders.filter(o => o.status === "Returned").length;
+      const todayList = filterOrdersByPeriod(orders, "today");
+      const weeklyList = filterOrdersByPeriod(orders, "weekly");
+      const monthlyList = filterOrdersByPeriod(orders, "monthly");
+      const yearlyList = filterOrdersByPeriod(orders, "yearly");
 
-      document.getElementById("statToday").textContent = "৳" + todaySales;
-      document.getElementById("statTotal").textContent = "৳" + totalSales;
-      document.getElementById("statOrders").textContent = orders.length;
-      document.getElementById("statProfit").textContent = "৳" + Math.round(totalSales * 0.2);
-      document.getElementById("statStock").textContent = totalStock;
-      document.getElementById("statDue").textContent = "৳" + Math.max(0, totalDue);
-      document.getElementById("statReturns").textContent = returns;
+      const todaySales = sumSales(todayList);
+      const weeklySales = sumSales(weeklyList);
+      const monthlySales = sumSales(monthlyList);
+      const yearlySales = sumSales(yearlyList);
 
-      const lowItems = products.filter(p => Number(p.stock) <= 5);
+      const stockQty = products.reduce((s, p) => s + Number(p.stock || 0), 0);
+      const stockCost = products.reduce((s, p) => s + Number(p.cost || 0) * Number(p.stock || 0), 0);
+      const stockSell = products.reduce((s, p) => s + Number(p.price || 0) * Number(p.stock || 0), 0);
+
+      const dueSum = dues.reduce((s, d) => s + (d.type === "Due" ? Number(d.amount) : 0), 0);
+      const paidSum = dues.reduce((s, d) => s + (d.type === "Paid" ? Number(d.amount) : 0), 0);
+      const netDue = Math.max(0, dueSum - paidSum);
+
+      return {
+        orders, products, dues,
+        todayList, weeklyList, monthlyList, yearlyList,
+        todaySales, weeklySales, monthlySales, yearlySales,
+        stockQty, stockCost, stockSell, paidSum, netDue
+      };
+    }
+
+    function renderAll() {
+      const m = getMetrics();
+
+      document.getElementById("kpiTodaySales").textContent = "৳" + m.todaySales;
+      document.getElementById("kpiTodayOrders").textContent = `${m.todayList.length} orders today`;
+
+      document.getElementById("kpiWeeklySales").textContent = "৳" + m.weeklySales;
+      document.getElementById("kpiWeeklyProfit").textContent = `Est. Profit: ৳${Math.round(m.weeklySales * 0.2)}`;
+
+      document.getElementById("kpiMonthlySales").textContent = "৳" + m.monthlySales;
+      document.getElementById("kpiMonthlyOrders").textContent = `${m.monthlyList.length} orders this month`;
+
+      document.getElementById("kpiYearlySales").textContent = "৳" + m.yearlySales;
+      document.getElementById("kpiYearlyProfit").textContent = `Est. Profit: ৳${Math.round(m.yearlySales * 0.2)}`;
+
+      const lowItems = m.products.filter(p => Number(p.stock) <= 5);
+      document.getElementById("kpiStockQty").textContent = m.stockQty;
+      document.getElementById("kpiLowStockSub").textContent = `${lowItems.length} low-stock items`;
+
+      document.getElementById("kpiStockCost").textContent = "৳" + m.stockCost;
+      document.getElementById("kpiStockSell").textContent = "৳" + m.stockSell;
+      document.getElementById("kpiStockMargin").textContent = `Margin: ৳${Math.max(0, m.stockSell - m.stockCost)}`;
+
+      document.getElementById("kpiNetDue").textContent = "৳" + m.netDue;
+      document.getElementById("kpiPaidSub").textContent = `Paid In: ৳${m.paidSum}`;
+
+      document.getElementById("invPieces").textContent = m.stockQty;
+      document.getElementById("invCost").textContent = "৳" + m.stockCost;
+      document.getElementById("invSell").textContent = "৳" + m.stockSell;
+      document.getElementById("invMargin").textContent = "৳" + Math.max(0, m.stockSell - m.stockCost);
+
+      document.getElementById("dcSales").textContent = "৳" + m.todaySales;
+      document.getElementById("dcPaid").textContent = "৳" + m.paidSum;
+      document.getElementById("dcDue").textContent = "৳" + m.netDue;
+      document.getElementById("dcStockVal").textContent = "৳" + m.stockCost;
+
       document.getElementById("lowStockAlert").innerHTML = lowItems.length
         ? `<div class="alert-box"><b>⚠️ Low Stock Alert:</b> ${lowItems.map(i => `${i.name} (${i.stock} left)`).join(", ")}</div>`
         : "";
 
+      renderDashPeriodTable(m);
+      renderReports(m);
       renderOrders();
       renderProducts();
       renderDues();
+      renderClosingHistory();
+    }
+
+    function renderDashPeriodTable(m) {
+      const rows = [
+        { label: "Weekly (Last 7 Days)", list: m.weeklyList, sales: m.weeklySales },
+        { label: "Monthly (Current Month)", list: m.monthlyList, sales: m.monthlySales },
+        { label: "Yearly (Current Year)", list: m.yearlyList, sales: m.yearlySales }
+      ];
+      document.getElementById("dashPeriodTable").innerHTML = `
+        <table>
+          <thead><tr><th>Period</th><th>Orders</th><th>Sales</th><th>Est. Profit (20%)</th><th>Avg. Order</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><b>${r.label}</b></td>
+                <td>${r.list.length}</td>
+                <td><b>৳${r.sales}</b></td>
+                <td>৳${Math.round(r.sales * 0.2)}</td>
+                <td>৳${r.list.length ? Math.round(r.sales / r.list.length) : 0}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function setReportPeriod(period, btn) {
+      activePeriod = period;
+      document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderReports(getMetrics());
+    }
+
+    function renderReports(m) {
+      const list = filterOrdersByPeriod(m.orders, activePeriod);
+      const sales = sumSales(list);
+      const profit = Math.round(sales * 0.2);
+      const avg = list.length ? Math.round(sales / list.length) : 0;
+
+      document.getElementById("repSales").textContent = "৳" + sales;
+      document.getElementById("repOrders").textContent = list.length;
+      document.getElementById("repProfit").textContent = "৳" + profit;
+      document.getElementById("repAvg").textContent = "৳" + avg;
+
+      const byStatus = ["Order Received (Processing)", "Shipped", "Delivered", "Returned", "Cancelled"].map(st => ({
+        label: st.split(" ")[0],
+        val: sumSales(list.filter(o => o.status === st))
+      }));
+      const maxVal = Math.max(1, ...byStatus.map(x => x.val));
+      document.getElementById("repBreakdownBars").innerHTML = byStatus.map(x => `
+        <div class="bar-row">
+          <span>${x.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxVal) * 100)}%"></div></div>
+          <b>৳${x.val}</b>
+        </div>
+      `).join("");
+
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      const nowYear = new Date().getFullYear();
+      document.getElementById("yearlyLedgerBox").innerHTML = `
+        <table>
+          <thead><tr><th>Month (${nowYear})</th><th>Orders</th><th>Sales</th><th>Est. Profit (20%)</th></tr></thead>
+          <tbody>
+            ${months.map((mn, idx) => {
+              const ml = m.orders.filter(o => {
+                const d = parseOrderDate(o);
+                return d.getFullYear() === nowYear && d.getMonth() === idx;
+              });
+              const ms = sumSales(ml);
+              return `<tr><td><b>${mn}</b></td><td>${ml.length}</td><td>৳${ms}</td><td>৳${Math.round(ms * 0.2)}</td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("repOrdersBox").innerHTML = list.length ? `
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            ${list.map(o => `<tr><td><b>${o.id}</b></td><td>${o.date}</td><td>${o.name}</td><td>৳${o.totalBDT}</td><td>${o.status}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      ` : `<p style="color:var(--muted);">No orders in this ${activePeriod} range.</p>`;
+    }
+
+    function printPeriodReport() {
+      const m = getMetrics();
+      const list = filterOrdersByPeriod(m.orders, activePeriod);
+      const sales = sumSales(list);
+      const w = window.open("", "_blank", "width=480,height=600");
+      w.document.write(`
+        <html><body style="font-family:sans-serif;padding:20px;">
+          <h2 style="color:#6a0f49;">Ayesha Fashion &amp; Beauty Shop</h2>
+          <p><b>${activePeriod.toUpperCase()} REPORT</b> — ${new Date().toLocaleDateString()}</p><hr/>
+          <p><b>Orders:</b> ${list.length}</p>
+          <p><b>Total Sales:</b> ৳${sales}</p>
+          <p><b>Est. Profit (20%):</b> ৳${Math.round(sales * 0.2)}</p>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      w.document.close();
     }
 
     function renderOrders() {
@@ -566,14 +784,7 @@
         return `
           <table>
             <thead>
-              <tr>
-                <th>Order ID</th>
-                <th>Customer</th>
-                <th>Phone</th>
-                <th>Total</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
+              <tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th><th>Invoice</th></tr>
             </thead>
             <tbody>
               ${list.map(o => `
@@ -589,9 +800,7 @@
                       ).join("")}
                     </select>
                   </td>
-                  <td>
-                    <button class="btn btn-light" onclick="printInvoice('${o.id}')">🖨️ Invoice</button>
-                  </td>
+                  <td><button class="btn btn-light" onclick="printInvoice('${o.id}')">🖨️ Invoice</button></td>
                 </tr>
               `).join("")}
             </tbody>
@@ -616,12 +825,11 @@
     function printInvoice(id) {
       const o = loadOrders().find(x => x.id === id);
       if (!o) return;
-      const w = window.open("", "_blank", "width=420,height=520");
+      const w = window.open("", "_blank", "width=420,height=560");
       w.document.write(`
-        <html><head><title>Invoice ${o.id}</title></head>
-        <body style="font-family:sans-serif; padding:20px;">
+        <html><body style="font-family:sans-serif; padding:20px;">
           <h2 style="color:#6a0f49; margin:0;">Ayesha Fashion &amp; Beauty Shop</h2>
-          <p style="font-size:12px; color:#555;">Invoice / Memo</p><hr/>
+          <p style="font-size:12px; color:#555;">Customer Invoice / Memo</p><hr/>
           <p><b>Order ID:</b> ${o.id}</p>
           <p><b>Date:</b> ${o.date}</p>
           <p><b>Customer:</b> ${o.name}</p>
@@ -643,6 +851,7 @@
         id: Date.now(),
         name: document.getElementById("pName").value.trim(),
         cat: document.getElementById("pCat").value,
+        cost: Number(document.getElementById("pCost").value),
         price: Number(document.getElementById("pPrice").value),
         stock: Number(document.getElementById("pStock").value)
       });
@@ -662,28 +871,23 @@
       document.getElementById("productsTableBox").innerHTML = products.length ? `
         <table>
           <thead>
-            <tr>
-              <th>Product</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Action</th>
-            </tr>
+            <tr><th>Product</th><th>Category</th><th>Cost</th><th>Sell</th><th>Stock</th><th>Stock Value</th><th>Action</th></tr>
           </thead>
           <tbody>
-            ${products.map(p => `
-              <tr>
-                <td><b>${p.name}</b></td>
-                <td>${p.cat}</td>
-                <td>৳${p.price}</td>
-                <td>
-                  <span class="badge ${p.stock <= 5 ? 'b-bad' : 'b-ok'}">${p.stock} pcs</span>
-                </td>
-                <td>
-                  <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Delete</button>
-                </td>
-              </tr>
-            `).join("")}
+            ${products.map(p => {
+              const val = Number(p.cost || 0) * Number(p.stock || 0);
+              return `
+                <tr>
+                  <td><b>${p.name}</b></td>
+                  <td>${p.cat}</td>
+                  <td>৳${p.cost || 0}</td>
+                  <td>৳${p.price}</td>
+                  <td><span class="badge ${p.stock <= 5 ? 'b-bad' : 'b-ok'}">${p.stock} pcs</span></td>
+                  <td><b>৳${val}</b></td>
+                  <td><button class="btn btn-danger" onclick="deleteProduct(${p.id})">Delete</button></td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>
       ` : `<p style="color:var(--muted);">No products added.</p>`;
@@ -708,14 +912,7 @@
       const dues = loadDues();
       document.getElementById("dueTableBox").innerHTML = dues.length ? `
         <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Party</th>
-              <th>Type</th>
-              <th>Amount</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Date</th><th>Party</th><th>Type</th><th>Amount</th></tr></thead>
           <tbody>
             ${dues.map(d => `
               <tr>
@@ -728,6 +925,74 @@
           </tbody>
         </table>
       ` : `<p style="color:var(--muted);">No entries yet.</p>`;
+    }
+
+    function saveDailyClosing() {
+      const m = getMetrics();
+      const opening = Number(document.getElementById("dcOpening").value || 0);
+      const note = document.getElementById("dcNote").value.trim() || "Day closed";
+      const closingCash = opening + m.todaySales + m.paidSum;
+
+      const list = loadClosings();
+      list.unshift({
+        id: "DC-" + Date.now().toString().slice(-5),
+        date: new Date().toLocaleString(),
+        opening,
+        sales: m.todaySales,
+        paidIn: m.paidSum,
+        netDue: m.netDue,
+        stockCost: m.stockCost,
+        closingCash,
+        note
+      });
+      saveClosings(list);
+      document.getElementById("dcNote").value = "";
+      renderClosingHistory();
+      alert("Daily Closing saved!");
+    }
+
+    function renderClosingHistory() {
+      const list = loadClosings();
+      document.getElementById("closingHistoryBox").innerHTML = list.length ? `
+        <table>
+          <thead><tr><th>ID</th><th>Date/Time</th><th>Sales</th><th>Cash In</th><th>Net Due</th><th>Stock Cost</th><th>Closing Cash</th><th>Note</th></tr></thead>
+          <tbody>
+            ${list.map(c => `
+              <tr>
+                <td><b>${c.id}</b></td>
+                <td>${c.date}</td>
+                <td>৳${c.sales}</td>
+                <td>৳${c.paidIn}</td>
+                <td>৳${c.netDue}</td>
+                <td>৳${c.stockCost}</td>
+                <td><b>৳${c.closingCash}</b></td>
+                <td>${c.note}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      ` : `<p style="color:var(--muted);">No daily closing records yet.</p>`;
+    }
+
+    function printClosingReport() {
+      const m = getMetrics();
+      const opening = Number(document.getElementById("dcOpening").value || 0);
+      const closingCash = opening + m.todaySales + m.paidSum;
+      const w = window.open("", "_blank", "width=440,height=560");
+      w.document.write(`
+        <html><body style="font-family:sans-serif; padding:20px;">
+          <h2 style="color:#6a0f49;">Ayesha Fashion &amp; Beauty Shop</h2>
+          <p>Daily Closing Report — ${new Date().toLocaleString()}</p><hr/>
+          <p><b>Opening Cash:</b> ৳${opening}</p>
+          <p><b>Today's Sales:</b> ৳${m.todaySales}</p>
+          <p><b>Payments Received:</b> ৳${m.paidSum}</p>
+          <p><b>Net Due:</b> ৳${m.netDue}</p>
+          <p><b>Stock Value (Cost):</b> ৳${m.stockCost}</p>
+          <h3>Closing Cash: ৳${closingCash}</h3>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      w.document.close();
     }
 
     function changePin(e) {
