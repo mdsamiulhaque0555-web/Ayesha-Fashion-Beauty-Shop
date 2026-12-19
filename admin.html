@@ -1,993 +1,216 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Ayesha Fashion &amp; Beauty Shop</title>
+  <title>Ayesha Fashion &amp; Beauty Shop</title>
   <style>
-    :root {
-      --primary: #6a0f49;
-      --primary-dark: #4c0934;
-      --accent: #f5b942;
-      --bg: #f4f2f6;
-      --card: #ffffff;
-      --text: #1f1a24;
-      --muted: #6b6372;
-      --border: #e5dfe8;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warn: #d97706;
-      --info: #2563eb;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
-
-    .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    }
-    .login-card {
-      background: #fff;
-      width: 100%;
-      max-width: 380px;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-    .login-card h2 { color: var(--primary); margin-bottom: 4px; font-size: 1.35rem; }
-    .login-card p { color: var(--muted); font-size: 0.85rem; margin-bottom: 16px; }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
-    }
-    header h1 { font-size: 1.05rem; color: var(--accent); }
-    .header-btns { display: flex; gap: 8px; }
-
-    .btn {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-    }
-    .btn-accent { background: var(--accent); color: #1f1a24; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-light { background: #eee; color: var(--text); }
-    .btn-success { background: var(--success); color: #fff; }
-
-    .nav-tabs {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      padding: 10px 14px;
-      overflow-x: auto;
-      position: sticky;
-      top: 56px;
-      z-index: 30;
-    }
-    .tab-btn {
-      background: #f5f2f7;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    main { max-width: 1180px; margin: 0 auto; padding: 16px; }
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 1024px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 14px;
-    }
-    .kpi-card.gold { border-left-color: var(--accent); }
-    .kpi-card.green { border-left-color: var(--success); }
-    .kpi-card.red { border-left-color: var(--danger); }
-    .kpi-card.blue { border-left-color: var(--info); }
-
-    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.32rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .kpi-sub { font-size: 0.75rem; color: var(--muted); }
-
-    .alert-box {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      font-size: 0.86rem;
-      margin-bottom: 16px;
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .panel h3 { font-size: 1rem; color: var(--primary); }
-
-    .period-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .period-btn {
-      background: #f5f2f7;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .period-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 720px) { .summary-strip { grid-template-columns: repeat(4, 1fr); } }
-    .mini-box {
-      background: #faf8fc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .mini-box span { display: block; font-size: 0.75rem; color: var(--muted); }
-    .mini-box strong { font-size: 1.08rem; color: var(--primary); }
-
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 680px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { background: #f8f6fa; color: var(--muted); font-weight: 700; }
-
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
-    .b-ok { background: #dcfce7; color: #166534; }
-    .b-warn { background: #fef3c7; color: #92400e; }
-    .b-bad { background: #fee2e2; color: #991b1b; }
-
-    .search-bar {
-      width: 100%;
-      max-width: 320px;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
-    }
-
-    .bar-list { display: flex; flex-direction: column; gap: 10px; }
-    .bar-row { display: grid; grid-template-columns: 110px 1fr 90px; gap: 10px; align-items: center; font-size: 0.82rem; }
-    .bar-track { height: 12px; background: #eee8f2; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; }
+    :root { --primary:#6a0f49; --primary-dark:#46072f; --accent:#f5b942; --bg:#f5f3f7; --card:#fff; --text:#1c1921; --muted:#665f70; --border:#e4dde9; }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+    body{background:var(--bg);color:var(--text)}
+    header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+    .brand{font-size:1.05rem;font-weight:800;color:var(--accent)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn{border:none;border-radius:8px;padding:8px 12px;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn-accent{background:var(--accent);color:#1c1921}.btn-primary{background:var(--primary);color:#fff}.btn-light{background:#efeaf3;color:var(--text)}.btn-outline{background:#fff;color:var(--primary);border:1px solid var(--border)}
+    .container{max-width:1180px;margin:0 auto;padding:16px}
+    .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:16px}
+    .search{flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff}
+    .pills{display:flex;gap:6px;flex-wrap:wrap}
+    .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
+    .pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px}
+    @media(min-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+    .main-img{position:relative;aspect-ratio:4/3;background:#faf8fc;overflow:hidden;cursor:zoom-in}
+    .main-img img{width:100%;height:100%;object-fit:cover}
+    .badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#1c1921;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px}
+    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#fcfbfe;border-top:1px solid var(--border)}
+    .thumb{aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer}
+    .thumb.active{border-color:var(--primary)}.thumb img{width:100%;height:100%;object-fit:cover}
+    .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .price{font-size:1.15rem;font-weight:900;color:var(--primary)}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{padding:4px 9px;border-radius:7px;border:1px solid var(--border);background:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
+    .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .desc{font-size:.83rem;color:var(--muted);line-height:1.45}
+    .details{background:#faf8fc;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:.78rem}
+    .link-box{display:flex;gap:6px;background:#f4f1f8;padding:6px 8px;border-radius:8px}
+    .link-box input{flex:1;border:none;background:transparent;font-size:.75rem}
+    .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}
+    .modal.open{display:flex}
+    .modal-card{background:#fff;border-radius:14px;max-width:700px;width:100%;max-height:92vh;overflow:auto;padding:16px}
+    .zoom-box{aspect-ratio:4/3;background:#111;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0}
+    .zoom-box img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}
+    .drawer{position:fixed;top:0;right:-420px;width:100%;max-width:400px;height:100vh;background:#fff;box-shadow:-8px 0 28px rgba(0,0,0,.2);z-index:90;transition:right .25s;display:flex;flex-direction:column;padding:16px}
+    .drawer.open{right:0}.drawer-items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1921;color:#fff;padding:9px 14px;border-radius:999px;font-size:.82rem;display:none;z-index:200}
+    .toast.show{display:block}
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">Ayesha Fashion &amp; Beauty Shop</div>
+    <div class="actions">
+      <button type="button" class="btn btn-light" onclick="toggleLang()">BN / EN</button>
+      <button type="button" class="btn btn-light" onclick="toggleCurr()">৳ / SAR</button>
+      <button type="button" class="btn btn-light" onclick="clearFilter()">All</button>
+      <button type="button" class="btn btn-accent" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
+      <a href="admin.html" class="btn btn-outline">Admin</a>
+    </div>
+  </header>
 
-  <div id="loginScreen" class="login-wrap">
-    <div class="login-card">
-      <h2>Admin Panel</h2>
-      <p>Ayesha Fashion &amp; Beauty Shop — Sign in to manage store</p>
-      <form onsubmit="handleLogin(event)">
-        <div class="form-group" style="margin-bottom:10px;">
-          <label for="adminPin">Admin Password / PIN</label>
-          <input type="password" id="adminPin" placeholder="Default: 1234" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;">
-          Log In
-        </button>
-      </form>
-      <p style="margin-top:12px; font-size:0.76rem; color:var(--muted);">
-        Demo PIN is <b>1234</b> (Change it in Settings after login).
-      </p>
+  <main class="container">
+    <div class="toolbar">
+      <input id="searchBox" class="search" placeholder="Search saree, beauty, jewellery..." oninput="render()" />
+      <div class="pills" id="catPills"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="zoomModal" onclick="if(event.target.id==='zoomModal')closeZoom()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="zmTitle"></h3>
+        <button type="button" class="btn btn-light" onclick="closeZoom()">✕</button>
+      </div>
+      <div class="zoom-box"><img id="zmImg" src="" alt="" /></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn btn-light" onclick="setZoom(zoom-0.5)">-</button>
+        <button type="button" class="btn btn-light" onclick="setZoom(zoom+0.5)">+</button>
+        <button type="button" class="btn btn-light" onclick="setZoom(1)">Reset</button>
+        <span id="zmPct">100%</span>
+      </div>
+      <div class="thumbs" id="zmThumbs"></div>
+      <p class="desc" id="zmDesc" style="margin-top:8px"></p>
+      <div class="details" id="zmDetails" style="margin-top:8px"></div>
     </div>
   </div>
 
-  <div id="adminApp" style="display:none;">
-    <header>
-      <h1>Ayesha Fashion &amp; Beauty Admin</h1>
-      <div class="header-btns">
-        <a href="index.html" class="btn btn-accent">View Store</a>
-        <button class="btn btn-light" onclick="logout()">Log out</button>
-      </div>
-    </header>
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Cart</h3>
+      <button type="button" class="btn btn-light" onclick="toggleCart(false)">Close</button>
+    </div>
+    <div class="drawer-items" id="cartItems"></div>
+    <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;font-weight:800"><span>Total</span><span id="cartTotal"></span></div>
+      <input id="cName" placeholder="Customer Name" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
+      <input id="cPhone" placeholder="Phone" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
+      <input id="cAddr" placeholder="Address" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
+      <button type="button" class="btn btn-primary" onclick="placeOrder()">Place Order</button>
+    </div>
+  </aside>
 
-    <nav class="nav-tabs">
-      <button class="tab-btn active" onclick="switchTab('dashboard', this)">KPI &amp; Dashboard</button>
-      <button class="tab-btn" onclick="switchTab('reports', this)">Reports (W/M/Y)</button>
-      <button class="tab-btn" onclick="switchTab('orders', this)">Orders &amp; Invoices</button>
-      <button class="tab-btn" onclick="switchTab('products', this)">Inventory &amp; Stock</button>
-      <button class="tab-btn" onclick="switchTab('accounts', this)">Accounts / Due</button>
-      <button class="tab-btn" onclick="switchTab('closing', this)">Daily Closing</button>
-      <button class="tab-btn" onclick="switchTab('settings', this)">Settings</button>
-    </nav>
-
-    <main>
-      <section id="tab-dashboard" class="section active">
-        <div id="lowStockAlert"></div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card gold">
-            <div class="kpi-top"><span class="kpi-label">TODAY'S SALES</span><span>💰</span></div>
-            <div class="kpi-val" id="kpiTodaySales">৳0</div>
-            <div class="kpi-sub" id="kpiTodayOrders">0 orders today</div>
-          </div>
-          <div class="kpi-card green">
-            <div class="kpi-top"><span class="kpi-label">WEEKLY SALES (7D)</span><span>📅</span></div>
-            <div class="kpi-val" id="kpiWeeklySales">৳0</div>
-            <div class="kpi-sub" id="kpiWeeklyProfit">Est. Profit: ৳0</div>
-          </div>
-          <div class="kpi-card blue">
-            <div class="kpi-top"><span class="kpi-label">MONTHLY SALES</span><span>🗓️</span></div>
-            <div class="kpi-val" id="kpiMonthlySales">৳0</div>
-            <div class="kpi-sub" id="kpiMonthlyOrders">0 orders this month</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">YEARLY SALES</span><span>📈</span></div>
-            <div class="kpi-val" id="kpiYearlySales">৳0</div>
-            <div class="kpi-sub" id="kpiYearlyProfit">Est. Profit: ৳0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span class="kpi-label">TOTAL STOCK PIECES</span><span>📦</span></div>
-            <div class="kpi-val" id="kpiStockQty">0</div>
-            <div class="kpi-sub" id="kpiLowStockSub">0 low-stock items</div>
-          </div>
-          <div class="kpi-card gold">
-            <div class="kpi-top"><span class="kpi-label">STOCK VALUE (COST)</span><span>🏷️</span></div>
-            <div class="kpi-val" id="kpiStockCost">৳0</div>
-            <div class="kpi-sub">Inventory purchase value</div>
-          </div>
-          <div class="kpi-card green">
-            <div class="kpi-top"><span class="kpi-label">STOCK VALUE (RETAIL)</span><span>🛍️</span></div>
-            <div class="kpi-val" id="kpiStockSell">৳0</div>
-            <div class="kpi-sub" id="kpiStockMargin">Margin: ৳0</div>
-          </div>
-          <div class="kpi-card red">
-            <div class="kpi-top"><span class="kpi-label">NET CUSTOMER DUE</span><span>⏳</span></div>
-            <div class="kpi-val" id="kpiNetDue">৳0</div>
-            <div class="kpi-sub" id="kpiPaidSub">Paid In: ৳0</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Period Snapshot (Weekly / Monthly / Yearly)</h3>
-            <button class="btn btn-light" onclick="switchTabByName('reports')">Full Reports →</button>
-          </div>
-          <div class="table-wrap" id="dashPeriodTable"></div>
-        </div>
-
-        <div class="panel">
-          <h3>Recent Orders &amp; Invoices</h3>
-          <div class="table-wrap" id="recentOrdersBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-reports" class="section">
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Sales &amp; Profit Reports</h3>
-            <div class="period-pills">
-              <button class="period-btn active" data-period="weekly" onclick="setReportPeriod('weekly', this)">Weekly</button>
-              <button class="period-btn" data-period="monthly" onclick="setReportPeriod('monthly', this)">Monthly</button>
-              <button class="period-btn" data-period="yearly" onclick="setReportPeriod('yearly', this)">Yearly</button>
-              <button class="btn btn-light" onclick="printPeriodReport()">🖨️ Print Report</button>
-            </div>
-          </div>
-
-          <div class="summary-strip">
-            <div class="mini-box"><span>Period Sales</span><strong id="repSales">৳0</strong></div>
-            <div class="mini-box"><span>Orders Count</span><strong id="repOrders">0</strong></div>
-            <div class="mini-box"><span>Est. Profit (20%)</span><strong id="repProfit">৳0</strong></div>
-            <div class="mini-box"><span>Avg. Order Value</span><strong id="repAvg">৳0</strong></div>
-          </div>
-
-          <div class="bar-list" id="repBreakdownBars"></div>
-        </div>
-
-        <div class="panel">
-          <h3>Yearly Monthly-Breakdown Ledger</h3>
-          <div class="table-wrap" id="yearlyLedgerBox"></div>
-        </div>
-
-        <div class="panel">
-          <h3>Filtered Orders in Selected Period</h3>
-          <div class="table-wrap" id="repOrdersBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-orders" class="section">
-        <div class="panel">
-          <h3>Manage Orders &amp; Print Invoices</h3>
-          <input type="search" id="orderSearch" class="search-bar" placeholder="Search by Order ID, Name or Phone..." oninput="renderOrders()" />
-          <div class="table-wrap" id="ordersTableBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-products" class="section">
-        <div class="panel">
-          <h3>Add / Stock New Product</h3>
-          <form onsubmit="addProduct(event)" class="form-grid">
-            <div class="form-group">
-              <label>Product Name</label>
-              <input type="text" id="pName" required placeholder="e.g. Beauty Serum / Gold Jhumka" />
-            </div>
-            <div class="form-group">
-              <label>Category</label>
-              <select id="pCat">
-                <option value="Clothing">Clothing</option>
-                <option value="Beauty">Beauty</option>
-                <option value="Jewellery">Jewellery</option>
-                <option value="Bridal">Bridal</option>
-                <option value="Accessories">Accessories</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Cost Price (BDT ৳)</label>
-              <input type="number" id="pCost" required min="0" placeholder="800" />
-            </div>
-            <div class="form-group">
-              <label>Sell Price (BDT ৳)</label>
-              <input type="number" id="pPrice" required min="1" placeholder="1200" />
-            </div>
-            <div class="form-group">
-              <label>Stock Quantity</label>
-              <input type="number" id="pStock" required min="0" placeholder="10" />
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary">+ Save Product</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Business Inventory &amp; Stock Valuation</h3>
-          <div class="summary-strip">
-            <div class="mini-box"><span>Total Pieces</span><strong id="invPieces">0</strong></div>
-            <div class="mini-box"><span>Total Cost Value</span><strong id="invCost">৳0</strong></div>
-            <div class="mini-box"><span>Total Retail Value</span><strong id="invSell">৳0</strong></div>
-            <div class="mini-box"><span>Potential Margin</span><strong id="invMargin">৳0</strong></div>
-          </div>
-          <div class="table-wrap" id="productsTableBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-accounts" class="section">
-        <div class="panel">
-          <h3>Add Due / Cash Entry</h3>
-          <form onsubmit="addDueEntry(event)" class="form-grid">
-            <div class="form-group">
-              <label>Party / Customer Name</label>
-              <input type="text" id="dName" required placeholder="Name" />
-            </div>
-            <div class="form-group">
-              <label>Amount (BDT ৳)</label>
-              <input type="number" id="dAmount" required min="1" placeholder="1500" />
-            </div>
-            <div class="form-group">
-              <label>Type</label>
-              <select id="dType">
-                <option value="Due">Customer Due (বকেয়া)</option>
-                <option value="Paid">Payment Received (জমা)</option>
-              </select>
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary">Save Entry</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>Due &amp; Cash Ledger</h3>
-          <div class="table-wrap" id="dueTableBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-closing" class="section">
-        <div class="panel">
-          <h3>Daily Closing (Day Close)</h3>
-          <div class="summary-strip">
-            <div class="mini-box"><span>Today's Sales</span><strong id="dcSales">৳0</strong></div>
-            <div class="mini-box"><span>Cash / Paid In</span><strong id="dcPaid">৳0</strong></div>
-            <div class="mini-box"><span>Net Due</span><strong id="dcDue">৳0</strong></div>
-            <div class="mini-box"><span>Stock Value (Cost)</span><strong id="dcStockVal">৳0</strong></div>
-          </div>
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div class="form-group">
-              <label>Opening Cash (৳)</label>
-              <input type="number" id="dcOpening" min="0" value="0" />
-            </div>
-            <div class="form-group">
-              <label>Closing Note</label>
-              <input type="text" id="dcNote" placeholder="e.g. Evening shift closed" />
-            </div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-success" onclick="saveDailyClosing()">🔒 Close Day &amp; Save Report</button>
-            <button class="btn btn-light" onclick="printClosingReport()">🖨️ Print Day Close</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Saved Daily Closing History</h3>
-          <div class="table-wrap" id="closingHistoryBox"></div>
-        </div>
-      </section>
-
-      <section id="tab-settings" class="section">
-        <div class="panel">
-          <h3>Change Admin PIN</h3>
-          <form onsubmit="changePin(event)" class="form-grid">
-            <div class="form-group">
-              <label>New PIN</label>
-              <input type="password" id="newPin" required minlength="4" placeholder="Enter new PIN" />
-            </div>
-            <div style="display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-primary">Update PIN</button>
-            </div>
-          </form>
-        </div>
-
-        <div class="panel">
-          <h3>LocalStorage &amp; Supabase Info</h3>
-          <p style="font-size:0.86rem; color:var(--muted); line-height:1.5;">
-            বর্তমানে অর্ডার, ইনভেন্টরি, বকেয়া, Weekly/Monthly/Yearly রিপোর্ট ও Daily Closing আপনার ব্রাউজারের <code>localStorage</code>-এ সংরক্ষিত থাকে। একাধিক ডিভাইসে সিংক করতে চাইলে পরবর্তীতে Supabase যুক্ত করতে পারবেন।
-          </p>
-        </div>
-      </section>
-    </main>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    let activePeriod = "weekly";
-    const getPin = () => localStorage.getItem("afbs_admin_pin") || "1234";
+    const SB_URL = "";
+    const SB_ANON = "";
+    const $ = id => document.getElementById(id);
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const input = document.getElementById("adminPin").value.trim();
-      if (input === getPin()) {
-        sessionStorage.setItem("afbs_admin_logged", "1");
-        showApp();
-      } else {
-        alert("Wrong PIN! Try 1234.");
-      }
-    }
+    const demo = (t,s,c1,c2) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="525"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="700" height="525" fill="url(#g)"/><rect x="60" y="60" width="140" height="34" rx="17" fill="#f5b942"/><text x="130" y="83" text-anchor="middle" fill="#1c1921" font-size="15" font-weight="800" font-family="sans-serif">DEMO</text><text x="350" y="250" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="sans-serif">${t}</text><text x="350" y="295" text-anchor="middle" fill="#f5e9f2" font-size="22" font-family="sans-serif">${s}</text></svg>`);
 
-    function logout() {
-      sessionStorage.removeItem("afbs_admin_logged");
-      location.reload();
-    }
-
-    function showApp() {
-      document.getElementById("loginScreen").style.display = "none";
-      document.getElementById("adminApp").style.display = "block";
-      renderAll();
-    }
-
-    if (sessionStorage.getItem("afbs_admin_logged") === "1") {
-      showApp();
-    }
-
-    const loadOrders = () => JSON.parse(localStorage.getItem("afbs_orders") || "[]");
-    const saveOrders = (arr) => localStorage.setItem("afbs_orders", JSON.stringify(arr));
-
-    const defaultProducts = [
-      { id: 1, name: "Royal Red Banarasi Katan Saree", cat: "Clothing", cost: 2200, price: 3200, stock: 7 },
-      { id: 2, name: "Velvet Matte Lipstick & Beauty Duo", cat: "Beauty", cost: 550, price: 850, stock: 4 },
-      { id: 3, name: "Gold Plated Bridal Kundan Set", cat: "Bridal", cost: 1650, price: 2450, stock: 3 },
-      { id: 4, name: "Pearl & Stone Jhumka Earrings", cat: "Jewellery", cost: 400, price: 650, stock: 12 }
+    const DEFAULT_PRODUCTS = [
+      { id:"AF-101", name:"Royal Red Banarasi Saree", category:"Clothing", price:3200, sizes:["Free Size","With Blouse"], colors:["Royal Red","Maroon"], description:"Festive Banarasi saree with zari work.", details:{SKU:"AF-101",Fabric:"Silk Blend",Stock:"7 pcs"}, images:[demo("Saree","1/4 Front","#6a0f49","#9e1b32"),demo("Saree","2/4 Zoom","#7c1238","#4c0924"),demo("Saree","3/4 Side","#5c0e40","#2b051e"),demo("Saree","4/4 Detail","#8a1c4a","#4e0d2a")] },
+      { id:"AF-102", name:"Velvet Matte Beauty Duo", category:"Beauty", price:850, sizes:["Pack"], colors:["Rose","Crimson"], description:"Smooth matte lip & cheek duo.", details:{SKU:"AF-102",Weight:"2x4.5g",Stock:"12 pcs"}, images:[demo("Beauty","1/4 Front","#9d174d","#6a0f49"),demo("Beauty","2/4 Zoom","#be185d","#500724"),demo("Beauty","3/4 Side","#831843","#3b0729"),demo("Beauty","4/4 Box","#6a0f49","#28051c")] },
+      { id:"AF-103", name:"Bridal Kundan Set", category:"Jewellery", price:2450, sizes:["Adjustable"], colors:["Antique Gold","Pearl"], description:"Necklace and jhumka set.", details:{SKU:"AF-103",Plating:"Gold Tone",Stock:"5 pcs"}, images:[demo("Jewellery","1/4 Front","#4c0934","#92400e"),demo("Jewellery","2/4 Zoom","#6a0f49","#78350f"),demo("Jewellery","3/4 Side","#3b0729","#451a03"),demo("Jewellery","4/4 Box","#581c87","#3b0729")] }
     ];
-    const loadProducts = () => JSON.parse(localStorage.getItem("afbs_admin_products") || JSON.stringify(defaultProducts));
-    const saveProducts = (arr) => localStorage.setItem("afbs_admin_products", JSON.stringify(arr));
 
-    const loadDues = () => JSON.parse(localStorage.getItem("afbs_dues") || '[{"id":1,"name":"Sample Party","amount":4700,"type":"Due","date":"Today"}]');
-    const saveDues = (arr) => localStorage.setItem("afbs_dues", JSON.stringify(arr));
+    let lang="bn", curr="BDT", cat="All", zoom=1, activeIdx={}, selSize={}, selColor={}, products=DEFAULT_PRODUCTS.slice();
+    const filterId = new URLSearchParams(location.search).get("product") || "";
+    const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2000); };
+    const money = bdt => curr==="SAR" ? "SAR " + (Number(bdt||0)/32).toFixed(1) : "৳" + Number(bdt||0);
+    const toggleLang = () => { lang = lang==="bn"?"en":"bn"; render(); };
+    const toggleCurr = () => { curr = curr==="BDT"?"SAR":"BDT"; render(); renderCart(); };
+    const linkOf = id => { const u=new URL(location.href); u.searchParams.set("product",id); return u.toString(); };
+    const clearFilter = () => { const u=new URL(location.href); u.searchParams.delete("product"); location.href=u.toString(); };
 
-    const loadClosings = () => JSON.parse(localStorage.getItem("afbs_day_closings") || "[]");
-    const saveClosings = (arr) => localStorage.setItem("afbs_day_closings", JSON.stringify(arr));
-
-    function switchTab(id, btn) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("tab-" + id).classList.add("active");
-      if (btn) btn.classList.add("active");
-    }
-
-    function switchTabByName(id) {
-      const idx = ["dashboard", "reports", "orders", "products", "accounts", "closing", "settings"].indexOf(id);
-      const btns = document.querySelectorAll(".tab-btn");
-      switchTab(id, btns[idx]);
-    }
-
-    function parseOrderDate(o) {
-      if (o.ts) return new Date(o.ts);
-      const d = new Date(o.date);
-      return isNaN(d.getTime()) ? new Date() : d;
-    }
-
-    function filterOrdersByPeriod(orders, period) {
-      const now = new Date();
-      return orders.filter(o => {
-        const dt = parseOrderDate(o);
-        if (period === "today") return dt.toDateString() === now.toDateString();
-        if (period === "weekly") return (now - dt) / (1000 * 60 * 60 * 24) <= 7;
-        if (period === "monthly") return dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth();
-        if (period === "yearly") return dt.getFullYear() === now.getFullYear();
-        return true;
-      });
-    }
-
-    function sumSales(list) {
-      return list.reduce((s, o) => s + Number(o.totalBDT || 0), 0);
-    }
-
-    function getMetrics() {
-      const orders = loadOrders();
-      const products = loadProducts();
-      const dues = loadDues();
-
-      const todayList = filterOrdersByPeriod(orders, "today");
-      const weeklyList = filterOrdersByPeriod(orders, "weekly");
-      const monthlyList = filterOrdersByPeriod(orders, "monthly");
-      const yearlyList = filterOrdersByPeriod(orders, "yearly");
-
-      const todaySales = sumSales(todayList);
-      const weeklySales = sumSales(weeklyList);
-      const monthlySales = sumSales(monthlyList);
-      const yearlySales = sumSales(yearlyList);
-
-      const stockQty = products.reduce((s, p) => s + Number(p.stock || 0), 0);
-      const stockCost = products.reduce((s, p) => s + Number(p.cost || 0) * Number(p.stock || 0), 0);
-      const stockSell = products.reduce((s, p) => s + Number(p.price || 0) * Number(p.stock || 0), 0);
-
-      const dueSum = dues.reduce((s, d) => s + (d.type === "Due" ? Number(d.amount) : 0), 0);
-      const paidSum = dues.reduce((s, d) => s + (d.type === "Paid" ? Number(d.amount) : 0), 0);
-      const netDue = Math.max(0, dueSum - paidSum);
-
-      return {
-        orders, products, dues,
-        todayList, weeklyList, monthlyList, yearlyList,
-        todaySales, weeklySales, monthlySales, yearlySales,
-        stockQty, stockCost, stockSell, paidSum, netDue
-      };
-    }
-
-    function renderAll() {
-      const m = getMetrics();
-
-      document.getElementById("kpiTodaySales").textContent = "৳" + m.todaySales;
-      document.getElementById("kpiTodayOrders").textContent = `${m.todayList.length} orders today`;
-      document.getElementById("kpiWeeklySales").textContent = "৳" + m.weeklySales;
-      document.getElementById("kpiWeeklyProfit").textContent = `Est. Profit: ৳${Math.round(m.weeklySales * 0.2)}`;
-      document.getElementById("kpiMonthlySales").textContent = "৳" + m.monthlySales;
-      document.getElementById("kpiMonthlyOrders").textContent = `${m.monthlyList.length} orders this month`;
-      document.getElementById("kpiYearlySales").textContent = "৳" + m.yearlySales;
-      document.getElementById("kpiYearlyProfit").textContent = `Est. Profit: ৳${Math.round(m.yearlySales * 0.2)}`;
-
-      const lowItems = m.products.filter(p => Number(p.stock) <= 5);
-      document.getElementById("kpiStockQty").textContent = m.stockQty;
-      document.getElementById("kpiLowStockSub").textContent = `${lowItems.length} low-stock items`;
-      document.getElementById("kpiStockCost").textContent = "৳" + m.stockCost;
-      document.getElementById("kpiStockSell").textContent = "৳" + m.stockSell;
-      document.getElementById("kpiStockMargin").textContent = `Margin: ৳${Math.max(0, m.stockSell - m.stockCost)}`;
-      document.getElementById("kpiNetDue").textContent = "৳" + m.netDue;
-      document.getElementById("kpiPaidSub").textContent = `Paid In: ৳${m.paidSum}`;
-
-      document.getElementById("invPieces").textContent = m.stockQty;
-      document.getElementById("invCost").textContent = "৳" + m.stockCost;
-      document.getElementById("invSell").textContent = "৳" + m.stockSell;
-      document.getElementById("invMargin").textContent = "৳" + Math.max(0, m.stockSell - m.stockCost);
-
-      document.getElementById("dcSales").textContent = "৳" + m.todaySales;
-      document.getElementById("dcPaid").textContent = "৳" + m.paidSum;
-      document.getElementById("dcDue").textContent = "৳" + m.netDue;
-      document.getElementById("dcStockVal").textContent = "৳" + m.stockCost;
-
-      document.getElementById("lowStockAlert").innerHTML = lowItems.length
-        ? `<div class="alert-box"><b>⚠️ Low Stock Alert:</b> ${lowItems.map(i => `${i.name} (${i.stock} left)`).join(", ")}</div>`
-        : "";
-
-      renderDashPeriodTable(m);
-      renderReports(m);
-      renderOrders();
-      renderProducts();
-      renderDues();
-      renderClosingHistory();
-    }
-
-    function renderDashPeriodTable(m) {
-      const rows = [
-        { label: "Weekly (Last 7 Days)", list: m.weeklyList, sales: m.weeklySales },
-        { label: "Monthly (Current Month)", list: m.monthlyList, sales: m.monthlySales },
-        { label: "Yearly (Current Year)", list: m.yearlyList, sales: m.yearlySales }
-      ];
-      document.getElementById("dashPeriodTable").innerHTML = `
-        <table>
-          <thead><tr><th>Period</th><th>Orders</th><th>Sales</th><th>Est. Profit (20%)</th><th>Avg. Order</th></tr></thead>
-          <tbody>
-            ${rows.map(r => `
-              <tr>
-                <td><b>${r.label}</b></td>
-                <td>${r.list.length}</td>
-                <td><b>৳${r.sales}</b></td>
-                <td>৳${Math.round(r.sales * 0.2)}</td>
-                <td>৳${r.list.length ? Math.round(r.sales / r.list.length) : 0}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
-    function setReportPeriod(period, btn) {
-      activePeriod = period;
-      document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderReports(getMetrics());
-    }
-
-    function renderReports(m) {
-      const list = filterOrdersByPeriod(m.orders, activePeriod);
-      const sales = sumSales(list);
-      const profit = Math.round(sales * 0.2);
-      const avg = list.length ? Math.round(sales / list.length) : 0;
-
-      document.getElementById("repSales").textContent = "৳" + sales;
-      document.getElementById("repOrders").textContent = list.length;
-      document.getElementById("repProfit").textContent = "৳" + profit;
-      document.getElementById("repAvg").textContent = "৳" + avg;
-
-      const byStatus = ["Order Received (Processing)", "Shipped", "Delivered", "Returned", "Cancelled"].map(st => ({
-        label: st.split(" ")[0],
-        val: sumSales(list.filter(o => o.status === st))
-      }));
-      const maxVal = Math.max(1, ...byStatus.map(x => x.val));
-      document.getElementById("repBreakdownBars").innerHTML = byStatus.map(x => `
-        <div class="bar-row">
-          <span>${x.label}</span>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxVal) * 100)}%"></div></div>
-          <b>৳${x.val}</b>
-        </div>
-      `).join("");
-
-      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-      const nowYear = new Date().getFullYear();
-      document.getElementById("yearlyLedgerBox").innerHTML = `
-        <table>
-          <thead><tr><th>Month (${nowYear})</th><th>Orders</th><th>Sales</th><th>Est. Profit (20%)</th></tr></thead>
-          <tbody>
-            ${months.map((mn, idx) => {
-              const ml = m.orders.filter(o => {
-                const d = parseOrderDate(o);
-                return d.getFullYear() === nowYear && d.getMonth() === idx;
-              });
-              const ms = sumSales(ml);
-              return `<tr><td><b>${mn}</b></td><td>${ml.length}</td><td>৳${ms}</td><td>৳${Math.round(ms * 0.2)}</td></tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      `;
-
-      document.getElementById("repOrdersBox").innerHTML = list.length ? `
-        <table>
-          <thead><tr><th>ID</th><th>Date</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
-          <tbody>
-            ${list.map(o => `<tr><td><b>${o.id}</b></td><td>${o.date}</td><td>${o.name}</td><td>৳${o.totalBDT}</td><td>${o.status}</td></tr>`).join("")}
-          </tbody>
-        </table>
-      ` : `<p style="color:var(--muted);">No orders in this ${activePeriod} range.</p>`;
-    }
-
-    function printPeriodReport() {
-      const m = getMetrics();
-      const list = filterOrdersByPeriod(m.orders, activePeriod);
-      const sales = sumSales(list);
-      const w = window.open("", "_blank", "width=480,height=600");
-      w.document.write(`
-        <html><body style="font-family:sans-serif;padding:20px;">
-          <h2 style="color:#6a0f49;">Ayesha Fashion &amp; Beauty Shop</h2>
-          <p><b>${activePeriod.toUpperCase()} REPORT</b> — ${new Date().toLocaleDateString()}</p><hr/>
-          <p><b>Orders:</b> ${list.length}</p>
-          <p><b>Total Sales:</b> ৳${sales}</p>
-          <p><b>Est. Profit (20%):</b> ৳${Math.round(sales * 0.2)}</p>
-          <script>window.print();<\/script>
-        </body></html>
-      `);
-      w.document.close();
-    }
-
-    function renderOrders() {
-      const orders = loadOrders();
-      const q = (document.getElementById("orderSearch")?.value || "").toLowerCase();
-      const filtered = orders.filter(o =>
-        (o.id || "").toLowerCase().includes(q) ||
-        (o.name || "").toLowerCase().includes(q) ||
-        (o.phone || "").toLowerCase().includes(q)
-      );
-
-      const makeTable = (list) => {
-        if (!list.length) return `<p style="color:var(--muted); font-size:0.86rem;">No orders found.</p>`;
-        return `
-          <table>
-            <thead>
-              <tr><th>Order ID</th><th>Customer</th><th>Phone</th><th>Total</th><th>Status</th><th>Invoice</th></tr>
-            </thead>
-            <tbody>
-              ${list.map(o => `
-                <tr>
-                  <td><b>${o.id}</b></td>
-                  <td>${o.name}</td>
-                  <td>${o.phone}</td>
-                  <td>৳${o.totalBDT}</td>
-                  <td>
-                    <select onchange="updateOrderStatus('${o.id}', this.value)" style="padding:4px 6px; border-radius:6px; border:1px solid var(--border);">
-                      ${["Order Received (Processing)", "Shipped", "Delivered", "Returned", "Cancelled"].map(st =>
-                        `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
-                      ).join("")}
-                    </select>
-                  </td>
-                  <td><button class="btn btn-light" onclick="printInvoice('${o.id}')">🖨️ Invoice</button></td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        `;
-      };
-
-      document.getElementById("ordersTableBox").innerHTML = makeTable(filtered);
-      document.getElementById("recentOrdersBox").innerHTML = makeTable(orders.slice(0, 5));
-    }
-
-    function updateOrderStatus(id, status) {
-      const orders = loadOrders();
-      const idx = orders.findIndex(o => o.id === id);
-      if (idx > -1) {
-        orders[idx].status = status;
-        saveOrders(orders);
-        renderAll();
+    async function loadProducts(){
+      const local = JSON.parse(localStorage.getItem("afbs_admin_products") || "null");
+      if(Array.isArray(local) && local.length) products = local;
+      if(SB_URL && SB_ANON){
+        try{
+          const r = await fetch(`${SB_URL}/rest/v1/products?select=*&is_active=eq.true`,{headers:{apikey:SB_ANON,Authorization:`Bearer ${SB_ANON}`}});
+          const rows = await r.json();
+          if(Array.isArray(rows) && rows.length){
+            products = rows.map(x=>({id:x.id,name:x.name,category:x.category,price:Number(x.price),sizes:x.sizes||["Free Size"],colors:x.colors||["Default"],description:x.description||"",details:x.details||{},images:Array.isArray(x.images)&&x.images.length?x.images:DEFAULT_PRODUCTS[0].images}));
+          }
+        }catch{}
       }
+      render();
     }
 
-    function printInvoice(id) {
-      const o = loadOrders().find(x => x.id === id);
-      if (!o) return;
-      const w = window.open("", "_blank", "width=420,height=560");
-      w.document.write(`
-        <html><body style="font-family:sans-serif; padding:20px;">
-          <h2 style="color:#6a0f49; margin:0;">Ayesha Fashion &amp; Beauty Shop</h2>
-          <p style="font-size:12px; color:#555;">Customer Invoice / Memo</p><hr/>
-          <p><b>Order ID:</b> ${o.id}</p>
-          <p><b>Date:</b> ${o.date}</p>
-          <p><b>Customer:</b> ${o.name}</p>
-          <p><b>Phone:</b> ${o.phone}</p>
-          <p><b>Address:</b> ${o.addr}</p>
-          <p><b>Payment:</b> ${o.payment}</p>
-          <h3>Total: ৳${o.totalBDT}</h3>
-          <p><b>Status:</b> ${o.status}</p>
-          <script>window.print();<\/script>
-        </body></html>
-      `);
-      w.document.close();
+    function render(){
+      const cats=["All",...new Set(products.map(p=>p.category))];
+      $("catPills").innerHTML = cats.map(c=>`<button type="button" class="pill ${cat===c?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
+      const q=($("searchBox").value||"").toLowerCase().trim();
+      const list=products.filter(p=>(!filterId||String(p.id)===String(filterId))&&(cat==="All"||p.category===cat)&&(!q||(p.name+p.category+p.description).toLowerCase().includes(q)));
+      $("grid").innerHTML = list.map(p=>{
+        const imgs=(p.images||[]).slice(0,4); while(imgs.length<4) imgs.push(imgs[0]||demo("Item","Demo","#6a0f49","#3b0729"));
+        const idx=activeIdx[p.id]||0; const sz=selSize[p.id]||(p.sizes&&p.sizes[0])||"Free Size"; const cl=selColor[p.id]||(p.colors&&p.colors[0])||"Default";
+        const det=Object.entries(p.details||{}).map(([k,v])=>`<b>${k}:</b> ${v}`).join(" • ");
+        const safeLink=linkOf(p.id).replace(/'/g,"&#39;");
+        return `<article class="card">
+          <div class="main-img" onclick="openZoom('${p.id}',${idx})"><span class="badge">VIEW ${idx+1}/4</span><img src="${imgs[idx]}" alt="${p.name}"/></div>
+          <div class="thumbs">${imgs.map((u,i)=>`<div class="thumb ${i===idx?'active':''}" onclick="activeIdx['${p.id}']=${i};render()"><img src="${u}" alt=""/></div>`).join("")}</div>
+          <div class="body">
+            <div style="font-size:.72rem;font-weight:700;color:var(--primary)">${p.category}</div>
+            <div style="font-weight:800">${p.name}</div>
+            <div class="price">${money(p.price)}</div>
+            <div class="chips">${(p.sizes||["Free Size"]).map(s=>`<button type="button" class="chip ${sz===s?'active':''}" onclick="selSize['${p.id}']='${s}';render()">${s}</button>`).join("")}</div>
+            <div class="chips">${(p.colors||["Default"]).map(c=>`<button type="button" class="chip ${cl===c?'active':''}" onclick="selColor['${p.id}']='${c}';render()">${c}</button>`).join("")}</div>
+            <p class="desc">${p.description||""}</p>
+            <div class="details">${det}</div>
+            <div class="link-box"><input readonly value="${safeLink}"/><button type="button" class="btn btn-light" onclick="navigator.clipboard?.writeText('${safeLink}');toast('Copied!')">Copy</button></div>
+            <div class="card-actions"><button type="button" class="btn btn-primary" onclick="addCart('${p.id}')">${lang==='bn'?'কার্টে দিন':'Add to Cart'}</button><button type="button" class="btn btn-outline" onclick="openZoom('${p.id}',${idx})">Zoom</button></div>
+          </div></article>`;
+      }).join("");
     }
 
-    function addProduct(e) {
-      e.preventDefault();
-      const products = loadProducts();
-      products.unshift({
-        id: Date.now(),
-        name: document.getElementById("pName").value.trim(),
-        cat: document.getElementById("pCat").value,
-        cost: Number(document.getElementById("pCost").value),
-        price: Number(document.getElementById("pPrice").value),
-        stock: Number(document.getElementById("pStock").value)
-      });
-      saveProducts(products);
-      e.target.reset();
-      renderAll();
+    function openZoom(id,idx){
+      const p=products.find(x=>String(x.id)===String(id)); if(!p)return;
+      $("zmTitle").textContent=p.name;
+      $("zmDesc").textContent=p.description||"";
+      $("zmDetails").innerHTML=Object.entries(p.details||{}).map(([k,v])=>`<div><b>${k}:</b> ${v}</div>`).join("");
+      const imgs=p.images||[];
+      $("zmImg").src=imgs[idx]||imgs[0]||"";
+      $("zmThumbs").innerHTML=imgs.map((u,i)=>`<div class="thumb ${i===idx?'active':''}" onclick="$('zmImg').src='${u}';setZoom(1)"><img src="${u}"/></div>`).join("");
+      setZoom(1); $("zoomModal").classList.add("open");
     }
+    const setZoom=z=>{zoom=Math.min(3,Math.max(1,z));$("zmImg").style.transform=`scale(${zoom})`;$("zmPct").textContent=Math.round(zoom*100)+"%";};
+    const closeZoom=()=>$("zoomModal").classList.remove("open");
 
-    function deleteProduct(id) {
-      if (!confirm("Delete this product?")) return;
-      saveProducts(loadProducts().filter(p => p.id !== id));
-      renderAll();
+    const getCart=()=>JSON.parse(localStorage.getItem("afbs_cart")||"[]");
+    const setCart=c=>{localStorage.setItem("afbs_cart",JSON.stringify(c));renderCart();};
+    function addCart(id){
+      const p=products.find(x=>String(x.id)===String(id)); if(!p)return;
+      const sz=selSize[id]||(p.sizes&&p.sizes[0])||"Free Size", cl=selColor[id]||(p.colors&&p.colors[0])||"Default", c=getCart();
+      const ex=c.find(i=>i.id===p.id&&i.size===sz&&i.color===cl);
+      if(ex)ex.qty++; else c.push({id:p.id,name:p.name,price:p.price,size:sz,color:cl,qty:1});
+      setCart(c); toast("Added!");
     }
-
-    function renderProducts() {
-      const products = loadProducts();
-      document.getElementById("productsTableBox").innerHTML = products.length ? `
-        <table>
-          <thead>
-            <tr><th>Product</th><th>Category</th><th>Cost</th><th>Sell</th><th>Stock</th><th>Stock Value</th><th>Action</th></tr>
-          </thead>
-          <tbody>
-            ${products.map(p => {
-              const val = Number(p.cost || 0) * Number(p.stock || 0);
-              return `
-                <tr>
-                  <td><b>${p.name}</b></td>
-                  <td>${p.cat}</td>
-                  <td>৳${p.cost || 0}</td>
-                  <td>৳${p.price}</td>
-                  <td><span class="badge ${p.stock <= 5 ? 'b-bad' : 'b-ok'}">${p.stock} pcs</span></td>
-                  <td><b>৳${val}</b></td>
-                  <td><button class="btn btn-danger" onclick="deleteProduct(${p.id})">Delete</button></td>
-                </tr>
-              `;
-            }).join("")}
-          </tbody>
-        </table>
-      ` : `<p style="color:var(--muted);">No products added.</p>`;
+    const toggleCart=o=>{$("drawer").classList.toggle("open",o);renderCart();};
+    function renderCart(){
+      const c=getCart();
+      $("cartCount").textContent=c.reduce((s,i)=>s+i.qty,0);
+      const tot=c.reduce((s,i)=>s+i.price*i.qty,0);
+      $("cartTotal").textContent=money(tot);
+      $("cartItems").innerHTML=c.map((i,idx)=>`<div style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:.82rem"><b>${i.name}</b><br/>${i.size} • ${i.color} • ${money(i.price)} × ${i.qty} <button type="button" class="btn btn-light" onclick="chg(${idx},-1)">-</button><button type="button" class="btn btn-light" onclick="chg(${idx},1)">+</button></div>`).join("")||"Empty";
     }
-
-    function addDueEntry(e) {
-      e.preventDefault();
-      const dues = loadDues();
-      dues.unshift({
-        id: Date.now(),
-        name: document.getElementById("dName").value.trim(),
-        amount: Number(document.getElementById("dAmount").value),
-        type: document.getElementById("dType").value,
-        date: new Date().toLocaleDateString()
-      });
-      saveDues(dues);
-      e.target.reset();
-      renderAll();
+    const chg=(idx,d)=>{const c=getCart();c[idx].qty+=d;if(c[idx].qty<=0)c.splice(idx,1);setCart(c);};
+    async function placeOrder(){
+      const c=getCart(); if(!c.length)return toast("Cart empty");
+      const order={id:"ORD-"+Date.now().toString().slice(-5),date:new Date().toLocaleDateString(),name:$("cName").value||"Customer",phone:$("cPhone").value||"N/A",addr:$("cAddr").value||"N/A",payment:"COD",currency:curr,totalBDT:c.reduce((s,i)=>s+i.price*i.qty,0),status:"Order Received (Processing)",items:c};
+      const orders=JSON.parse(localStorage.getItem("afbs_orders")||"[]"); orders.unshift(order); localStorage.setItem("afbs_orders",JSON.stringify(orders));
+      if(SB_URL&&SB_ANON){
+        try{await fetch(`${SB_URL}/rest/v1/orders`,{method:"POST",headers:{apikey:SB_ANON,Authorization:`Bearer ${SB_ANON}`,"Content-Type":"application/json"},body:JSON.stringify({id:order.id,customer_name:order.name,phone:order.phone,address:order.addr,payment_method:order.payment,currency:order.currency,total_amount:order.totalBDT,status:order.status,items:order.items})});}catch{}
+      }
+      setCart([]); toggleCart(false); toast("Order placed!");
     }
-
-    function renderDues() {
-      const dues = loadDues();
-      document.getElementById("dueTableBox").innerHTML = dues.length ? `
-        <table>
-          <thead><tr><th>Date</th><th>Party</th><th>Type</th><th>Amount</th></tr></thead>
-          <tbody>
-            ${dues.map(d => `
-              <tr>
-                <td>${d.date}</td>
-                <td>${d.name}</td>
-                <td><span class="badge ${d.type === 'Due' ? 'b-warn' : 'b-ok'}">${d.type}</span></td>
-                <td><b>৳${d.amount}</b></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      ` : `<p style="color:var(--muted);">No entries yet.</p>`;
-    }
-
-    function saveDailyClosing() {
-      const m = getMetrics();
-      const opening = Number(document.getElementById("dcOpening").value || 0);
-      const note = document.getElementById("dcNote").value.trim() || "Day closed";
-      const closingCash = opening + m.todaySales + m.paidSum;
-
-      const list = loadClosings();
-      list.unshift({
-        id: "DC-" + Date.now().toString().slice(-5),
-        date: new Date().toLocaleString(),
-        opening,
-        sales: m.todaySales,
-        paidIn: m.paidSum,
-        netDue: m.netDue,
-        stockCost: m.stockCost,
-        closingCash,
-        note
-      });
-      saveClosings(list);
-      document.getElementById("dcNote").value = "";
-      renderClosingHistory();
-      alert("Daily Closing saved!");
-    }
-
-    function renderClosingHistory() {
-      const list = loadClosings();
-      document.getElementById("closingHistoryBox").innerHTML = list.length ? `
-        <table>
-          <thead><tr><th>ID</th><th>Date/Time</th><th>Sales</th><th>Cash In</th><th>Net Due</th><th>Stock Cost</th><th>Closing Cash</th><th>Note</th></tr></thead>
-          <tbody>
-            ${list.map(c => `
-              <tr>
-                <td><b>${c.id}</b></td>
-                <td>${c.date}</td>
-                <td>৳${c.sales}</td>
-                <td>৳${c.paidIn}</td>
-                <td>৳${c.netDue}</td>
-                <td>৳${c.stockCost}</td>
-                <td><b>৳${c.closingCash}</b></td>
-                <td>${c.note}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      ` : `<p style="color:var(--muted);">No daily closing records yet.</p>`;
-    }
-
-    function printClosingReport() {
-      const m = getMetrics();
-      const opening = Number(document.getElementById("dcOpening").value || 0);
-      const closingCash = opening + m.todaySales + m.paidSum;
-      const w = window.open("", "_blank", "width=440,height=560");
-      w.document.write(`
-        <html><body style="font-family:sans-serif; padding:20px;">
-          <h2 style="color:#6a0f49;">Ayesha Fashion &amp; Beauty Shop</h2>
-          <p>Daily Closing Report — ${new Date().toLocaleString()}</p><hr/>
-          <p><b>Opening Cash:</b> ৳${opening}</p>
-          <p><b>Today's Sales:</b> ৳${m.todaySales}</p>
-          <p><b>Payments Received:</b> ৳${m.paidSum}</p>
-          <p><b>Net Due:</b> ৳${m.netDue}</p>
-          <p><b>Stock Value (Cost):</b> ৳${m.stockCost}</p>
-          <h3>Closing Cash: ৳${closingCash}</h3>
-          <script>window.print();<\/script>
-        </body></html>
-      `);
-      w.document.close();
-    }
-
-    function changePin(e) {
-      e.preventDefault();
-      const np = document.getElementById("newPin").value.trim();
-      localStorage.setItem("afbs_admin_pin", np);
-      alert("Admin PIN updated!");
-      e.target.reset();
-    }
+    loadProducts(); renderCart();
   </script>
 </body>
 </html>
