@@ -3,211 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayesha Fashion &amp; Beauty Shop</title>
+  <title>Ayesha Fashion &amp; Beauty Shop — Amazon Style</title>
   <style>
-    :root { --primary:#6a0f49; --primary-dark:#46072f; --accent:#f5b942; --bg:#f5f3f7; --card:#fff; --text:#1c1921; --muted:#665f70; --border:#e4dde9; }
-    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-    body{background:var(--bg);color:var(--text)}
-    header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:12px 16px;position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-    .brand{font-size:1.05rem;font-weight:800;color:var(--accent)}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-    .btn{border:none;border-radius:8px;padding:8px 12px;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-    .btn-accent{background:var(--accent);color:#1c1921}.btn-primary{background:var(--primary);color:#fff}.btn-light{background:#efeaf3;color:var(--text)}.btn-outline{background:#fff;color:var(--primary);border:1px solid var(--border)}
-    .container{max-width:1180px;margin:0 auto;padding:16px}
-    .toolbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:16px}
-    .search{flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#fff}
-    .pills{display:flex;gap:6px;flex-wrap:wrap}
-    .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.8rem;font-weight:700;cursor:pointer}
-    .pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px}
-    @media(min-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
-    @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-    .main-img{position:relative;aspect-ratio:4/3;background:#faf8fc;overflow:hidden;cursor:zoom-in}
-    .main-img img{width:100%;height:100%;object-fit:cover}
-    .badge{position:absolute;top:8px;left:8px;background:var(--accent);color:#1c1921;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px}
-    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:#fcfbfe;border-top:1px solid var(--border)}
-    .thumb{aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer}
-    .thumb.active{border-color:var(--primary)}.thumb img{width:100%;height:100%;object-fit:cover}
-    .body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-    .price{font-size:1.15rem;font-weight:900;color:var(--primary)}
-    .chips{display:flex;flex-wrap:wrap;gap:6px}
-    .chip{padding:4px 9px;border-radius:7px;border:1px solid var(--border);background:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
-    .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .desc{font-size:.83rem;color:var(--muted);line-height:1.45}
-    .details{background:#faf8fc;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:.78rem}
-    .link-box{display:flex;gap:6px;background:#f4f1f8;padding:6px 8px;border-radius:8px}
-    .link-box input{flex:1;border:none;background:transparent;font-size:.75rem}
-    .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}
+    :root {
+      --navy:#131921; --navy-2:#232f3e; --amber:#febd69; --yellow:#ffd814;
+      --orange:#fa8900; --link:#007185; --red:#cc0c39; --green:#007600;
+      --bg:#e3e6e6; --paper:#fff; --ink:#0f1111; --muted:#565959; --line:#d5d9d9;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:"Amazon Ember",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    body{background:var(--bg);color:var(--ink)}
+    a{color:var(--link);text-decoration:none}
+
+    /* Header */
+    .hd{background:var(--navy);color:#fff;position:sticky;top:0;z-index:60}
+    .hd-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px}
+    .logo{display:flex;align-items:baseline;gap:2px;font-weight:900;font-size:1.22rem;color:#fff;cursor:pointer;padding:4px 6px;border:1px solid transparent;border-radius:3px}
+    .logo:hover{border-color:#fff}
+    .logo em{font-style:normal;color:var(--amber);font-size:.9rem}
+    .loc{display:flex;flex-direction:column;font-size:.72rem;line-height:1.15;color:#ccc;cursor:pointer;padding:4px 6px;border:1px solid transparent;border-radius:3px}
+    .loc b{color:#fff;font-size:.82rem}
+    .search{flex:1;min-width:210px;display:flex;height:38px;border-radius:4px;overflow:hidden;background:#fff}
+    .search select{background:#e6e6e6;color:#0f1111;border:none;padding:0 8px;font-size:.78rem;border-right:1px solid #cdcdcd;cursor:pointer;max-width:120px}
+    .search input{flex:1;border:none;padding:0 10px;font-size:.9rem;outline:none}
+    .search button{width:46px;border:none;background:var(--amber);color:#111;font-size:1.05rem;font-weight:900;cursor:pointer}
+    .search button:hover{background:#f3a847}
+    .hd-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .tbtn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:3px;padding:6px 9px;font-size:.75rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .tbtn:hover{border-color:#fff}
+    .cart-pill{display:flex;align-items:center;gap:5px;background:var(--orange);color:#111;border:none;border-radius:4px;padding:7px 11px;font-weight:900;font-size:.82rem;cursor:pointer}
+
+    .hd-sub{background:var(--navy-2);color:#fff;display:flex;align-items:center;gap:4px;padding:5px 12px;overflow-x:auto;font-size:.82rem}
+    .hd-sub button{background:transparent;color:#fff;border:1px solid transparent;border-radius:3px;padding:4px 9px;cursor:pointer;white-space:nowrap;font-weight:600}
+    .hd-sub button.active,.hd-sub button:hover{border-color:#fff}
+
+    /* Layout */
+    .page{max-width:1440px;margin:0 auto;padding:0 12px 28px}
+    .hero{position:relative;background:linear-gradient(180deg,#232f3e 0%,#37475a 55%,var(--bg) 100%);padding:16px 12px 0;margin:0 -12px}
+    .hero-banner{max-width:1416px;margin:0 auto;background:linear-gradient(90deg,#131921 0%,#46072f 55%,#7a1c4b 100%);color:#fff;border-radius:6px 6px 0 0;padding:22px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-bottom:3px solid var(--amber)}
+    .hero-banner h1{font-size:1.35rem;font-weight:900}
+    .hero-banner p{font-size:.86rem;color:#f3e8ee;margin-top:4px}
+    .hero-cta{background:var(--yellow);color:#111;border:none;border-radius:999px;padding:9px 18px;font-weight:800;font-size:.84rem;cursor:pointer}
+
+    .collage{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:-6px;position:relative;z-index:2}
+    @media(min-width:680px){.collage{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1120px){.collage{grid-template-columns:repeat(4,1fr)}}
+    .box{background:var(--paper);padding:16px;border-radius:2px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .box h2{font-size:1.05rem;font-weight:800}
+    .box-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+    .box-tile{cursor:pointer;display:flex;flex-direction:column;gap:4px}
+    .box-tile img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;background:#f7f7f7}
+    .box-tile span{font-size:.76rem;color:#222;font-weight:600}
+    .box-link{font-size:.82rem;font-weight:700;color:var(--link);background:none;border:none;text-align:left;cursor:pointer;padding-top:4px}
+
+    /* Section & Product Cards */
+    .sec{background:var(--paper);margin-top:16px;padding:16px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .sec-head h2{font-size:1.15rem;font-weight:800}
+    .deals-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:760px){.deals-strip{grid-template-columns:repeat(4,1fr)}}
+    .p-card{border:1px solid #ececec;border-radius:4px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#fff}
+    .p-thumb{aspect-ratio:1/1;background:#f7f8f8;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;border-radius:3px}
+    .p-thumb img{width:100%;height:100%;object-fit:cover}
+    .badge-deal{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-size:.68rem;font-weight:800;padding:2px 6px;border-radius:2px}
+    .badge-prime{display:inline-block;background:#232f3e;color:var(--amber);font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:2px;width:fit-content}
+    .p-title{font-size:.86rem;font-weight:600;color:var(--ink);cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+    .p-title:hover{color:var(--link)}
+    .stars{color:#ffa41c;font-size:.78rem}
+    .stars b{color:var(--link);font-weight:600;margin-left:3px}
+    .price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+    .price-now{font-size:1.2rem;font-weight:800}
+    .price-was{font-size:.78rem;color:var(--muted);text-decoration:line-through}
+    .btn-y{background:var(--yellow);border:1px solid #fcd200;color:#0f1111;border-radius:999px;padding:7px 10px;font-size:.78rem;font-weight:700;cursor:pointer;width:100%}
+    .btn-o{background:var(--orange);border:1px solid #e67e00;color:#0f1111;border-radius:999px;padding:7px 10px;font-size:.78rem;font-weight:800;cursor:pointer;width:100%}
+
+    /* Amazon PDP */
+    .crumb{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted);padding:12px 0 8px;flex-wrap:wrap}
+    .pdp{background:#fff;padding:18px;border-radius:4px;display:grid;grid-template-columns:1fr;gap:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    @media(min-width:980px){.pdp{grid-template-columns:440px 1fr 280px}}
+    .pdp-gal{display:flex;flex-direction:column;gap:10px}
+    .pdp-stage{aspect-ratio:1/1;background:#f7f8f8;border:1px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:zoom-in;overflow:hidden}
+    .pdp-stage img{width:100%;height:100%;object-fit:contain}
+    .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .thumb{aspect-ratio:1/1;border:2px solid var(--line);border-radius:4px;overflow:hidden;cursor:pointer;background:#fff}
+    .thumb.active{border-color:var(--orange);box-shadow:0 0 0 2px rgba(250,137,0,.25)}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .pdp-mid h1{font-size:1.25rem;font-weight:700;line-height:1.35}
+    .hr{height:1px;background:#e7e7e7;margin:10px 0}
+    .swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .sw{border:1px solid #888c8c;background:#fff;border-radius:6px;padding:6px 11px;font-size:.8rem;font-weight:700;cursor:pointer}
+    .sw.active{border:2px solid var(--orange);background:#fff8f0}
+    .bullets{margin-left:18px;font-size:.86rem;line-height:1.65;color:#1f2323}
+    .buybox{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:9px;height:fit-content}
+    .stock-ok{color:var(--green);font-weight:800;font-size:1rem}
+    .stock-low{color:var(--red);font-weight:800;font-size:.95rem}
+    .share-row{display:flex;gap:6px;background:#f7f8f8;border:1px solid var(--line);border-radius:4px;padding:5px}
+    .share-row input{flex:1;border:none;background:transparent;font-size:.74rem}
+
+    /* Footer */
+    footer{margin-top:28px;background:var(--navy);color:#ddd;text-align:center;font-size:.82rem}
+    .ft-top{background:#37475a;color:#fff;padding:12px;cursor:pointer;font-weight:700}
+    .ft-bot{padding:20px 12px}
+
+    /* Drawer & Modals */
+    .drawer{position:fixed;top:0;right:-420px;width:100%;max-width:400px;height:100vh;background:#fff;z-index:120;transition:right .25s;display:flex;flex-direction:column;padding:16px;box-shadow:-8px 0 28px rgba(0,0,0,.3)}
+    .drawer.open{right:0}
+    .drawer-list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:14px;z-index:150}
     .modal.open{display:flex}
-    .modal-card{background:#fff;border-radius:14px;max-width:700px;width:100%;max-height:92vh;overflow:auto;padding:16px}
-    .zoom-box{aspect-ratio:4/3;background:#111;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0}
-    .zoom-box img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}
-    .drawer{position:fixed;top:0;right:-420px;width:100%;max-width:400px;height:100vh;background:#fff;box-shadow:-8px 0 28px rgba(0,0,0,.2);z-index:90;transition:right .25s;display:flex;flex-direction:column;padding:16px}
-    .drawer.open{right:0}.drawer-items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0}
-    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1921;color:#fff;padding:9px 14px;border-radius:999px;font-size:.82rem;display:none;z-index:200}
+    .modal-box{background:#fff;border-radius:8px;max-width:740px;width:100%;max-height:90vh;overflow:auto;padding:16px}
+    .zoom-stage{aspect-ratio:4/3;background:#111;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin:10px 0}
+    .zoom-stage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .2s}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:999px;font-size:.82rem;display:none;z-index:220}
     .toast.show{display:block}
+    .inp{padding:8px;border:1px solid var(--line);border-radius:4px;width:100%;font-size:.86rem}
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Ayesha Fashion &amp; Beauty Shop</div>
-    <div class="actions">
-      <button type="button" class="btn btn-light" onclick="toggleLang()">BN / EN</button>
-      <button type="button" class="btn btn-light" onclick="toggleCurr()">৳ / SAR</button>
-      <button type="button" class="btn btn-light" onclick="clearFilter()">All</button>
-      <button type="button" class="btn btn-accent" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
-      <a href="admin.html" class="btn btn-outline">Admin</a>
+  <header class="hd">
+    <div class="hd-top">
+      <div class="logo" onclick="goHome()"><span id="brandLogo">ayesha</span><em>.shop</em></div>
+      <div class="loc" onclick="cycleLoc()">
+        <span>Deliver to</span>
+        <b id="locLabel">Tabuk, KSA</b>
+      </div>
+      <div class="search">
+        <select id="catSelect" onchange="cat=this.value;if(activePdp)goHome();render()">
+          <option value="All">All</option>
+        </select>
+        <input id="searchBox" placeholder="Search Saree, Beauty, Jewellery..." oninput="if(activePdp)goHome();render()" />
+        <button type="button" onclick="if(activePdp)goHome();render()">🔍</button>
+      </div>
+      <div class="hd-tools">
+        <button type="button" class="tbtn" onclick="toggleLang()" id="langBtn">BN</button>
+        <button type="button" class="tbtn" onclick="toggleCurr()" id="currBtn">৳ BDT</button>
+        <button type="button" class="tbtn" onclick="openOrders()">Orders</button>
+        <button type="button" class="cart-pill" onclick="toggleCart(true)">🛒 <span id="cartCount">0</span></button>
+        <a href="admin.html" class="tbtn">Admin</a>
+      </div>
     </div>
+    <nav class="hd-sub" id="subBar"></nav>
   </header>
 
-  <main class="container">
-    <div class="toolbar">
-      <input id="searchBox" class="search" placeholder="Search saree, beauty, jewellery..." oninput="render()" />
-      <div class="pills" id="catPills"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </main>
+  <main class="page" id="app"></main>
 
-  <div class="modal" id="zoomModal" onclick="if(event.target.id==='zoomModal')closeZoom()">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 id="zmTitle"></h3>
-        <button type="button" class="btn btn-light" onclick="closeZoom()">✕</button>
+  <footer>
+    <div class="ft-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</div>
+    <div class="ft-bot">
+      <b id="ftShop">Ayesha Fashion &amp; Beauty Shop</b> • Customer Storefront • <a href="admin.html" style="color:var(--amber)">Admin Panel</a>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="tbtn" style="color:#111;border-color:#ccc" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-list" id="cartItems"></div>
+    <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px">
+      <div style="display:flex;gap:6px">
+        <input id="couponInp" class="inp" placeholder="Coupon code (optional)" />
+        <button type="button" class="sw" onclick="applyCoupon()">Apply</button>
       </div>
-      <div class="zoom-box"><img id="zmImg" src="" alt="" /></div>
+      <div style="font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between"><span>Subtotal</span><span id="cartSub">৳0</span></div>
+      <div style="font-size:.82rem;color:var(--green);display:flex;justify-content:space-between"><span>Discount</span><span id="cartDisc">-৳0</span></div>
+      <div style="font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between"><span>Delivery Fee</span><span id="cartDel">৳0</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:900;font-size:1.05rem"><span>Total</span><span id="cartTotal">৳0</span></div>
+      <input id="cName" class="inp" placeholder="Customer Name" />
+      <input id="cPhone" class="inp" placeholder="Phone Number" />
+      <input id="cAddr" class="inp" placeholder="Delivery Address" />
+      <select id="cPay" class="inp">
+        <option value="COD">Cash on Delivery (COD)</option>
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Bank/STC Pay">Bank / STC Pay</option>
+      </select>
+      <button type="button" class="btn-o" onclick="placeOrder()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Zoom Modal -->
+  <div class="modal" id="zoomModal" onclick="if(event.target.id==='zoomModal')closeZoom()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b id="zmTitle"></b>
+        <button type="button" class="tbtn" style="color:#111;border-color:#ccc" onclick="closeZoom()">✕</button>
+      </div>
+      <div class="zoom-stage"><img id="zmImg" src="" alt="" /></div>
       <div style="display:flex;gap:8px;align-items:center">
-        <button type="button" class="btn btn-light" onclick="setZoom(zoom-0.5)">-</button>
-        <button type="button" class="btn btn-light" onclick="setZoom(zoom+0.5)">+</button>
-        <button type="button" class="btn btn-light" onclick="setZoom(1)">Reset</button>
+        <button type="button" class="sw" onclick="setZoom(zoom-0.5)">-</button>
+        <button type="button" class="sw" onclick="setZoom(zoom+0.5)">+</button>
+        <button type="button" class="sw" onclick="setZoom(1)">100%</button>
         <span id="zmPct">100%</span>
       </div>
-      <div class="thumbs" id="zmThumbs"></div>
-      <p class="desc" id="zmDesc" style="margin-top:8px"></p>
-      <div class="details" id="zmDetails" style="margin-top:8px"></div>
     </div>
   </div>
 
-  <aside class="drawer" id="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3>Cart</h3>
-      <button type="button" class="btn btn-light" onclick="toggleCart(false)">Close</button>
+  <!-- Orders Modal -->
+  <div class="modal" id="ordersModal" onclick="if(event.target.id==='ordersModal')closeOrders()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3>My Orders</h3>
+        <button type="button" class="tbtn" style="color:#111;border-color:#ccc" onclick="closeOrders()">✕</button>
+      </div>
+      <div id="ordersList" style="display:flex;flex-direction:column;gap:8px;font-size:.85rem"></div>
     </div>
-    <div class="drawer-items" id="cartItems"></div>
-    <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px">
-      <div style="display:flex;justify-content:space-between;font-weight:800"><span>Total</span><span id="cartTotal"></span></div>
-      <input id="cName" placeholder="Customer Name" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
-      <input id="cPhone" placeholder="Phone" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
-      <input id="cAddr" placeholder="Address" style="padding:8px;border:1px solid var(--border);border-radius:8px" />
-      <button type="button" class="btn btn-primary" onclick="placeOrder()">Place Order</button>
-    </div>
-  </aside>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const SB_URL = "";
-    const SB_ANON = "";
     const $ = id => document.getElementById(id);
+    const getSettings = () => JSON.parse(localStorage.getItem("afbs_settings") || '{"shopName":"Ayesha Fashion & Beauty Shop","deliveryFee":80,"sarRate":32,"sbUrl":"","sbAnon":""}');
+    const settings = getSettings();
+    if (settings.shopName) { $("ftShop").textContent = settings.shopName; $("brandLogo").textContent = settings.shopName.split(" ")[0].toLowerCase(); }
 
-    const demo = (t,s,c1,c2) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="525"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="700" height="525" fill="url(#g)"/><rect x="60" y="60" width="140" height="34" rx="17" fill="#f5b942"/><text x="130" y="83" text-anchor="middle" fill="#1c1921" font-size="15" font-weight="800" font-family="sans-serif">DEMO</text><text x="350" y="250" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="sans-serif">${t}</text><text x="350" y="295" text-anchor="middle" fill="#f5e9f2" font-size="22" font-family="sans-serif">${s}</text></svg>`);
+    const SB_URL = settings.sbUrl || "";
+    const SB_ANON = settings.sbAnon || "";
+    const SAR_RATE = Number(settings.sarRate || 32);
+    const DELIVERY_FEE = Number(settings.deliveryFee || 80);
+
+    const demo = (t,s,c1,c2) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="720" height="720" fill="url(#g)"/><text x="360" y="330" text-anchor="middle" fill="#fff" font-size="46" font-weight="800" font-family="sans-serif">${t}</text><text x="360" y="388" text-anchor="middle" fill="#f7e8f0" font-size="26" font-family="sans-serif">${s}</text></svg>`);
 
     const DEFAULT_PRODUCTS = [
-      { id:"AF-101", name:"Royal Red Banarasi Saree", category:"Clothing", price:3200, sizes:["Free Size","With Blouse"], colors:["Royal Red","Maroon"], description:"Festive Banarasi saree with zari work.", details:{SKU:"AF-101",Fabric:"Silk Blend",Stock:"7 pcs"}, images:[demo("Saree","1/4 Front","#6a0f49","#9e1b32"),demo("Saree","2/4 Zoom","#7c1238","#4c0924"),demo("Saree","3/4 Side","#5c0e40","#2b051e"),demo("Saree","4/4 Detail","#8a1c4a","#4e0d2a")] },
-      { id:"AF-102", name:"Velvet Matte Beauty Duo", category:"Beauty", price:850, sizes:["Pack"], colors:["Rose","Crimson"], description:"Smooth matte lip & cheek duo.", details:{SKU:"AF-102",Weight:"2x4.5g",Stock:"12 pcs"}, images:[demo("Beauty","1/4 Front","#9d174d","#6a0f49"),demo("Beauty","2/4 Zoom","#be185d","#500724"),demo("Beauty","3/4 Side","#831843","#3b0729"),demo("Beauty","4/4 Box","#6a0f49","#28051c")] },
-      { id:"AF-103", name:"Bridal Kundan Set", category:"Jewellery", price:2450, sizes:["Adjustable"], colors:["Antique Gold","Pearl"], description:"Necklace and jhumka set.", details:{SKU:"AF-103",Plating:"Gold Tone",Stock:"5 pcs"}, images:[demo("Jewellery","1/4 Front","#4c0934","#92400e"),demo("Jewellery","2/4 Zoom","#6a0f49","#78350f"),demo("Jewellery","3/4 Side","#3b0729","#451a03"),demo("Jewellery","4/4 Box","#581c87","#3b0729")] }
+      { id:"AF-101", name:"Royal Red Banarasi Silk Saree with Golden Zari Border", category:"Clothing", price:3200, oldPrice:4300, cost:2200, stock:7, rating:4.8, reviews:142, sizes:["Free Size","With Blouse"], colors:["Royal Red","Maroon"], description:"Festive Banarasi saree with soft silk blend and golden zari work.", details:{SKU:"AF-101",Fabric:"Silk Blend",Occasion:"Wedding & Festive"}, images:[demo("Saree","Front View","#6a0f49","#9e1b32"),demo("Saree","Zoom View","#7c1238","#4c0924"),demo("Saree","Side View","#5c0e40","#2b051e"),demo("Saree","Border Detail","#8a1c4a","#4e0d2a")] },
+      { id:"AF-102", name:"Velvet Matte Lip & Cheek Beauty Duo Pack", category:"Beauty", price:850, oldPrice:1200, cost:520, stock:12, rating:4.6, reviews:98, sizes:["Pack of 2"], colors:["Rose","Crimson"], description:"Smooth matte lip & cheek duo for all-day wear.", details:{SKU:"AF-102",Weight:"2x4.5g",Finish:"Velvet Matte"}, images:[demo("Beauty","Front View","#9d174d","#6a0f49"),demo("Beauty","Swatch View","#be185d","#500724"),demo("Beauty","Side View","#831843","#3b0729"),demo("Beauty","Box View","#6a0f49","#28051c")] },
+      { id:"AF-103", name:"Bridal Antique Gold Kundan Necklace & Jhumka Set", category:"Jewellery", price:2450, oldPrice:3250, cost:1600, stock:5, rating:4.9, reviews:215, sizes:["Adjustable"], colors:["Antique Gold","Pearl White"], description:"Handcrafted bridal kundan set with matching earrings.", details:{SKU:"AF-103",Plating:"Antique Gold",Stone:"Kundan & Pearl"}, images:[demo("Jewellery","Front View","#4c0934","#92400e"),demo("Jewellery","Close-up","#6a0f49","#78350f"),demo("Jewellery","Angle View","#3b0729","#451a03"),demo("Jewellery","Case View","#581c87","#3b0729")] }
     ];
 
-    let lang="bn", curr="BDT", cat="All", zoom=1, activeIdx={}, selSize={}, selColor={}, products=DEFAULT_PRODUCTS.slice();
-    const filterId = new URLSearchParams(location.search).get("product") || "";
-    const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2000); };
-    const money = bdt => curr==="SAR" ? "SAR " + (Number(bdt||0)/32).toFixed(1) : "৳" + Number(bdt||0);
-    const toggleLang = () => { lang = lang==="bn"?"en":"bn"; render(); };
-    const toggleCurr = () => { curr = curr==="BDT"?"SAR":"BDT"; render(); renderCart(); };
+    const LOCS = ["Tabuk, KSA","Riyadh, KSA","Dhaka, BD","Chattogram, BD"];
+    let locIdx=0, lang="bn", curr="BDT", cat="All", zoom=1, activePdp="", activeImgIdx=0, selSize={}, selColor={}, selQty=1, appliedCoupon=null, products=DEFAULT_PRODUCTS.slice();
+
+    const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); };
+    const money = bdt => curr==="SAR" ? "SAR " + (Number(bdt||0)/SAR_RATE).toFixed(1) : "৳" + Math.round(Number(bdt||0));
     const linkOf = id => { const u=new URL(location.href); u.searchParams.set("product",id); return u.toString(); };
-    const clearFilter = () => { const u=new URL(location.href); u.searchParams.delete("product"); location.href=u.toString(); };
+    const normImgs = p => { const a=(p.images||[]).filter(Boolean).slice(0,4); while(a.length<4) a.push(a[0]||demo("Item","View","#6a0f49","#3b0729")); return a; };
+
+    function cycleLoc(){ locIdx=(locIdx+1)%LOCS.length; $("locLabel").textContent=LOCS[locIdx]; toast("Location: "+LOCS[locIdx]); }
+    function toggleLang(){ lang=lang==="bn"?"en":"bn"; $("langBtn").textContent=lang==="bn"?"BN":"EN"; render(); }
+    function toggleCurr(){ curr=curr==="BDT"?"SAR":"BDT"; $("currBtn").textContent=curr==="BDT"?"৳ BDT":"SAR"; render(); renderCart(); }
+    function goHome(){ activePdp=""; const u=new URL(location.href); u.searchParams.delete("product"); history.replaceState(null,"",u); render(); }
+    function openProduct(id){ activePdp=id; activeImgIdx=0; selQty=1; const u=new URL(location.href); u.searchParams.set("product",id); history.replaceState(null,"",u); render(); window.scrollTo({top:0,behavior:"smooth"}); }
 
     async function loadProducts(){
       const local = JSON.parse(localStorage.getItem("afbs_admin_products") || "null");
-      if(Array.isArray(local) && local.length) products = local;
+      if(Array.isArray(local) && local.length){
+        products = local.map(x=>({...x,oldPrice:Number(x.oldPrice||Math.round((x.price||0)*1.3)),stock:Number(x.stock??10),rating:x.rating||4.7,reviews:x.reviews||64,sizes:Array.isArray(x.sizes)&&x.sizes.length?x.sizes:["Free Size"],colors:Array.isArray(x.colors)&&x.colors.length?x.colors:["Default"]}));
+      }
       if(SB_URL && SB_ANON){
         try{
           const r = await fetch(`${SB_URL}/rest/v1/products?select=*&is_active=eq.true`,{headers:{apikey:SB_ANON,Authorization:`Bearer ${SB_ANON}`}});
           const rows = await r.json();
           if(Array.isArray(rows) && rows.length){
-            products = rows.map(x=>({id:x.id,name:x.name,category:x.category,price:Number(x.price),sizes:x.sizes||["Free Size"],colors:x.colors||["Default"],description:x.description||"",details:x.details||{},images:Array.isArray(x.images)&&x.images.length?x.images:DEFAULT_PRODUCTS[0].images}));
+            products = rows.map(x=>({id:x.id,name:x.name,category:x.category,price:Number(x.price),oldPrice:Number(x.old_price||Math.round(x.price*1.3)),stock:Number(x.stock??10),rating:4.8,reviews:100,sizes:x.sizes||["Free Size"],colors:x.colors||["Default"],description:x.description||"",details:x.details||{},images:Array.isArray(x.images)&&x.images.length?x.images:DEFAULT_PRODUCTS[0].images}));
           }
         }catch{}
       }
+      const pUrl = new URLSearchParams(location.search).get("product");
+      if(pUrl && products.some(x=>String(x.id)===String(pUrl))) activePdp = pUrl;
       render();
     }
 
-    function render(){
-      const cats=["All",...new Set(products.map(p=>p.category))];
-      $("catPills").innerHTML = cats.map(c=>`<button type="button" class="pill ${cat===c?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
-      const q=($("searchBox").value||"").toLowerCase().trim();
-      const list=products.filter(p=>(!filterId||String(p.id)===String(filterId))&&(cat==="All"||p.category===cat)&&(!q||(p.name+p.category+p.description).toLowerCase().includes(q)));
-      $("grid").innerHTML = list.map(p=>{
-        const imgs=(p.images||[]).slice(0,4); while(imgs.length<4) imgs.push(imgs[0]||demo("Item","Demo","#6a0f49","#3b0729"));
-        const idx=activeIdx[p.id]||0; const sz=selSize[p.id]||(p.sizes&&p.sizes[0])||"Free Size"; const cl=selColor[p.id]||(p.colors&&p.colors[0])||"Default";
-        const det=Object.entries(p.details||{}).map(([k,v])=>`<b>${k}:</b> ${v}`).join(" • ");
-        const safeLink=linkOf(p.id).replace(/'/g,"&#39;");
-        return `<article class="card">
-          <div class="main-img" onclick="openZoom('${p.id}',${idx})"><span class="badge">VIEW ${idx+1}/4</span><img src="${imgs[idx]}" alt="${p.name}"/></div>
-          <div class="thumbs">${imgs.map((u,i)=>`<div class="thumb ${i===idx?'active':''}" onclick="activeIdx['${p.id}']=${i};render()"><img src="${u}" alt=""/></div>`).join("")}</div>
-          <div class="body">
-            <div style="font-size:.72rem;font-weight:700;color:var(--primary)">${p.category}</div>
-            <div style="font-weight:800">${p.name}</div>
-            <div class="price">${money(p.price)}</div>
-            <div class="chips">${(p.sizes||["Free Size"]).map(s=>`<button type="button" class="chip ${sz===s?'active':''}" onclick="selSize['${p.id}']='${s}';render()">${s}</button>`).join("")}</div>
-            <div class="chips">${(p.colors||["Default"]).map(c=>`<button type="button" class="chip ${cl===c?'active':''}" onclick="selColor['${p.id}']='${c}';render()">${c}</button>`).join("")}</div>
-            <p class="desc">${p.description||""}</p>
-            <div class="details">${det}</div>
-            <div class="link-box"><input readonly value="${safeLink}"/><button type="button" class="btn btn-light" onclick="navigator.clipboard?.writeText('${safeLink}');toast('Copied!')">Copy</button></div>
-            <div class="card-actions"><button type="button" class="btn btn-primary" onclick="addCart('${p.id}')">${lang==='bn'?'কার্টে দিন':'Add to Cart'}</button><button type="button" class="btn btn-outline" onclick="openZoom('${p.id}',${idx})">Zoom</button></div>
-          </div></article>`;
-      }).join("");
+    function pCardHTML(p){
+      const imgs = normImgs(p);
+      const off = p.oldPrice && p.oldPrice>p.price ? Math.round((1-p.price/p.oldPrice)*100) : 0;
+      return `<article class="p-card">
+        <div class="p-thumb" onclick="openProduct('${p.id}')">
+          ${off?`<span class="badge-deal">-${off}%</span>`:""}
+          <img src="${imgs[0]}" alt="${p.name}"/>
+        </div>
+        <span class="badge-prime">Express COD</span>
+        <div class="p-title" onclick="openProduct('${p.id}')">${p.name}</div>
+        <div class="stars">★★★★★ <b>${p.reviews||80}</b></div>
+        <div class="price-line"><span class="price-now">${money(p.price)}</span>${p.oldPrice?`<span class="price-was">${money(p.oldPrice)}</span>`:""}</div>
+        <button type="button" class="btn-y" onclick="addCart('${p.id}',1)">${lang==='bn'?'কার্টে যোগ করুন':'Add to Cart'}</button>
+      </article>`;
     }
 
-    function openZoom(id,idx){
-      const p=products.find(x=>String(x.id)===String(id)); if(!p)return;
-      $("zmTitle").textContent=p.name;
-      $("zmDesc").textContent=p.description||"";
-      $("zmDetails").innerHTML=Object.entries(p.details||{}).map(([k,v])=>`<div><b>${k}:</b> ${v}</div>`).join("");
-      const imgs=p.images||[];
-      $("zmImg").src=imgs[idx]||imgs[0]||"";
-      $("zmThumbs").innerHTML=imgs.map((u,i)=>`<div class="thumb ${i===idx?'active':''}" onclick="$('zmImg').src='${u}';setZoom(1)"><img src="${u}"/></div>`).join("");
-      setZoom(1); $("zoomModal").classList.add("open");
+    function render(){
+      const cats = ["All",...new Set(products.map(p=>p.category))];
+      $("catSelect").innerHTML = cats.map(c=>`<option value="${c}" ${cat===c?'selected':''}>${c==='All'?'All':c}</option>`).join("");
+      $("subBar").innerHTML = ["All",...cats.filter(c=>c!=="All")].map(c=>`<button type="button" class="${cat===c&&!activePdp?'active':''}" onclick="cat='${c}';goHome()">${c==='All'?(lang==='bn'?'সব বিভাগ':'All'):c}</button>`).join("");
+
+      if(activePdp){
+        const p = products.find(x=>String(x.id)===String(activePdp));
+        if(!p){ goHome(); return; }
+        const imgs = normImgs(p);
+        const sz = selSize[p.id] || p.sizes[0] || "Free Size";
+        const cl = selColor[p.id] || p.colors[0] || "Default";
+        const off = p.oldPrice && p.oldPrice>p.price ? Math.round((1-p.price/p.oldPrice)*100) : 0;
+        const safeLink = linkOf(p.id).replace(/'/g,"&#39;");
+        const stockText = p.stock > 3 ? `<div class="stock-ok">${lang==='bn'?'স্টকে আছে':'In Stock'} (${p.stock})</div>` : (p.stock > 0 ? `<div class="stock-low">${lang==='bn'?'মাত্র কয়েকটি বাকি':'Only'} ${p.stock} left</div>` : `<div class="stock-low">Out of Stock</div>`);
+        $("app").innerHTML = `
+          <div class="crumb"><a href="#" onclick="event.preventDefault();goHome()">Results</a> › <span>${p.category}</span> › <b>${p.name}</b></div>
+          <section class="pdp">
+            <div class="pdp-gal">
+              <div class="pdp-stage" onclick="openZoom('${imgs[activeImgIdx]}','${p.name.replace(/'/g,"&#39;")}')"><img src="${imgs[activeImgIdx]}" alt="${p.name}"/></div>
+              <div class="thumbs">${imgs.map((u,i)=>`<div class="thumb ${i===activeImgIdx?'active':''}" onclick="activeImgIdx=${i};render()"><img src="${u}" alt=""/></div>`).join("")}</div>
+            </div>
+            <div class="pdp-mid">
+              <a href="#" onclick="event.preventDefault();cat='${p.category}';goHome()" style="font-size:.82rem;font-weight:700">Visit the ${settings.shopName||'Ayesha'} Store</a>
+              <h1>${p.name}</h1>
+              <div class="stars" style="margin-top:4px">★★★★★ <b>${p.rating||4.8} (${p.reviews||80} ratings)</b></div>
+              <div class="hr"></div>
+              <div class="price-line">
+                ${off?`<span style="color:var(--red);font-size:1.35rem;font-weight:700">-${off}%</span>`:""}
+                <span class="price-now" style="font-size:1.65rem">${money(p.price)}</span>
+              </div>
+              ${p.oldPrice?`<div class="price-was">List Price: ${money(p.oldPrice)}</div>`:""}
+              <div class="hr"></div>
+              <div><b style="font-size:.84rem">Size:</b> ${sz}<div class="swatches">${p.sizes.map(s=>`<button type="button" class="sw ${sz===s?'active':''}" onclick="selSize['${p.id}']='${s}';render()">${s}</button>`).join("")}</div></div>
+              <div style="margin-top:10px"><b style="font-size:.84rem">Colour:</b> ${cl}<div class="swatches">${p.colors.map(c=>`<button type="button" class="sw ${cl===c?'active':''}" onclick="selColor['${p.id}']='${c}';render()">${c}</button>`).join("")}</div></div>
+              <div class="hr"></div>
+              <b style="font-size:.9rem">${lang==='bn'?'এই প্রোডাক্ট সম্পর্কে':'About this item'}</b>
+              <p style="font-size:.88rem;margin:6px 0;line-height:1.5">${p.description||""}</p>
+              <ul class="bullets">${Object.entries(p.details||{}).map(([k,v])=>`<li><b>${k}:</b> ${v}</li>`).join("")}</ul>
+            </div>
+            <aside class="buybox">
+              <div class="price-now" style="font-size:1.45rem">${money(p.price)}</div>
+              <div style="font-size:.8rem;color:var(--muted)">Delivery: ${money(DELIVERY_FEE)} • COD available</div>
+              ${stockText}
+              <label style="font-size:.82rem;font-weight:700">Qty:
+                <select onchange="selQty=Number(this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid var(--line);margin-left:6px">
+                  ${[1,2,3,4,5].map(n=>`<option value="${n}" ${selQty===n?'selected':''}>${n}</option>`).join("")}
+                </select>
+              </label>
+              <button type="button" class="btn-y" onclick="addCart('${p.id}',selQty)">${lang==='bn'?'কার্টে যোগ করুন':'Add to Cart'}</button>
+              <button type="button" class="btn-o" onclick="addCart('${p.id}',selQty);toggleCart(true)">${lang==='bn'?'এখনই কিনুন':'Buy Now'}</button>
+              <div class="hr"></div>
+              <div style="font-size:.74rem;color:var(--muted)">Share product link:</div>
+              <div class="share-row"><input readonly value="${safeLink}"/><button type="button" class="sw" style="padding:3px 8px;font-size:.72rem" onclick="navigator.clipboard?.writeText('${safeLink}');toast('Copied!')">Copy</button></div>
+            </aside>
+          </section>`;
+        return;
+      }
+
+      const q = ($("searchBox").value||"").toLowerCase().trim();
+      const filtered = products.filter(p=>(cat==="All"||p.category===cat)&&(!q||(p.name+p.category+(p.description||"")).toLowerCase().includes(q)));
+      const collageCats = cats.filter(c=>c!=="All").slice(0,4);
+      const collageHTML = (!q && cat==="All") ? `
+        <div class="hero">
+          <div class="hero-banner">
+            <div>
+              <h1>${settings.shopName||'Ayesha Fashion & Beauty Shop'}</h1>
+              <p>${lang==='bn'?'শাড়ি, বিউটি কম্বো ও ব্রাইডাল জুয়েলারির নতুন কালেকশন — ৪-অ্যাঙ্গেল জুম ও ক্যাশ অন ডেলিভারি':'Sarees, beauty duos &amp; bridal jewellery — 4-angle zoom &amp; COD'}</p>
+            </div>
+            <button type="button" class="hero-cta" onclick="document.getElementById('dealsSec')?.scrollIntoView({behavior:'smooth'})">${lang==='bn'?'আজকের অফার দেখুন':'Shop Today’s Deals'}</button>
+          </div>
+        </div>
+        <section class="collage">
+          ${collageCats.map(c=>{
+            const items = products.filter(p=>p.category===c).slice(0,4);
+            return `<div class="box">
+              <h2>${c}</h2>
+              <div class="box-grid">
+                ${items.map(p=>`<div class="box-tile" onclick="openProduct('${p.id}')"><img src="${normImgs(p)[0]}" alt="${p.name}"/><span>${p.name.slice(0,22)}</span></div>`).join("")}
+              </div>
+              <button type="button" class="box-link" onclick="cat='${c}';render()">See all ${c}</button>
+            </div>`;
+          }).join("")}
+        </section>` : "";
+
+      $("app").innerHTML = `
+        ${collageHTML}
+        <section class="sec" id="dealsSec">
+          <div class="sec-head">
+            <h2>${cat==="All" ? (lang==='bn'?'জনপ্রিয় পণ্য ও ডিল':'Featured Results') : cat}</h2>
+            <span style="font-size:.82rem;color:var(--muted)">${filtered.length} items</span>
+          </div>
+          <div class="deals-strip">${filtered.map(pCardHTML).join("") || "<p>No products found.</p>"}</div>
+        </section>`;
     }
+
+    function openZoom(src,title){ $("zmImg").src=src; $("zmTitle").textContent=title; setZoom(1); $("zoomModal").classList.add("open"); }
     const setZoom=z=>{zoom=Math.min(3,Math.max(1,z));$("zmImg").style.transform=`scale(${zoom})`;$("zmPct").textContent=Math.round(zoom*100)+"%";};
     const closeZoom=()=>$("zoomModal").classList.remove("open");
 
+    function openOrders(){
+      const list = JSON.parse(localStorage.getItem("afbs_orders")||"[]");
+      $("ordersList").innerHTML = list.map(o=>`<div style="border:1px solid var(--line);border-radius:6px;padding:10px"><b>${o.id}</b> — ${o.status}<br/>${o.name} • ${money(o.totalBDT)} • <small>${o.date||""}</small></div>`).join("") || "No orders yet.";
+      $("ordersModal").classList.add("open");
+    }
+    const closeOrders=()=>$("ordersModal").classList.remove("open");
+
     const getCart=()=>JSON.parse(localStorage.getItem("afbs_cart")||"[]");
     const setCart=c=>{localStorage.setItem("afbs_cart",JSON.stringify(c));renderCart();};
-    function addCart(id){
+    function addCart(id,qty=1){
       const p=products.find(x=>String(x.id)===String(id)); if(!p)return;
       const sz=selSize[id]||(p.sizes&&p.sizes[0])||"Free Size", cl=selColor[id]||(p.colors&&p.colors[0])||"Default", c=getCart();
       const ex=c.find(i=>i.id===p.id&&i.size===sz&&i.color===cl);
-      if(ex)ex.qty++; else c.push({id:p.id,name:p.name,price:p.price,size:sz,color:cl,qty:1});
-      setCart(c); toast("Added!");
+      if(ex)ex.qty+=qty; else c.push({id:p.id,name:p.name,price:p.price,size:sz,color:cl,qty});
+      setCart(c); toast(lang==='bn'?'কার্টে যোগ হয়েছে':'Added to cart');
+    }
+    function applyCoupon(){
+      const code = ($("couponInp").value||"").trim().toUpperCase();
+      const coupons = JSON.parse(localStorage.getItem("afbs_coupons")||"[]");
+      const found = coupons.find(x=>String(x.code||"").toUpperCase()===code && x.active!==false);
+      if(!found){ appliedCoupon=null; toast("Invalid or inactive coupon"); }
+      else { appliedCoupon=found; toast(`Coupon ${found.code} applied!`); }
+      renderCart();
+    }
+    function calcCartTotals(c){
+      const sub = c.reduce((s,i)=>s+i.price*i.qty,0);
+      let disc = 0;
+      if(appliedCoupon && sub>0){
+        disc = appliedCoupon.type==="percent" ? Math.round(sub * (Number(appliedCoupon.value||0)/100)) : Number(appliedCoupon.value||0);
+        disc = Math.min(disc, sub);
+      }
+      const del = c.length ? DELIVERY_FEE : 0;
+      return { sub, disc, del, total: Math.max(0, sub - disc + del) };
     }
     const toggleCart=o=>{$("drawer").classList.toggle("open",o);renderCart();};
     function renderCart(){
       const c=getCart();
+      const {sub,disc,del,total} = calcCartTotals(c);
       $("cartCount").textContent=c.reduce((s,i)=>s+i.qty,0);
-      const tot=c.reduce((s,i)=>s+i.price*i.qty,0);
-      $("cartTotal").textContent=money(tot);
-      $("cartItems").innerHTML=c.map((i,idx)=>`<div style="border:1px solid var(--border);border-radius:8px;padding:8px;font-size:.82rem"><b>${i.name}</b><br/>${i.size} • ${i.color} • ${money(i.price)} × ${i.qty} <button type="button" class="btn btn-light" onclick="chg(${idx},-1)">-</button><button type="button" class="btn btn-light" onclick="chg(${idx},1)">+</button></div>`).join("")||"Empty";
+      $("cartSub").textContent=money(sub);
+      $("cartDisc").textContent="-"+money(disc);
+      $("cartDel").textContent=money(del);
+      $("cartTotal").textContent=money(total);
+      $("cartItems").innerHTML=c.map((i,idx)=>`<div style="border:1px solid var(--line);border-radius:6px;padding:8px;font-size:.82rem"><b>${i.name}</b><br/>${i.size} • ${i.color} • ${money(i.price)} × ${i.qty} <button type="button" class="sw" style="padding:2px 8px" onclick="chg(${idx},-1)">-</button><button type="button" class="sw" style="padding:2px 8px" onclick="chg(${idx},1)">+</button></div>`).join("")||"Cart is empty.";
     }
     const chg=(idx,d)=>{const c=getCart();c[idx].qty+=d;if(c[idx].qty<=0)c.splice(idx,1);setCart(c);};
     async function placeOrder(){
       const c=getCart(); if(!c.length)return toast("Cart empty");
-      const order={id:"ORD-"+Date.now().toString().slice(-5),date:new Date().toLocaleDateString(),name:$("cName").value||"Customer",phone:$("cPhone").value||"N/A",addr:$("cAddr").value||"N/A",payment:"COD",currency:curr,totalBDT:c.reduce((s,i)=>s+i.price*i.qty,0),status:"Order Received (Processing)",items:c};
+      const {sub,disc,del,total} = calcCartTotals(c);
+      const order={id:"ORD-"+Date.now().toString().slice(-5),date:new Date().toISOString().slice(0,10),name:$("cName").value||"Customer",phone:$("cPhone").value||"N/A",addr:$("cAddr").value||"N/A",payment:$("cPay").value,coupon:appliedCoupon?appliedCoupon.code:"",subtotalBDT:sub,discountBDT:disc,deliveryBDT:del,currency:curr,totalBDT:total,status:"Order Received (Processing)",items:c};
       const orders=JSON.parse(localStorage.getItem("afbs_orders")||"[]"); orders.unshift(order); localStorage.setItem("afbs_orders",JSON.stringify(orders));
       if(SB_URL&&SB_ANON){
-        try{await fetch(`${SB_URL}/rest/v1/orders`,{method:"POST",headers:{apikey:SB_ANON,Authorization:`Bearer ${SB_ANON}`,"Content-Type":"application/json"},body:JSON.stringify({id:order.id,customer_name:order.name,phone:order.phone,address:order.addr,payment_method:order.payment,currency:order.currency,total_amount:order.totalBDT,status:order.status,items:order.items})});}catch{}
+        try{await fetch(`${SB_URL}/rest/v1/orders`,{method:"POST",headers:{apikey:SB_ANON,Authorization:`Bearer ${SB_ANON}`,"Content-Type":"application/json"},body:JSON.stringify({id:order.id,customer_name:order.name,phone:order.phone,address:order.addr,payment_method:order.payment,currency:order.currency,delivery_fee:del,total_amount:total,status:order.status,items:order.items})});}catch{}
       }
+      appliedCoupon=null; $("couponInp").value="";
       setCart([]); toggleCart(false); toast("Order placed!");
     }
     loadProducts(); renderCart();
