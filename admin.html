@@ -515,6 +515,108 @@
         if(getSession()?.access_token){$("lockScreen").style.display="none";renderAll();}
       }
     })();
-  </script>
+  </script><script>
+(function () {
+  const BUCKET = "product-images";
+
+  function findClient() {
+    for (const k of ["sb", "supabaseClient", "supabase", "client"]) {
+      const v = window[k];
+      if (v && v.storage) return v;
+    }
+    return null;
+  }
+
+  function getImageInputs() {
+    const all = Array.from(document.querySelectorAll("input"));
+    const matched = all.filter((el) => {
+      const txt = `${el.id || ""} ${el.name || ""} ${el.placeholder || ""} ${el.ariaLabel || ""}`.toLowerCase();
+      return /image\s*[1-4]\s*url|img\s*[1-4]|photo\s*[1-4]/.test(txt);
+    });
+    if (matched.length) return matched.slice(0, 4);
+
+    const saveBtn = Array.from(document.querySelectorAll("button")).find((b) =>
+      /save\s*product/i.test(b.textContent || "")
+    );
+    if (!saveBtn) return [];
+    const prevInputs = all.filter((el) => {
+      if (!["text", "url", ""].includes((el.type || "").toLowerCase())) return false;
+      return (el.compareDocumentPosition(saveBtn) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    });
+    return prevInputs.slice(-4);
+  }
+
+  function attachUploaders() {
+    const inputs = getImageInputs();
+    inputs.forEach((input, idx) => {
+      if (input.dataset.fileUploadReady === "1") return;
+      input.dataset.fileUploadReady = "1";
+
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "display:flex;gap:8px;align-items:center;margin:6px 0 10px;flex-wrap:wrap;";
+
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.accept = "image/*";
+      fileInput.style.cssText = "max-width:220px;font-size:12px;";
+
+      const status = document.createElement("span");
+      status.style.cssText = "font-size:12px;color:#555;";
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+
+        const client = findClient();
+        if (!client) {
+          alert("Supabase client পাওয়া যায়নি। পেজ রিফ্রেশ করে দেখুন।");
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          alert("৫ MB-এর বড় ছবি সাপোর্ট করবে না।");
+          fileInput.value = "";
+          return;
+        }
+
+        status.textContent = "Uploading...";
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+        const base = file.name.replace(/\.[^/.]+$/, "").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 25) || "img";
+        const path = `products/${Date.now()}_${idx + 1}_${base}.${ext}`;
+
+        const { error } = await client.storage.from(BUCKET).upload(path, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type || "image/jpeg",
+        });
+
+        if (error) {
+          status.textContent = "Failed";
+          alert("Upload failed: " + error.message);
+          return;
+        }
+
+        const { data } = client.storage.from(BUCKET).getPublicUrl(path);
+        const url = data && data.publicUrl ? data.publicUrl : "";
+        input.value = url;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+        status.textContent = "Uploaded ✓";
+      });
+
+      wrap.appendChild(fileInput);
+      wrap.appendChild(status);
+      input.insertAdjacentElement("afterend", wrap);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachUploaders);
+  } else {
+    attachUploaders();
+  }
+  new MutationObserver(attachUploaders).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
 </body>
 </html>
