@@ -14,7 +14,7 @@
     body{background:var(--bg);color:var(--ink)}
 
     .lock{position:fixed;inset:0;background:var(--nav);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
-    .lock-box{background:#fff;padding:22px;border-radius:10px;width:min(360px,100%);display:flex;flex-direction:column;gap:10px}
+    .lock-box{background:#fff;padding:22px;border-radius:10px;width:min(400px,100%);display:flex;flex-direction:column;gap:10px}
 
     .hd{background:var(--nav);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:40}
     .hd-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -54,20 +54,28 @@
   <div class="lock" id="lockScreen">
     <div class="lock-box">
       <h3>Private ERP &amp; POS Login</h3>
-      <p class="note">Default PIN: <b>1234</b>. Change it in Settings after first login. For real perimeter protection, enforce Cloudflare Access on <code>/admin.html</code>.</p>
-      <input id="pinInp" class="inp" type="password" placeholder="Enter PIN" onkeydown="if(event.key==='Enter')unlock()" />
-      <button type="button" class="btn y" onclick="unlock()">Unlock Panel</button>
+      <p class="note">Supabase ইমেইল/পাসওয়ার্ড দিয়ে লগইন করুন। প্রথমবার Supabase URL ও Anon Key নিচেও দিতে পারেন (অথবা Settings-এ সেভ করুন)।</p>
+      <input id="lockSbUrl" class="inp" placeholder="Supabase URL (https://xxx.supabase.co)" />
+      <input id="lockSbKey" class="inp" placeholder="Supabase Anon Key" />
+      <input id="emailInp" class="inp" type="email" placeholder="Admin Email" />
+      <input id="passInp" class="inp" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')unlock()" />
+      <button type="button" class="btn y" onclick="unlock()">Login &amp; Unlock</button>
     </div>
   </div>
 
   <header class="hd">
-    <div><b id="hdrShop">Ayesha Fashion ERP &amp; POS</b> <span class="badge" id="hdrMode">DEMO</span> <span class="badge" id="hdrSync">LOCAL</span></div>
+    <div>
+      <b id="hdrShop">Ayesha Fashion ERP &amp; POS</b>
+      <span class="badge" id="hdrMode">DEMO</span>
+      <span class="badge" id="hdrSync">LOCAL</span>
+      <span class="badge" id="hdrUser">Signed out</span>
+    </div>
     <div class="hd-actions">
       <button type="button" onclick="syncFromSupabase()">Pull Cloud</button>
       <button type="button" onclick="pushProductsToSupabase()">Sync Products</button>
       <button type="button" onclick="exportJSON()">Export JSON</button>
       <label>Import JSON <input type="file" accept=".json" hidden onchange="importJSON(event)" /></label>
-      <button type="button" onclick="lockPanel()">Lock</button>
+      <button type="button" onclick="lockPanel()">Logout</button>
     </div>
   </header>
 
@@ -88,7 +96,6 @@
   <main class="wrap">
     <section class="kpis" id="kpiGrid"></section>
 
-    <!-- POS -->
     <section class="panel active" id="p-pos">
       <div class="card">
         <h3>POS / Manual Order (Auto Stock Deduct + Ledger + Invoice)</h3>
@@ -113,7 +120,6 @@
       </div>
     </section>
 
-    <!-- ORDERS -->
     <section class="panel" id="p-orders">
       <div class="card">
         <h3>Orders &amp; VAT-Ready Invoices</h3>
@@ -124,7 +130,6 @@
       </div>
     </section>
 
-    <!-- PRODUCTS -->
     <section class="panel" id="p-products">
       <div class="card">
         <h3>Add / Update Product (4 Images)</h3>
@@ -157,7 +162,6 @@
       </div>
     </section>
 
-    <!-- STOCK & LEDGER -->
     <section class="panel" id="p-stock">
       <div class="card">
         <h3>Stock Control</h3>
@@ -169,7 +173,6 @@
       </div>
     </section>
 
-    <!-- WAREHOUSES -->
     <section class="panel" id="p-warehouses">
       <div class="card">
         <h3>Warehouse Balances &amp; Transfer</h3>
@@ -191,7 +194,6 @@
       </div>
     </section>
 
-    <!-- SUPPLIERS -->
     <section class="panel" id="p-suppliers">
       <div class="card">
         <h3>Add Supplier</h3>
@@ -201,7 +203,6 @@
       <div class="card"><table><thead><tr><th>Name</th><th>Phone</th><th>Due</th></tr></thead><tbody id="supRows"></tbody></table></div>
     </section>
 
-    <!-- PURCHASE -->
     <section class="panel" id="p-purchase">
       <div class="card">
         <h3>Purchase Entry (Stock-In)</h3>
@@ -211,7 +212,6 @@
       <div class="card"><table><thead><tr><th>Date</th><th>Supplier</th><th>SKU</th><th>Qty</th><th>Cost</th></tr></thead><tbody id="puRows"></tbody></table></div>
     </section>
 
-    <!-- RETURNS -->
     <section class="panel" id="p-returns">
       <div class="card">
         <h3>Return / Refund</h3>
@@ -221,7 +221,6 @@
       <div class="card"><table><thead><tr><th>Date</th><th>Order</th><th>SKU</th><th>Qty</th><th>Refund</th></tr></thead><tbody id="retRows"></tbody></table></div>
     </section>
 
-    <!-- COUPONS -->
     <section class="panel" id="p-coupons">
       <div class="card">
         <h3>Coupons</h3>
@@ -231,7 +230,6 @@
       <div class="card"><table><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Status</th></tr></thead><tbody id="cpRows"></tbody></table></div>
     </section>
 
-    <!-- ACCOUNTS -->
     <section class="panel" id="p-accounts">
       <div class="card">
         <h3>Due, Cash Book &amp; Day Close</h3>
@@ -250,7 +248,6 @@
       <div class="card"><table><thead><tr><th>Date</th><th>Type</th><th>Note</th><th>Amount</th></tr></thead><tbody id="txRows"></tbody></table></div>
     </section>
 
-    <!-- SETTINGS & GATEWAY -->
     <section class="panel" id="p-settings">
       <div class="card">
         <h3>Shop, VAT, Editable Gateways &amp; Supabase Sync</h3>
@@ -261,7 +258,6 @@
           <input id="stDel" class="inp" type="number" placeholder="Delivery Fee (SAR)" />
           <input id="stRate" class="inp" type="number" placeholder="SAR to BDT Rate" />
           <input id="stVat" class="inp" type="number" step="0.01" placeholder="VAT Rate (e.g. 0.15)" />
-          <input id="stPin" class="inp" placeholder="Admin PIN" />
           <label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="stDemo" /> Demo Mode (No real charge)</label>
           <input id="stGwSA" class="inp" placeholder="SA Gateway Checkout URL (Moyasar/Tap/PayTabs)" />
           <input id="stGwBD" class="inp" placeholder="BD Gateway Checkout URL (SSLCommerz/bKash)" />
@@ -279,19 +275,86 @@
 
   <script>
     const $ = id => document.getElementById(id);
+    const AUTH_KEY = "afbs_sb_session";
     const load = (k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
     const save = (k,v)=>localStorage.setItem(k,JSON.stringify(v));
-    const toast = m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2400);};
+    const toast = m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove("show"),2600);};
     const today = ()=>new Date().toISOString().slice(0,10);
 
     const getSt = ()=>Object.assign({
       shopName:"Ayesha Fashion Beauty & Jewellery Shop",vatTrn:"",whatsapp:"966500000000",
-      deliveryFee:20,sarRate:32,vatRate:0.15,pin:"1234",demoMode:true,
+      deliveryFee:20,sarRate:32,vatRate:0.15,demoMode:true,
       saGatewayUrl:"",bdGatewayUrl:"",intlGatewayUrl:"",supabaseUrl:"",supabaseAnonKey:""
     },load("afbs_settings",{}));
 
-    function unlock(){if($("pinInp").value===getSt().pin){$("lockScreen").style.display="none";renderAll();}else toast("Wrong PIN");}
-    function lockPanel(){$("lockScreen").style.display="flex";$("pinInp").value="";}
+    function getSession(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"null");}catch{return null;}}
+    function setSession(s){if(s)localStorage.setItem(AUTH_KEY,JSON.stringify(s));else localStorage.removeItem(AUTH_KEY);}
+
+    async function sbSignIn(email,password){
+      const st=getSt();
+      if(!st.supabaseUrl||!st.supabaseAnonKey)throw new Error("Supabase URL & Anon Key required");
+      const base=st.supabaseUrl.replace(/\/$/,"");
+      const res=await fetch(`${base}/auth/v1/token?grant_type=password`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":st.supabaseAnonKey},
+        body:JSON.stringify({email,password})
+      });
+      const data=await res.json();
+      if(!res.ok)throw new Error(data.msg||data.error_description||"Login failed");
+      const sess={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+(data.expires_in||3600)*1000,email:data.user?.email||email};
+      setSession(sess);return sess;
+    }
+
+    async function sbRefreshSession(){
+      const st=getSt(), sess=getSession();
+      if(!sess?.refresh_token||!st.supabaseUrl||!st.supabaseAnonKey)return null;
+      const base=st.supabaseUrl.replace(/\/$/,"");
+      const res=await fetch(`${base}/auth/v1/token?grant_type=refresh_token`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json","apikey":st.supabaseAnonKey},
+        body:JSON.stringify({refresh_token:sess.refresh_token})
+      });
+      if(!res.ok){setSession(null);return null;}
+      const data=await res.json();
+      const next={access_token:data.access_token,refresh_token:data.refresh_token,expires_at:Date.now()+(data.expires_in||3600)*1000,email:data.user?.email||sess.email};
+      setSession(next);return next;
+    }
+
+    async function getAuthHeaders(extra={}){
+      const st=getSt();
+      let sess=getSession();
+      if(sess&&Date.now()>sess.expires_at-60000)sess=await sbRefreshSession();
+      if(!sess?.access_token)throw new Error("Not signed in to Supabase");
+      return Object.assign({"apikey":st.supabaseAnonKey,"Authorization":`Bearer ${sess.access_token}`},extra);
+    }
+
+    async function unlock(){
+      const st=getSt();
+      const u=$("lockSbUrl").value.trim(), k=$("lockSbKey").value.trim();
+      if(u&&k){st.supabaseUrl=u;st.supabaseAnonKey=k;save("afbs_settings",st);}
+      const email=$("emailInp").value.trim(), pass=$("passInp").value;
+      if(!email||!pass)return toast("Enter email & password");
+      try{
+        await sbSignIn(email,pass);
+        $("lockScreen").style.display="none";
+        $("passInp").value="";
+        renderAll();
+        toast("Signed in");
+      }catch(err){toast(err.message||"Login failed");}
+    }
+
+    async function lockPanel(){
+      const st=getSt(), sess=getSession();
+      if(sess?.access_token&&st.supabaseUrl&&st.supabaseAnonKey){
+        await fetch(`${st.supabaseUrl.replace(/\/$/,"")}/auth/v1/logout`,{
+          method:"POST",
+          headers:{"apikey":st.supabaseAnonKey,"Authorization":`Bearer ${sess.access_token}`}
+        }).catch(()=>{});
+      }
+      setSession(null);
+      $("hdrUser").textContent="Signed out";
+      $("lockScreen").style.display="flex";
+    }
 
     document.querySelectorAll("#tabBar .tab").forEach(btn=>btn.onclick=()=>{
       document.querySelectorAll("#tabBar .tab").forEach(b=>b.classList.remove("active"));
@@ -319,7 +382,19 @@
       printInvoice(order.id);renderAll();toast("POS sale completed");
     }
 
-    function setOrderStatus(id,status){const orders=load("afbs_orders",[]);const o=orders.find(x=>x.id===id);if(!o)return;o.status=status;save("afbs_orders",orders);renderAll();}
+    async function setOrderStatus(id,status){
+      const orders=load("afbs_orders",[]);const o=orders.find(x=>x.id===id);if(!o)return;
+      o.status=status;save("afbs_orders",orders);renderAll();
+      const st=getSt();
+      if(st.supabaseUrl&&st.supabaseAnonKey&&getSession()?.access_token){
+        try{
+          const hdrs=await getAuthHeaders({"Content-Type":"application/json","Prefer":"return=minimal"});
+          await fetch(`${st.supabaseUrl.replace(/\/$/,"")}/rest/v1/orders?id=eq.${encodeURIComponent(id)}`,{
+            method:"PATCH",headers:hdrs,body:JSON.stringify({status})
+          });
+        }catch(_){}
+      }
+    }
 
     function printInvoice(id){
       const o=load("afbs_orders",[]).find(x=>x.id===id);if(!o)return;
@@ -370,7 +445,7 @@
       const st=getSt();
       st.shopName=$("stShop").value||st.shopName;st.vatTrn=$("stVatTrn").value.trim();st.whatsapp=$("stWa").value||st.whatsapp;
       st.deliveryFee=Number($("stDel").value||0);st.sarRate=Number($("stRate").value||32);st.vatRate=Number($("stVat").value??0.15);
-      st.pin=$("stPin").value||st.pin;st.demoMode=$("stDemo").checked;
+      st.demoMode=$("stDemo").checked;
       st.saGatewayUrl=$("stGwSA").value.trim();st.bdGatewayUrl=$("stGwBD").value.trim();st.intlGatewayUrl=$("stGwINTL").value.trim();
       st.supabaseUrl=$("stSbUrl").value.trim();st.supabaseAnonKey=$("stSbKey").value.trim();
       save("afbs_settings",st);renderAll();toast("Settings saved");
@@ -378,21 +453,24 @@
 
     async function pushProductsToSupabase(){
       const st=getSt();if(!st.supabaseUrl||!st.supabaseAnonKey)return toast("Set Supabase URL & Anon Key first");
-      const prods=load("afbs_products",[]).map(p=>({id:p.id,name:p.name,category:p.cat,price_sar:p.price,mrp_sar:p.mrp,cost_sar:p.cost,stock:p.stock,sizes:p.sizes,colors:p.colors,description:p.desc,imgs:p.imgs}));
-      const res=await fetch(`${st.supabaseUrl.replace(/\/$/,"")}/rest/v1/products?on_conflict=id`,{
-        method:"POST",headers:{"Content-Type":"application/json","apikey":st.supabaseAnonKey,"Authorization":"Bearer "+st.supabaseAnonKey,"Prefer":"resolution=merge-duplicates,return=minimal"},
-        body:JSON.stringify(prods)
-      });
-      toast(res.ok?"Products synced to Supabase":"Supabase sync failed");
+      try{
+        const hdrs=await getAuthHeaders({"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=minimal"});
+        const prods=load("afbs_products",[]).map(p=>({id:p.id,name:p.name,category:p.cat,price_sar:p.price,mrp_sar:p.mrp,cost_sar:p.cost,stock:p.stock,sizes:p.sizes,colors:p.colors,description:p.desc,imgs:p.imgs}));
+        const res=await fetch(`${st.supabaseUrl.replace(/\/$/,"")}/rest/v1/products?on_conflict=id`,{method:"POST",headers:hdrs,body:JSON.stringify(prods)});
+        toast(res.ok?"Products synced to Supabase":"Sync failed ("+res.status+")");
+      }catch(err){toast(err.message||"Sign in first");}
     }
 
     async function syncFromSupabase(){
       const st=getSt();if(!st.supabaseUrl||!st.supabaseAnonKey)return toast("Set Supabase URL & Anon Key first");
-      const base=st.supabaseUrl.replace(/\/$/,""), hdrs={"apikey":st.supabaseAnonKey,"Authorization":"Bearer "+st.supabaseAnonKey};
-      const [pRes,oRes]=await Promise.all([fetch(`${base}/rest/v1/products?select=*`,{headers:hdrs}),fetch(`${base}/rest/v1/orders?select=*&order=created_at.desc`,{headers:hdrs})]);
-      if(pRes.ok){const rows=await pRes.json();if(rows.length){save("afbs_products",rows.map(r=>({id:r.id,name:r.name,cat:r.category||"General",price:r.price_sar||0,mrp:r.mrp_sar||0,cost:r.cost_sar||0,stock:r.stock||0,sizes:r.sizes||"Free",colors:r.colors||"Default",desc:r.description||"",imgs:r.imgs||[]})));}}
-      if(oRes.ok){const rows=await oRes.json();if(rows.length){save("afbs_orders",rows.map(r=>({id:r.id,date:r.order_date||today(),customer:r.customer,phone:r.phone,addr:r.address,country:r.country||"SA",payment:r.payment_method||"COD",paymentStatus:r.payment_status||"",status:r.status||"Order Received",items:r.items||[],total:r.total_sar||0})));}}
-      renderAll();toast("Pulled from Supabase");
+      try{
+        const hdrs=await getAuthHeaders();
+        const base=st.supabaseUrl.replace(/\/$/,"");
+        const [pRes,oRes]=await Promise.all([fetch(`${base}/rest/v1/products?select=*`,{headers:hdrs}),fetch(`${base}/rest/v1/orders?select=*&order=created_at.desc`,{headers:hdrs})]);
+        if(pRes.ok){const rows=await pRes.json();if(rows.length){save("afbs_products",rows.map(r=>({id:r.id,name:r.name,cat:r.category||"General",price:r.price_sar||0,mrp:r.mrp_sar||0,cost:r.cost_sar||0,stock:r.stock||0,sizes:r.sizes||"Free",colors:r.colors||"Default",desc:r.description||"",imgs:r.imgs||[]})));}}
+        if(oRes.ok){const rows=await oRes.json();if(rows.length){save("afbs_orders",rows.map(r=>({id:r.id,date:r.order_date||today(),customer:r.customer,phone:r.phone,addr:r.address,country:r.country||"SA",payment:r.payment_method||"COD",paymentStatus:r.payment_status||"",status:r.status||"Order Received",items:r.items||[],total:r.total_sar||0})));}}
+        renderAll();toast("Pulled from Supabase");
+      }catch(err){toast(err.message||"Sign in first");}
     }
 
     function exportJSON(){
@@ -406,9 +484,10 @@
     }
 
     function renderAll(){
-      const st=getSt(), prods=load("afbs_products",[]), orders=load("afbs_orders",[]), tx=load("afbs_tx",[]);
+      const st=getSt(), sess=getSession(), prods=load("afbs_products",[]), orders=load("afbs_orders",[]), tx=load("afbs_tx",[]);
       $("hdrShop").textContent=st.shopName;$("hdrMode").textContent=st.demoMode?"DEMO":"LIVE";
       $("hdrSync").textContent=(st.supabaseUrl&&st.supabaseAnonKey)?"SUPABASE":"LOCAL";
+      $("hdrUser").textContent=sess?.email?sess.email:"Signed out";
       const sales=orders.reduce((s,o)=>s+(o.total||0),0), low=prods.filter(p=>(p.stock||0)<=5).length, due=tx.filter(x=>x.type==="due").reduce((s,x)=>s+x.amt,0);
       $("kpiGrid").innerHTML=`<div class="kpi"><small>Total Sales</small><b>${sales.toFixed(2)} SAR</b></div><div class="kpi"><small>Orders</small><b>${orders.length}</b></div><div class="kpi"><small>Products</small><b>${prods.length}</b></div><div class="kpi"><small>Low Stock</small><b>${low}</b></div><div class="kpi"><small>Open Due</small><b>${due.toFixed(2)} SAR</b></div>`;
       $("posProd").innerHTML=prods.map(p=>`<option value="${p.id}">${p.id} - ${p.name} (${p.stock})</option>`).join("");
@@ -424,8 +503,18 @@
       $("retRows").innerHTML=load("afbs_returns",[]).map(r=>`<tr><td>${r.date}</td><td>${r.order}</td><td>${r.sku}</td><td>${r.qty}</td><td>${r.amt}</td></tr>`).join("");
       $("cpRows").innerHTML=load("afbs_coupons",[]).map(c=>`<tr><td>${c.code}</td><td>${c.type}</td><td>${c.val}</td><td>${c.active?'Active':'Off'}</td></tr>`).join("");
       $("txRows").innerHTML=tx.map(t=>`<tr><td>${t.date}</td><td>${t.type}</td><td>${t.note}</td><td>${t.amt}</td></tr>`).join("");
-      $("stShop").value=st.shopName;$("stVatTrn").value=st.vatTrn||"";$("stWa").value=st.whatsapp;$("stDel").value=st.deliveryFee;$("stRate").value=st.sarRate;$("stVat").value=st.vatRate??0.15;$("stPin").value=st.pin;$("stDemo").checked=st.demoMode!==false;$("stGwSA").value=st.saGatewayUrl;$("stGwBD").value=st.bdGatewayUrl;$("stGwINTL").value=st.intlGatewayUrl;$("stSbUrl").value=st.supabaseUrl;$("stSbKey").value=st.supabaseAnonKey;
+      $("stShop").value=st.shopName;$("stVatTrn").value=st.vatTrn||"";$("stWa").value=st.whatsapp;$("stDel").value=st.deliveryFee;$("stRate").value=st.sarRate;$("stVat").value=st.vatRate??0.15;$("stDemo").checked=st.demoMode!==false;$("stGwSA").value=st.saGatewayUrl;$("stGwBD").value=st.bdGatewayUrl;$("stGwINTL").value=st.intlGatewayUrl;$("stSbUrl").value=st.supabaseUrl;$("stSbKey").value=st.supabaseAnonKey;
+      $("lockSbUrl").value=st.supabaseUrl||"";$("lockSbKey").value=st.supabaseAnonKey||"";
     }
+
+    (async()=>{
+      renderAll();
+      const sess=getSession();
+      if(sess?.access_token){
+        if(Date.now()>sess.expires_at-60000)await sbRefreshSession();
+        if(getSession()?.access_token){$("lockScreen").style.display="none";renderAll();}
+      }
+    })();
   </script>
 </body>
 </html>
