@@ -1,435 +1,522 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin ERP — Ayesha Fashion Beauty Shop</title>
+  <title>Admin POS & ERP — Ayesha Fashion Beauty Shop</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <style>
-    :root{--noir:#121214;--plum:#4c1d95;--emerald:#0f766e;--gold:#d4af5a;--ivory:#f8f5ef;--card:#fff;--ink:#17171a;--muted:#66616e;--border:#e4dac8;--rose:#be123c;}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
-    body{background:var(--ivory);color:var(--ink);}
-    .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,var(--noir),var(--plum));}
-    .login-card{background:#fff;width:100%;max-width:390px;padding:28px;border-radius:14px;border-top:4px solid var(--gold);}
-    header{background:linear-gradient(90deg,var(--noir),#281544);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:50;}
-    header h1{font-size:16px;color:var(--gold);}
-    .nav-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid var(--border);}
-    .tab{border:1px solid var(--border);background:var(--ivory);padding:8px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-    .tab.active{background:var(--noir);color:var(--gold);border-color:var(--noir);}
-    .wrap{max-width:1360px;margin:0 auto;padding:16px 14px 60px;}
-    .panel{display:none;}.panel.active{display:block;}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px;}
-    .kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;border-left:4px solid var(--gold);}
-    .kpi.em{border-left-color:var(--emerald);}.kpi.pl{border-left-color:var(--plum);}.kpi.rs{border-left-color:var(--rose);}
-    .kpi small{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;}
-    .kpi strong{display:block;font-size:20px;margin-top:4px;}
-    .charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:16px;}
-    @media(max-width:900px){.charts-grid{grid-template-columns:1fr;}}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px;}
-    .card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
-    .grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;}
-    .field{margin-bottom:10px;}.field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-    .field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--ivory);}
-    .btn{border:none;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;background:var(--noir);color:#fff;}
-    .btn-gold{background:var(--gold);color:var(--noir);}.btn-em{background:var(--emerald);color:#fff;}.btn-danger{background:var(--rose);color:#fff;}.btn-sm{padding:5px 8px;font-size:11px;}
-    .table-wrap{overflow-x:auto;}
-    table{width:100%;border-collapse:collapse;font-size:12px;}
-    th,td{padding:8px 9px;border-bottom:1px solid var(--border);text-align:left;}
-    th{background:var(--ivory);color:var(--muted);}
-    .alert-low{color:var(--rose);font-weight:700;}
-    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;z-index:120;}
-    .modal-bg.open{display:flex;}
-    .invoice-sheet{background:#fff;width:100%;max-width:780px;max-height:92vh;overflow-y:auto;border-radius:14px;padding:24px;}
-    .inv-hero{background:linear-gradient(115deg,var(--noir) 0%,var(--plum) 62%,var(--emerald) 100%);color:#fff;padding:20px 24px;border-radius:14px 4px 28px 4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:3px solid var(--gold);}
-    .inv-logo{width:52px;height:52px;border-radius:10px;object-fit:cover;border:2px solid var(--gold);background:#fff;}
-    .inv-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0;font-size:13px;}
-    .inv-totals{margin-left:auto;max-width:310px;font-size:13px;}
-    .inv-totals div{display:flex;justify-content:space-between;padding:4px 0;}
-    .inv-totals .net{border-top:2px solid var(--noir);font-weight:800;font-size:15px;margin-top:6px;padding-top:6px;}
-    .inv-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;gap:16px;flex-wrap:wrap;}
-    .sig-box{text-align:center;min-width:180px;border-top:1px solid var(--ink);padding-top:6px;font-size:12px;}
-    .sig-box img{max-height:44px;display:block;margin:0 auto 4px;}
-    @media print{body *{visibility:hidden;}#invoiceSheet,#invoiceSheet *{visibility:visible;}.no-print{display:none!important;}#invoiceModal{position:static;background:none;display:block;padding:0;}#invoiceSheet{box-shadow:none;max-height:none;width:100%;max-width:100%;padding:0;}}
+    :root{
+      --bg:#FAF7F4;
+      --surface:#FFFFFF;
+      --ink:#1C161D;
+      --muted:#6B626C;
+      --plum:#2D142C;
+      --plum-soft:#4A2348;
+      --gold:#C59B47;
+      --gold-soft:#F6EFE0;
+      --border:#E9E1DC;
+      --shadow:0 12px 32px rgba(45,20,44,.07);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+
+    /* Luxury Login */
+    .login-box{
+      max-width:410px;margin:84px auto;background:var(--surface);padding:28px;
+      border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow)
+    }
+    .brand-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .monogram{
+      width:44px;height:44px;border-radius:12px;background:var(--plum);color:var(--gold);
+      display:grid;place-items:center;font-weight:800;border:1px solid rgba(197,155,71,.45)
+    }
+
+    /* App Shell */
+    .app{display:none;max-width:1280px;margin:0 auto;padding:20px}
+    .topbar{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+      background:var(--surface);border:1px solid var(--border);border-radius:18px;
+      padding:14px 20px;margin-bottom:16px;box-shadow:var(--shadow)
+    }
+    .topbar h2{margin:0;font-size:19px;color:var(--plum)}
+    .sub-tag{font-size:12px;color:var(--muted)}
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .tab{
+      padding:9px 14px;border:1px solid var(--border);background:var(--surface);
+      color:var(--muted);border-radius:999px;cursor:pointer;font-weight:600;font-size:13px;transition:.2s
+    }
+    .tab:hover{border-color:var(--gold);color:var(--plum)}
+    .tab.active{background:var(--plum);color:#fff;border-color:var(--plum);box-shadow:0 6px 18px rgba(45,20,44,.18)}
+
+    /* Panels */
+    .panel{
+      display:none;background:var(--surface);border:1px solid var(--border);
+      border-radius:20px;padding:20px;box-shadow:var(--shadow)
+    }
+    .panel.active{display:block}
+    h3{margin:0 0 12px;color:var(--plum);font-size:17px}
+
+    /* KPIs */
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{
+      background:var(--bg);border:1px solid var(--border);border-radius:14px;
+      padding:14px;border-left:4px solid var(--gold)
+    }
+    .kpi div{font-size:12px;color:var(--muted)}
+    .kpi strong{font-size:19px;color:var(--plum);display:block;margin-top:4px}
+
+    /* Inputs & Buttons */
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px}
+    input,select,textarea{
+      padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+      background:#fff;color:var(--ink);font-size:13.5px;outline:none;font-family:inherit
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    button{
+      padding:9px 14px;border:0;border-radius:10px;background:var(--plum);
+      color:#fff;font-weight:600;cursor:pointer;font-size:13px;transition:.2s
+    }
+    button:hover{background:var(--plum-soft)}
+    button.gold{background:var(--gold);color:var(--ink)}
+    button.sec{background:var(--gold-soft);color:var(--plum);border:1px solid rgba(197,155,71,.35)}
+    button.danger{background:#991b1b;color:#fff}
+
+    /* Tables */
+    .table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:14px}
+    table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+    th{background:var(--bg);color:var(--plum);font-weight:700;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+    td{padding:10px 12px;border-bottom:1px solid var(--border)}
+    tr:last-child td{border-bottom:0}
+
+    /* Status Pills */
+    .pill{padding:3px 10px;border-radius:999px;color:#fff;font-size:11px;font-weight:700}
+    .PAID{background:#15803d}.PARTIAL{background:#b45309}.DUE{background:#b91c1c}
+
+    .soft-box{
+      background:var(--bg);border:1px solid var(--border);border-radius:14px;
+      padding:14px;margin-top:12px
+    }
+    .z-box{
+      display:none;margin-top:16px;padding:16px;border:1.5px dashed var(--gold);
+      background:var(--gold-soft);border-radius:14px;color:var(--plum)
+    }
+    @media print{
+      .topbar,.tabs,.panel:not(#panel-closing),button{display:none!important}
+      #panel-closing{display:block!important;box-shadow:none;border:0}
+    }
   </style>
 </head>
 <body>
-<div id="loginView" class="login-wrap">
-  <div class="login-card">
-    <h2 style="margin-bottom:4px;">Admin Sign In</h2>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Ayesha Fashion Beauty Shop</p>
-    <div class="field"><label>Email</label><input id="lEmail" type="email" /></div>
-    <div class="field"><label>Password</label><input id="lPass" type="password" /></div>
-    <button class="btn btn-gold" style="width:100%;" onclick="doLogin()">Login</button>
-    <p id="lMsg" style="color:var(--rose);font-size:12px;margin-top:8px;"></p>
+
+<div id="loginBox" class="login-box">
+  <div class="brand-head">
+    <div class="monogram">AF</div>
+    <div>
+      <h3 style="margin:0">Admin Vault Login</h3>
+      <div class="sub-tag">Ayesha Fashion Beauty Shop</div>
+    </div>
+  </div>
+  <div style="display:grid;gap:10px">
+    <input id="email" type="email" placeholder="Admin Email" />
+    <input id="password" type="password" placeholder="Password" />
+    <button class="gold" onclick="loginAdmin()">Sign In to ERP</button>
   </div>
 </div>
 
-<div id="appView" style="display:none;">
-  <header>
-    <h1>AYESHA FASHION BEAUTY SHOP — ERP</h1>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <span id="adminEmail" style="font-size:12px;color:#e9d5ff;"></span>
-      <a class="btn btn-sm btn-gold" href="index.html" style="text-decoration:none;">Storefront</a>
-      <button class="btn btn-sm" onclick="doLogout()">Logout</button>
+<div id="app" class="app">
+  <div class="topbar">
+    <div class="brand-head" style="margin:0">
+      <div class="monogram">AF</div>
+      <div>
+        <h2>Ayesha Admin & Luxury ERP</h2>
+        <div class="sub-tag">Role-Locked Control • Inventory, POS, Due & Z-Report</div>
+      </div>
     </div>
-  </header>
+    <button class="sec" onclick="logoutAdmin()">Logout</button>
+  </div>
 
-  <nav class="nav-tabs">
-    <button class="tab active" onclick="openTab('dashboard',this)">Dashboard</button>
-    <button class="tab" onclick="openTab('products',this)">Products &amp; Stock</button>
-    <button class="tab" onclick="openTab('categories',this)">Categories</button>
-    <button class="tab" onclick="openTab('suppliers',this)">Suppliers &amp; Purchase</button>
-    <button class="tab" onclick="openTab('orders',this)">Orders &amp; Invoices</button>
-    <button class="tab" onclick="openTab('due',this)">Due Collection</button>
-    <button class="tab" onclick="openTab('returns',this)">Returns</button>
-    <button class="tab" onclick="openTab('cash',this)">Cashbook</button>
-    <button class="tab" onclick="openTab('closing',this)">Opening &amp; Closing</button>
-    <button class="tab" onclick="openTab('reports',this)">Reports</button>
-    <button class="tab" onclick="openTab('settings',this)">Settings</button>
-  </nav>
+  <div class="tabs">
+    <button class="tab active" data-tab="dash" onclick="switchTab('dash')">Dashboard</button>
+    <button class="tab" data-tab="products" onclick="switchTab('products')">Products</button>
+    <button class="tab" data-tab="purchases" onclick="switchTab('purchases')">Suppliers & Purchase</button>
+    <button class="tab" data-tab="orders" onclick="switchTab('orders')">Orders, Due & Return</button>
+    <button class="tab" data-tab="expenses" onclick="switchTab('expenses')">Expenses</button>
+    <button class="tab" data-tab="coupons" onclick="switchTab('coupons')">Coupons</button>
+    <button class="tab" data-tab="banners" onclick="switchTab('banners')">Banners</button>
+    <button class="tab" data-tab="reviews" onclick="switchTab('reviews')">Reviews</button>
+    <button class="tab" data-tab="reports" onclick="switchTab('reports')">W/M/Y Reports</button>
+    <button class="tab" data-tab="closing" onclick="switchTab('closing')">Closing & Z-Report</button>
+    <button class="tab" data-tab="settings" onclick="switchTab('settings')">Settings</button>
+  </div>
 
-  <main class="wrap">
-    <section id="tab-dashboard" class="panel active">
-      <div class="kpis">
-        <div class="kpi em"><small>Net Sales</small><strong id="kNetSales">৳0</strong></div>
-        <div class="kpi pl"><small>Units Sold</small><strong id="kUnits">0</strong></div>
-        <div class="kpi rs"><small>Total Due</small><strong id="kDue">৳0</strong></div>
-        <div class="kpi"><small>Opening Stock Value</small><strong id="kOpenStock">৳0</strong></div>
-        <div class="kpi em"><small>Current Stock Value</small><strong id="kCurStock">৳0</strong></div>
-        <div class="kpi rs"><small>Low Stock Alerts</small><strong id="kLowStock">0</strong></div>
-      </div>
-      <div class="charts-grid">
-        <div class="card">
-          <div class="card-head"><h3>Sales Trend</h3><select id="periodMode" onchange="renderCharts()"><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
-          <canvas id="salesChart" height="120"></canvas>
-        </div>
-        <div class="card"><div class="card-head"><h3>Payment Mix (Pie)</h3></div><canvas id="payPieChart" height="190"></canvas></div>
-      </div>
-      <div class="card"><div class="card-head"><h3>Low Stock Alerts</h3></div><div class="table-wrap" id="lowStockTable"></div></div>
-    </section>
+  <div id="panel-dash" class="panel active">
+    <div class="kpis" id="kpiBox"></div>
+    <div id="lowStockBox" class="soft-box"></div>
+  </div>
 
-    <section id="tab-products" class="panel">
-      <div class="card">
-        <h3>Add / Edit Product (Direct Image Upload)</h3>
-        <input type="hidden" id="pEditId" />
-        <div class="grid-form">
-          <div class="field"><label>Name *</label><input id="pName" /></div>
-          <div class="field"><label>SKU</label><input id="pSku" /></div>
-          <div class="field"><label>Category</label><select id="pCat"></select></div>
-          <div class="field"><label>Price *</label><input id="pPrice" type="number" /></div>
-          <div class="field"><label>Sale Price</label><input id="pSale" type="number" /></div>
-          <div class="field"><label>Cost Price</label><input id="pCost" type="number" value="0" /></div>
-          <div class="field"><label>Opening Stock</label><input id="pOpenStock" type="number" value="0" /></div>
-          <div class="field"><label>Current Stock</label><input id="pStock" type="number" value="10" /></div>
-          <div class="field"><label>Low Stock Alert</label><input id="pLow" type="number" value="5" /></div>
-          <div class="field"><label>Image File</label><input id="pImg" type="file" accept="image/*" /></div>
-        </div>
-        <div class="field"><label>Description</label><textarea id="pDesc" rows="2"></textarea></div>
-        <button class="btn btn-gold" onclick="saveProduct()">Save Product</button>
-        <button class="btn" onclick="resetProductForm()">Clear</button>
-        <span id="pMsg" style="margin-left:10px;font-size:12px;"></span>
-      </div>
-      <div class="card"><h3>Stock Inventory</h3><div class="table-wrap" id="productsTable"></div></div>
-    </section>
-
-    <section id="tab-categories" class="panel">
-      <div class="card">
-        <h3>Add Category</h3>
-        <div class="grid-form">
-          <div class="field"><label>Name *</label><input id="catName" /></div>
-          <div class="field"><label>Sort Order</label><input id="catOrder" type="number" value="0" /></div>
-          <div class="field"><label>Image</label><input id="catImg" type="file" accept="image/*" /></div>
-        </div>
-        <button class="btn btn-em" onclick="addCategory()">Save Category</button>
-      </div>
-      <div class="card"><h3>Categories</h3><div class="table-wrap" id="catTable"></div></div>
-    </section>
-
-    <section id="tab-suppliers" class="panel">
-      <div class="card">
-        <h3>Add Supplier</h3>
-        <div class="grid-form">
-          <div class="field"><label>Name *</label><input id="supName" /></div>
-          <div class="field"><label>Phone</label><input id="supPhone" /></div>
-          <div class="field"><label>Opening Due</label><input id="supDue" type="number" value="0" /></div>
-          <div class="field"><label>Address</label><input id="supAddr" /></div>
-        </div>
-        <button class="btn" onclick="addSupplier()">Save Supplier</button>
-      </div>
-      <div class="card">
-        <h3>Purchase Entry</h3>
-        <div class="grid-form">
-          <div class="field"><label>Supplier</label><select id="purSup"></select></div>
-          <div class="field"><label>Product</label><select id="purProd"></select></div>
-          <div class="field"><label>Qty *</label><input id="purQty" type="number" value="1" /></div>
-          <div class="field"><label>Unit Cost *</label><input id="purCost" type="number" value="0" /></div>
-          <div class="field"><label>Paid Now</label><input id="purPaid" type="number" value="0" /></div>
-          <div class="field"><label>Method</label><select id="purMethod"><option>Cash</option><option>ATM Card</option><option>bKash</option><option>Nagad</option><option>Online</option></select></div>
-        </div>
-        <button class="btn btn-gold" onclick="addPurchase()">Record Purchase</button>
-      </div>
-      <div class="card"><h3>Suppliers &amp; Purchases</h3><div class="table-wrap" id="purchaseTable"></div></div>
-    </section>
-
-    <section id="tab-orders" class="panel">
-      <div class="card"><h3>Orders &amp; Invoices</h3><div class="table-wrap" id="ordersTable"></div></div>
-    </section>
-
-    <section id="tab-due" class="panel">
-      <div class="card">
-        <h3>Collect Due Amount</h3>
-        <div class="grid-form">
-          <div class="field"><label>Due Order</label><select id="dueOrderSel"></select></div>
-          <div class="field"><label>Amount *</label><input id="dueAmt" type="number" /></div>
-          <div class="field"><label>Method</label><select id="dueMethod"><option>Cash</option><option>ATM Card</option><option>bKash</option><option>Nagad</option><option>Online</option></select></div>
-          <div class="field"><label>Reference</label><input id="dueRef" /></div>
-        </div>
-        <button class="btn btn-em" onclick="collectDue()">Record Collection</button>
-      </div>
-      <div class="card"><h3>Due Collection History</h3><div class="table-wrap" id="dueTable"></div></div>
-    </section>
-
-    <section id="tab-returns" class="panel">
-      <div class="card">
-        <h3>Record Return</h3>
-        <div class="grid-form">
-          <div class="field"><label>Order</label><select id="retOrderSel"></select></div>
-          <div class="field"><label>Product</label><select id="retProdSel"></select></div>
-          <div class="field"><label>Qty</label><input id="retQty" type="number" value="1" /></div>
-          <div class="field"><label>Refund</label><input id="retAmt" type="number" value="0" /></div>
-          <div class="field"><label>Method</label><select id="retMethod"><option>Cash</option><option>ATM Card</option><option>bKash</option><option>Nagad</option><option>Online</option></select></div>
-          <div class="field"><label>Reason</label><input id="retReason" /></div>
-        </div>
-        <button class="btn" onclick="addReturn()">Save Return</button>
-      </div>
-      <div class="card"><h3>Return History</h3><div class="table-wrap" id="returnTable"></div></div>
-    </section>
-
-    <section id="tab-cash" class="panel">
-      <div class="card">
-        <h3>Cashbook Entry</h3>
-        <div class="grid-form">
-          <div class="field"><label>Type</label><select id="clType"><option>Income</option><option>Expense</option><option>Refund</option></select></div>
-          <div class="field"><label>Title *</label><input id="clTitle" /></div>
-          <div class="field"><label>Amount *</label><input id="clAmount" type="number" /></div>
-          <div class="field"><label>Method</label><select id="clMethod"><option>Cash</option><option>ATM Card</option><option>bKash</option><option>Nagad</option><option>Online</option></select></div>
-        </div>
-        <button class="btn btn-gold" onclick="addCash()">Save Entry</button>
-      </div>
-      <div class="card"><h3>Cashbook</h3><div class="table-wrap" id="cashTable"></div></div>
-    </section>
-
-    <section id="tab-closing" class="panel">
-      <div class="card">
-        <div class="card-head">
-          <h3>Day Opening &amp; Closing Summary</h3>
-          <div style="display:flex;gap:8px;"><input type="date" id="closeDate" /><button class="btn btn-gold" onclick="runDayClosing()">Generate &amp; Close Day</button></div>
-        </div>
-        <div class="kpis" id="closeSummaryCards"></div>
-      </div>
-      <div class="card"><h3>Closing History</h3><div class="table-wrap" id="closingTable"></div></div>
-    </section>
-
-    <section id="tab-reports" class="panel">
-      <div class="card">
-        <div class="card-head"><h3>Table Chart Report</h3><select id="repType" onchange="renderReportTable()"><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></div>
-        <div class="table-wrap" id="reportTable"></div>
-      </div>
-    </section>
-
-    <section id="tab-settings" class="panel">
-      <div class="card">
-        <h3>Branding, Logo, Signature &amp; VAT</h3>
-        <div class="grid-form">
-          <div class="field"><label>Shop Name</label><input id="sName" /></div>
-          <div class="field"><label>Phone</label><input id="sPhone" /></div>
-          <div class="field"><label>Manager Name</label><input id="sMgr" /></div>
-          <div class="field"><label>VAT (%)</label><input id="sVat" type="number" step="0.01" /></div>
-          <div class="field"><label>bKash</label><input id="sBkash" /></div>
-          <div class="field"><label>Nagad</label><input id="sNagad" /></div>
-          <div class="field"><label>Inside Delivery</label><input id="sIn" type="number" /></div>
-          <div class="field"><label>Outside Delivery</label><input id="sOut" type="number" /></div>
-          <div class="field"><label>Logo</label><input id="sLogoFile" type="file" accept="image/*" /></div>
-          <div class="field"><label>Banner</label><input id="sBannerFile" type="file" accept="image/*" /></div>
-          <div class="field"><label>Signature</label><input id="sSigFile" type="file" accept="image/*" /></div>
-        </div>
-        <div class="field"><label>Address</label><input id="sAddr" /></div>
-        <div class="field"><label>Thank You Note</label><input id="sThanks" /></div>
-        <button class="btn btn-gold" onclick="saveSettings()">Save Settings</button>
-        <span id="sMsg" style="margin-left:10px;font-size:12px;"></span>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div id="invoiceModal" class="modal-bg" onclick="if(event.target===this)closeInvoice()">
-  <div id="invoiceSheet" class="invoice-sheet">
-    <div class="inv-hero">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <img id="invLogo" class="inv-logo" src="" alt="Logo" />
-        <div><h2 id="invShopName" style="color:var(--gold);font-size:20px;">Ayesha Fashion Beauty Shop</h2><small id="invShopAddr"></small></div>
-      </div>
-      <div style="text-align:right;"><div style="font-size:22px;font-weight:800;">INVOICE</div><div id="invNo"></div><div id="invDate"></div></div>
+  <div id="panel-products" class="panel">
+    <h3>Add / Edit Product</h3>
+    <div class="grid2">
+      <input type="hidden" id="prodId" />
+      <input id="prodName" placeholder="Name *" />
+      <input id="prodCategory" placeholder="Category" />
+      <input id="prodSku" placeholder="SKU" />
+      <input id="prodCost" type="number" step="0.01" placeholder="Cost Price" />
+      <input id="prodPrice" type="number" step="0.01" placeholder="Sell Price *" />
+      <input id="prodDiscount" type="number" step="0.01" placeholder="Discount Price" />
+      <input id="prodStock" type="number" placeholder="Stock" />
+      <input type="file" accept="image/*" onchange="uploadImg(this,'prodImgUrl','prodPrev')" />
+      <input id="prodImgUrl" placeholder="Image URL" />
+      <textarea id="prodDesc" placeholder="Description" style="grid-column:1/-1"></textarea>
     </div>
-    <div class="inv-meta">
-      <div><strong>Bill To:</strong> <span id="invCust"></span><br><small id="invPhoneAddr"></small></div>
-      <div style="text-align:right;"><strong>Status:</strong> <span id="invPayStatus"></span><br><strong>Method:</strong> <span id="invPayMethod"></span></div>
+    <img id="prodPrev" style="display:none;width:84px;height:84px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid var(--border)" />
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="gold" onclick="saveProduct()">Save Product</button>
+      <button class="sec" onclick="resetProd()">Clear</button>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>SL No</th><th>Product Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody id="invItems"></tbody></table></div>
-    <div class="inv-totals">
-      <div><span>Subtotal</span><span id="invSub"></span></div>
-      <div><span>Discount</span><span id="invDisc"></span></div>
-      <div><span>VAT</span><span id="invVat"></span></div>
-      <div><span>Delivery</span><span id="invDel"></span></div>
-      <div><span>Gross Total</span><span id="invGross"></span></div>
-      <div class="net"><span>Net Amount</span><span id="invNet"></span></div>
-      <div><span>Paid</span><span id="invPaid"></span></div>
-      <div><span>Due</span><span id="invDue"></span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Name</th><th>Cat</th><th>Cost</th><th>Sell</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="prodRows"></tbody></table>
     </div>
-    <div class="inv-foot">
-      <p id="invThanks" style="font-size:13px;color:var(--muted);max-width:420px;"></p>
-      <div class="sig-box"><img id="invSigImg" src="" style="display:none;" /><span id="invMgrName">Manager Signature</span></div>
+  </div>
+
+  <div id="panel-purchases" class="panel">
+    <h3>Add Supplier</h3>
+    <div class="grid2">
+      <input id="supName" placeholder="Supplier Name" />
+      <input id="supPhone" placeholder="Phone" />
+      <button class="sec" onclick="saveSupplier()">Add Supplier</button>
     </div>
-    <div class="no-print" style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end;">
-      <button class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
-      <button class="btn" onclick="closeInvoice()">Close</button>
+    <h3 style="margin-top:20px">Purchase Stock-In (Auto Stock +)</h3>
+    <div class="grid2">
+      <select id="purSupplier"></select>
+      <select id="purProduct"></select>
+      <input id="purQty" type="number" placeholder="Qty" />
+      <input id="purCost" type="number" step="0.01" placeholder="Unit Cost" />
+      <input id="purPaid" type="number" step="0.01" placeholder="Paid Amount" value="0" />
+      <button class="gold" onclick="savePurchase()">Record Purchase</button>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Date</th><th>Invoice</th><th>Total</th><th>Paid</th></tr></thead><tbody id="purRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-orders" class="panel">
+    <h3>Orders, Due Collection & Returns</h3>
+    <div class="table-wrap">
+      <table><thead><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead><tbody id="orderRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-expenses" class="panel">
+    <h3>Expenses (Cash-Out)</h3>
+    <div class="grid2">
+      <input id="expTitle" placeholder="Title" />
+      <input id="expAmount" type="number" step="0.01" placeholder="Amount" />
+      <select id="expMethod"><option value="cash">Cash</option><option value="atm">ATM</option><option value="bkash">Mobile</option></select>
+      <button class="gold" onclick="addExpense()">Add Expense</button>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Date</th><th>Title</th><th>Method</th><th>Amount</th></tr></thead><tbody id="expRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-coupons" class="panel">
+    <h3>Coupons</h3>
+    <div class="grid2">
+      <input id="cpCode" placeholder="CODE" />
+      <select id="cpType"><option value="percent">Percent</option><option value="fixed">Fixed</option></select>
+      <input id="cpVal" type="number" step="0.01" placeholder="Value" />
+      <input id="cpMin" type="number" step="0.01" placeholder="Min" value="0" />
+      <input id="cpLimit" type="number" placeholder="Usage Limit (optional)" />
+      <button class="gold" onclick="addCoupon()">Save Coupon</button>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Used/Limit</th><th>Action</th></tr></thead><tbody id="cpRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-banners" class="panel">
+    <h3>Offer Banners</h3>
+    <div class="grid2">
+      <input type="hidden" id="banId" />
+      <input id="banTitle" placeholder="Title *" />
+      <input id="banBadge" placeholder="Badge" />
+      <input type="file" accept="image/*" onchange="uploadImg(this,'banImgUrl','banPrev')" />
+      <input id="banImgUrl" placeholder="Image URL *" />
+      <input id="banSub" placeholder="Subtitle" />
+      <input id="banLink" placeholder="Link URL" />
+    </div>
+    <img id="banPrev" style="display:none;width:130px;height:66px;object-fit:cover;border-radius:10px;margin-top:10px;border:1px solid var(--border)" />
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="gold" onclick="saveBanner()">Save Banner</button>
+      <button class="sec" onclick="resetBan()">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead><tbody id="banRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-reviews" class="panel">
+    <h3>Customer Reviews Moderation</h3>
+    <div class="table-wrap">
+      <table><thead><tr><th>Customer</th><th>Rating</th><th>Comment</th><th>Approved</th><th>Actions</th></tr></thead><tbody id="revRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-reports" class="panel">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <select id="repPeriod" onchange="loadErpReports()">
+        <option value="week">Weekly</option><option value="month">Monthly</option><option value="year">Yearly</option>
+      </select>
+      <button class="gold" onclick="captureSnapshot()">Snapshot Stock Now</button>
+    </div>
+    <div class="kpis" id="stockValueCards"></div>
+    <div id="periodSummaryText" class="soft-box"></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Period</th><th>Orders</th><th>Sales</th><th>Purchases</th><th>Expenses</th><th>Returns</th><th>Net</th></tr></thead><tbody id="periodReportRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="panel-closing" class="panel">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <label>Country:
+        <select id="selCountry" onchange="loadChannelsAndExpected()">
+          <option value="SA">SA</option><option value="BD">BD</option><option value="AE">AE</option><option value="QA">QA</option>
+          <option value="GB">GB</option><option value="IN">IN</option><option value="US">US</option><option value="CN">CN</option>
+          <option value="LK">LK</option><option value="RU">RU</option>
+        </select>
+      </label>
+      <button class="sec" onclick="chMgr.style.display=chMgr.style.display==='none'?'block':'none'">+ Add / Edit App</button>
+    </div>
+    <div id="chMgr" class="soft-box" style="display:none">
+      <div class="grid2">
+        <input id="chKey" placeholder="key" /><input id="chLabel" placeholder="Name" />
+        <select id="chCat"><option value="delivery_app">Delivery App</option><option value="mobile">Mobile</option><option value="card">Card</option><option value="cash">Cash</option></select>
+        <button class="sec" onclick="saveChannel()">Add App</button>
+      </div>
+      <div id="chList" style="margin-top:10px"></div>
+    </div>
+    <h3 style="margin-top:18px">Closing Register</h3>
+    <div id="channelCountInputs" class="grid2"></div>
+    <div id="closingSummary" class="soft-box"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="gold" onclick="closeRegister()">Close & Save Z-Report</button>
+      <button class="sec" onclick="loadChannelsAndExpected()">Refresh</button>
+    </div>
+    <div id="zReportBox" class="z-box"></div>
+  </div>
+
+  <div id="panel-settings" class="panel">
+    <h3>Shop Settings</h3>
+    <div class="grid2">
+      <input id="stName" placeholder="Shop Name" /><input id="stCurrency" placeholder="Currency" />
+      <input id="stVat" type="number" step="0.01" placeholder="VAT %" /><input id="stDelivery" type="number" step="0.01" placeholder="Delivery Fee" />
+      <button class="gold" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
 </div>
 
 <script>
-  const SUPABASE_URL="https://ffcjzehmddxqtgvcswlb.supabase.co";
-  const SUPABASE_ANON_KEY="sb_publishable_V9PzLiuZV1a9CKN3xk2C0Q_HUhAtT3y";
-  const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  let state={settings:{},categories:[],products:[],suppliers:[],purchases:[],orders:[],dues:[],returns:[],cash:[],closings:[],weekly:[],monthly:[],yearly:[]};
-  let salesChart=null,pieChart=null;
-  const cur=()=>state.settings.currency_symbol||"৳";
+let prods=[], orders=[], channels=[], expectedMap={}, openingCash=0, cashOutToday=0, dueCollectedToday=0, totalSalesToday=0;
 
-  function openTab(name,btn){document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById("tab-"+name).classList.add("active");btn.classList.add("active");}
-  async function checkAuth(){const{data:{session}}=await sb.auth.getSession();if(!session){document.getElementById("loginView").style.display="flex";document.getElementById("appView").style.display="none";return;}document.getElementById("loginView").style.display="none";document.getElementById("appView").style.display="block";document.getElementById("adminEmail").textContent=session.user.email;document.getElementById("closeDate").valueAsDate=new Date();await loadAll();}
-  async function doLogin(){const{error}=await sb.auth.signInWithPassword({email:document.getElementById("lEmail").value.trim(),password:document.getElementById("lPass").value});if(error){document.getElementById("lMsg").textContent=error.message;return;}checkAuth();}
-  async function doLogout(){await sb.auth.signOut();checkAuth();}
-  async function uploadAsset(file,folder){const path=`${folder}/${Date.now()}-${file.name.replace(/\s+/g,"-")}`;const{error}=await sb.storage.from("product-images").upload(path,file);if(error)throw error;return sb.storage.from("product-images").getPublicUrl(path).data.publicUrl;}
+async function audit(action, table_name, record_id='', details={}){
+  await sb.from('audit_logs').insert({ actor_id:(await sb.auth.getUser()).data.user?.id, action, table_name, record_id:String(record_id), details });
+}
 
-  async function loadAll(){
-    const[s,c,p,sup,pur,o,d,r,ca,cl,w,m,y]=await Promise.all([
-      sb.from("settings").select("*").eq("id",1).maybeSingle(),sb.from("categories").select("*").order("sort_order"),
-      sb.from("products").select("*").order("created_at",{ascending:false}),sb.from("suppliers").select("*").order("name"),
-      sb.from("purchases").select("*").order("created_at",{ascending:false}),sb.from("orders").select("*").order("created_at",{ascending:false}),
-      sb.from("due_collections").select("*").order("created_at",{ascending:false}),sb.from("returns").select("*").order("created_at",{ascending:false}),
-      sb.from("cash_logs").select("*").order("created_at",{ascending:false}),sb.from("day_closings").select("*").order("close_date",{ascending:false}),
-      sb.from("v_sales_weekly").select("*").limit(12),sb.from("v_sales_monthly").select("*").limit(12),sb.from("v_sales_yearly").select("*").limit(6)
-    ]);
-    state={settings:s.data||{},categories:c.data||[],products:p.data||[],suppliers:sup.data||[],purchases:pur.data||[],orders:o.data||[],dues:d.data||[],returns:r.data||[],cash:ca.data||[],closings:cl.data||[],weekly:w.data||[],monthly:m.data||[],yearly:y.data||[]};
-    renderKPIs();renderCharts();renderProducts();renderCategories();renderSuppliersAndPurchases();renderOrders();renderDues();renderReturns();renderCash();renderClosings();renderReportTable();fillSettingsForm();
-  }
+async function loginAdmin(){
+  const { data, error } = await sb.auth.signInWithPassword({ email:email.value.trim(), password:password.value });
+  if (error) return alert(error.message);
+  await checkAdminGuard(data.user.id);
+}
+async function checkAdminGuard(uid){
+  const { data } = await sb.from('user_roles').select('role').eq('user_id',uid).maybeSingle();
+  if (!data || data.role !== 'admin') { await sb.auth.signOut(); return alert('Admin only'); }
+  loginBox.style.display='none'; app.style.display='block'; loadDashboard();
+}
+sb.auth.onAuthStateChange((ev)=>{ if(ev==='SIGNED_OUT'){ app.style.display='none'; loginBox.style.display='block'; } });
+async function logoutAdmin(){ await sb.auth.signOut(); }
 
-  function renderKPIs(){
-    const valid=state.orders.filter(o=>o.status!=="Cancelled");
-    const net=valid.reduce((s,o)=>s+Number(o.net_amount||o.total_amount||0),0);
-    const units=valid.reduce((s,o)=>s+Number(o.total_qty||0),0);
-    const due=valid.reduce((s,o)=>s+Number(o.due_amount||0),0);
-    const openS=state.products.reduce((s,p)=>s+Number(p.opening_stock||0)*Number(p.cost_price||p.price||0),0);
-    const curS=state.products.reduce((s,p)=>s+Number(p.stock||0)*Number(p.cost_price||p.price||0),0);
-    const low=state.products.filter(p=>Number(p.stock||0)<=Number(p.low_stock_alert??5));
-    document.getElementById("kNetSales").textContent=cur()+net.toFixed(0);document.getElementById("kUnits").textContent=units;
-    document.getElementById("kDue").textContent=cur()+due.toFixed(0);document.getElementById("kOpenStock").textContent=cur()+openS.toFixed(0);
-    document.getElementById("kCurStock").textContent=cur()+curS.toFixed(0);document.getElementById("kLowStock").textContent=low.length;
-    document.getElementById("lowStockTable").innerHTML=low.length?`<table><thead><tr><th>Product</th><th>Stock</th><th>Alert</th></tr></thead><tbody>${low.map(p=>`<tr><td>${p.name}</td><td class="alert-low">${p.stock}</td><td>${p.low_stock_alert}</td></tr>`).join("")}</tbody></table>`:`<p style="color:var(--muted);font-size:13px;">No low stock alerts.</p>`;
-  }
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+t).classList.add('active');
+  ({dash:loadDashboard,products:loadProducts,purchases:loadPurchasesTab,orders:loadOrders,expenses:loadExpenses,coupons:loadCoupons,banners:loadBannersAdmin,reviews:loadReviewsAdmin,reports:loadErpReports,closing:loadChannelsAndExpected,settings:loadSettings})[t]?.();
+}
 
-  function renderCharts(){
-    const mode=document.getElementById("periodMode").value, rows=(state[mode]||[]).slice().reverse();
-    if(salesChart)salesChart.destroy();
-    salesChart=new Chart(document.getElementById("salesChart"),{type:"bar",data:{labels:rows.map(r=>r.period_start),datasets:[{label:`Net Sales (${mode})`,data:rows.map(r=>Number(r.net_sales||0)),backgroundColor:"#4c1d95",borderRadius:6}]}});
-    const methods=["Cash","ATM Card","bKash","Nagad","Online"];
-    if(pieChart)pieChart.destroy();
-    pieChart=new Chart(document.getElementById("payPieChart"),{type:"pie",data:{labels:methods,datasets:[{data:methods.map(m=>state.orders.filter(o=>o.payment_method===m).reduce((s,o)=>s+Number(o.paid_amount||0),0)),backgroundColor:["#121214","#d4af5a","#0f766e","#5b21b6","#be123c"]}]}});
-  }
+async function uploadImg(input, urlId, prevId){
+  const file = input.files?.[0]; if(!file) return;
+  const ext = (file.name.split('.').pop()||'jpg').toLowerCase();
+  const path = `uploads/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const { error } = await sb.storage.from('product-images').upload(path, file);
+  if (error) return alert(error.message);
+  const { data } = sb.storage.from('product-images').getPublicUrl(path);
+  document.getElementById(urlId).value = data.publicUrl;
+  const prev = document.getElementById(prevId); prev.src = data.publicUrl; prev.style.display='block';
+}
 
-  function renderProducts(){
-    document.getElementById("pCat").innerHTML=`<option value="">Select</option>`+state.categories.map(c=>`<option value="${c.name}">${c.name}</option>`).join("");
-    document.getElementById("purProd").innerHTML=state.products.map(p=>`<option value="${p.id}">${p.name} (${p.stock})</option>`).join("");
-    document.getElementById("retProdSel").innerHTML=`<option value="">Optional</option>`+state.products.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
-    document.getElementById("productsTable").innerHTML=`<table><thead><tr><th>Name</th><th>Cat</th><th>Open</th><th>Stock</th><th>Price</th><th>Actions</th></tr></thead><tbody>${
-      state.products.map(p=>`<tr><td>${p.name}</td><td>${p.category||"-"}</td><td>${p.opening_stock}</td><td class="${p.stock<=p.low_stock_alert?'alert-low':''}">${p.stock}</td><td>${cur()}${p.sale_price||p.price}</td>
-      <td><button class="btn btn-sm" onclick="editProduct('${p.id}')">Edit</button> <button class="btn btn-sm btn-danger" onclick="delRow('products','${p.id}')">Del</button></td></tr>`).join("")
-    }</tbody></table>`;
-  }
-  function editProduct(id){const p=state.products.find(x=>x.id===id);if(!p)return;pEditId.value=p.id;pName.value=p.name;pSku.value=p.sku||"";pCat.value=p.category||"";pPrice.value=p.price;pSale.value=p.sale_price||"";pCost.value=p.cost_price||0;pOpenStock.value=p.opening_stock||0;pStock.value=p.stock||0;pLow.value=p.low_stock_alert||5;pDesc.value=p.description||"";}
-  function resetProductForm(){pEditId.value="";pName.value="";pSku.value="";pPrice.value="";pSale.value="";pDesc.value="";pImg.value="";}
-  async function saveProduct(){
-    const name=pName.value.trim(),price=Number(pPrice.value||0);if(!name||!price)return;
-    const existing=state.products.find(x=>x.id===pEditId.value);
-    const file=pImg.files[0];
-    const image_url=file?await uploadAsset(file,"products"):(existing?.image_url||null);
-    const payload={name,sku:pSku.value.trim()||null,category:pCat.value||null,price,sale_price:pSale.value?Number(pSale.value):null,cost_price:Number(pCost.value||0),opening_stock:Number(pOpenStock.value||0),stock:Number(pStock.value||0),low_stock_alert:Number(pLow.value||5),description:pDesc.value.trim(),image_url};
-    const res=pEditId.value?await sb.from("products").update(payload).eq("id",pEditId.value):await sb.from("products").insert([payload]);
-    pMsg.textContent=res.error?res.error.message:"Saved!";if(!res.error){resetProductForm();loadAll();}
-  }
+async function loadDashboard(){
+  const [{ data:p }, { data:o }] = await Promise.all([sb.from('products').select('*'), sb.from('orders').select('*')]);
+  prods=p||[]; orders=o||[];
+  const sales = orders.reduce((s,x)=>s+Number(x.total_amount||0),0);
+  const due = orders.reduce((s,x)=>s+Number(x.due_amount||0),0);
+  const val = prods.reduce((s,x)=>s+Number(x.cost_price||x.price||0)*Number(x.stock||0),0);
+  kpiBox.innerHTML = `<div class="kpi"><div>Net Sales</div><strong>${sales.toFixed(2)}</strong></div><div class="kpi"><div>Total Due</div><strong>${due.toFixed(2)}</strong></div><div class="kpi"><div>Stock Cost Value</div><strong>${val.toFixed(2)}</strong></div><div class="kpi"><div>Orders</div><strong>${orders.length}</strong></div>`;
+  const low = prods.filter(x=>x.stock<=x.low_stock_threshold);
+  lowStockBox.innerHTML = low.length ? `<strong>Low Stock Alert:</strong> ${low.map(x=>`${x.name} (${x.stock})`).join(', ')}` : 'All inventory levels are healthy.';
+}
 
-  function renderCategories(){catTable.innerHTML=`<table><thead><tr><th>Name</th><th>Order</th><th>Action</th></tr></thead><tbody>${state.categories.map(c=>`<tr><td>${c.name}</td><td>${c.sort_order}</td><td><button class="btn btn-sm btn-danger" onclick="delRow('categories','${c.id}')">Del</button></td></tr>`).join("")}</tbody></table>`;}
-  async function addCategory(){const name=catName.value.trim();if(!name)return;const file=catImg.files[0];const image_url=file?await uploadAsset(file,"categories"):null;await sb.from("categories").insert([{name,sort_order:Number(catOrder.value||0),image_url}]);catName.value="";loadAll();}
+async function loadProducts(){
+  const { data } = await sb.from('products').select('*').order('created_at',{ascending:false}); prods=data||[];
+  prodRows.innerHTML = prods.map(p=>`<tr><td>${p.name}</td><td>${p.category}</td><td>${p.cost_price||0}</td><td>${p.discount_price??p.price}</td><td>${p.stock}</td><td><button class="sec" onclick="editProd('${p.id}')">Edit</button> <button class="danger" onclick="delProd('${p.id}')">Del</button></td></tr>`).join('');
+}
+function editProd(id){ const p=prods.find(x=>x.id===id); if(!p)return; prodId.value=p.id; prodName.value=p.name; prodCategory.value=p.category; prodSku.value=p.sku||''; prodCost.value=p.cost_price||0; prodPrice.value=p.price; prodDiscount.value=p.discount_price||''; prodStock.value=p.stock; prodImgUrl.value=p.image_url||''; prodDesc.value=p.description||''; }
+function resetProd(){ prodId.value=prodName.value=prodCategory.value=prodSku.value=prodCost.value=prodPrice.value=prodDiscount.value=prodStock.value=prodImgUrl.value=prodDesc.value=''; prodPrev.style.display='none'; }
+async function saveProduct(){
+  const payload = { name:prodName.value.trim(), category:prodCategory.value.trim()||'General', sku:prodSku.value.trim(), cost_price:Number(prodCost.value||0), price:Number(prodPrice.value||0), discount_price:prodDiscount.value?Number(prodDiscount.value):null, stock:parseInt(prodStock.value||0,10), image_url:prodImgUrl.value.trim(), description:prodDesc.value.trim() };
+  const res = prodId.value ? await sb.from('products').update(payload).eq('id',prodId.value).select().single() : await sb.from('products').insert(payload).select().single();
+  if (res.error) return alert(res.error.message);
+  await audit(prodId.value?'UPDATE':'INSERT','products',res.data.id,{name:payload.name});
+  resetProd(); loadProducts();
+}
+async function delProd(id){ if(confirm('Delete?')){ await sb.from('products').delete().eq('id',id); await audit('DELETE','products',id); loadProducts(); } }
 
-  function renderSuppliersAndPurchases(){
-    purSup.innerHTML=`<option value="">None</option>`+state.suppliers.map(s=>`<option value="${s.id}">${s.name} (Due: ${cur()}${s.due_balance})</option>`).join("");
-    purchaseTable.innerHTML=`<table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Total</th><th>Due</th></tr></thead><tbody>${state.purchases.map(p=>`<tr><td>${p.purchase_date}</td><td>${p.product_name}</td><td>${p.quantity}</td><td>${cur()}${p.total_cost}</td><td>${cur()}${p.due_amount}</td></tr>`).join("")}</tbody></table>`;
-  }
-  async function addSupplier(){const name=supName.value.trim();if(!name)return;const due=Number(supDue.value||0);await sb.from("suppliers").insert([{name,phone:supPhone.value.trim(),address:supAddr.value.trim(),opening_balance:due,due_balance:due}]);loadAll();}
-  async function addPurchase(){const prod=state.products.find(x=>x.id===purProd.value),qty=Number(purQty.value||1),cost=Number(purCost.value||0),total=qty*cost,paid=Number(purPaid.value||0);await sb.from("purchases").insert([{purchase_no:"PUR-"+Date.now().toString().slice(-6),supplier_id:purSup.value||null,product_id:prod?.id||null,product_name:prod?.name||"Item",quantity:qty,unit_cost:cost,total_cost:total,paid_amount:paid,due_amount:Math.max(0,total-paid),payment_method:purMethod.value}]);loadAll();}
+async function loadPurchasesTab(){
+  const [{ data:s }, { data:p }, { data:pur }] = await Promise.all([sb.from('suppliers').select('*'), sb.from('products').select('id,name'), sb.from('purchases').select('*').order('purchase_date',{ascending:false})]);
+  purSupplier.innerHTML = '<option value="">Supplier</option>' + (s||[]).map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+  purProduct.innerHTML = (p||[]).map(x=>`<option value="${x.id}">${x.name}</option>`).join('');
+  purRows.innerHTML = (pur||[]).map(x=>`<tr><td>${x.purchase_date}</td><td>${x.invoice_no}</td><td>${Number(x.total_cost).toFixed(2)}</td><td>${Number(x.paid_amount).toFixed(2)}</td></tr>`).join('');
+}
+async function saveSupplier(){
+  const { error } = await sb.from('suppliers').insert({ name:supName.value.trim(), phone:supPhone.value.trim() });
+  if (error) return alert(error.message); supName.value=supPhone.value=''; loadPurchasesTab();
+}
+async function savePurchase(){
+  const qty = parseInt(purQty.value||0,10), cost = Number(purCost.value||0), total = qty*cost;
+  if (!qty || cost<=0) return alert('Qty ও Cost দিন');
+  const { data:pur, error } = await sb.from('purchases').insert({ invoice_no:'PUR-'+Date.now().toString().slice(-6), supplier_id:purSupplier.value||null, total_cost:total, paid_amount:Number(purPaid.value||0) }).select().single();
+  if (error) return alert(error.message);
+  const { error:iErr } = await sb.from('purchase_items').insert({ purchase_id:pur.id, product_id:purProduct.value, qty, unit_cost:cost });
+  if (iErr) return alert(iErr.message);
+  await sb.rpc('capture_stock_snapshot', { p_date:new Date().toISOString().slice(0,10) });
+  await audit('PURCHASE','purchases',pur.id,{total});
+  purQty.value=purCost.value=''; loadPurchasesTab();
+}
 
-  function renderOrders(){
-    const dueOrders=state.orders.filter(o=>Number(o.due_amount||0)>0);
-    dueOrderSel.innerHTML=`<option value="">Select Due Invoice</option>`+dueOrders.map(o=>`<option value="${o.id}">${o.invoice_no} — ${o.customer_name} (Due: ${cur()}${o.due_amount})</option>`).join("");
-    retOrderSel.innerHTML=`<option value="">Optional</option>`+state.orders.map(o=>`<option value="${o.id}">${o.invoice_no} — ${o.customer_name}</option>`).join("");
-    ordersTable.innerHTML=`<table><thead><tr><th>Invoice</th><th>Customer</th><th>Net</th><th>Due</th><th>Status</th><th>Invoice</th></tr></thead><tbody>${
-      state.orders.map(o=>`<tr><td>${o.invoice_no}</td><td>${o.customer_name}</td><td>${cur()}${Number(o.net_amount||o.total_amount||0).toFixed(0)}</td><td>${cur()}${Number(o.due_amount||0).toFixed(0)}</td>
-      <td><select onchange="updOrderStatus('${o.id}',this.value)">${["Pending","Confirmed","Shipped","Delivered","Cancelled","Returned"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td>
-      <td><button class="btn btn-sm btn-gold" onclick="openInvoice('${o.id}')">Print/PDF</button></td></tr>`).join("")
-    }</tbody></table>`;
-  }
-  async function updOrderStatus(id,status){await sb.from("orders").update({status}).eq("id",id);loadAll();}
+async function loadOrders(){
+  const { data } = await sb.from('orders').select('*').order('created_at',{ascending:false}); orders=data||[];
+  orderRows.innerHTML = orders.map(o=>`<tr><td>${o.invoice_no}</td><td>${o.customer_name}</td><td>${Number(o.total_amount).toFixed(2)}</td><td>${Number(o.paid_amount).toFixed(2)}</td><td>${Number(o.due_amount).toFixed(2)}</td><td><span class="pill ${o.payment_status}">${o.payment_status}</span></td><td>${o.due_amount>0?`<button onclick="collectDue('${o.id}','${o.customer_name}',${o.due_amount})">Collect Due</button>`:''} <button class="sec" onclick="returnOrder('${o.id}')">Return</button></td></tr>`).join('');
+}
+async function collectDue(orderId, name, due){
+  const method = prompt('Payment method (cash/atm/bkash):','cash') || 'cash';
+  const amt = parseFloat(prompt(`Due: ${due}. জমা কত?`, due));
+  if (!amt || amt<=0) return;
+  const { error } = await sb.from('due_collections').insert({ order_id:orderId, customer_name:name, amount:amt, payment_method:method });
+  if (error) return alert(error.message);
+  await audit('DUE_COLLECT','due_collections',orderId,{amt,method}); loadOrders();
+}
+async function returnOrder(orderId){
+  const o = orders.find(x=>x.id===orderId); const first = o?.items?.[0]; if(!first) return alert('No item');
+  const qty = parseInt(prompt(`Return qty for ${first.name} (max ${first.qty}):`, '1'), 10);
+  if (!qty || qty<=0) return;
+  const { error } = await sb.from('returns').insert({ order_id:orderId, product_id:first.id, qty, refund_amount:qty*Number(first.price||0), reason:'Admin return' });
+  if (error) return alert(error.message);
+  await audit('RETURN','returns',orderId,{qty}); loadOrders();
+}
 
-  function openInvoice(id){
-    const o=state.orders.find(x=>x.id===id);if(!o)return;const s=state.settings;
-    invLogo.src=s.logo_url||"";invShopName.textContent=s.shop_name||"Ayesha Fashion Beauty Shop";invShopAddr.textContent=`${s.shop_address||""} | ${s.shop_phone||""}`;
-    invNo.textContent=`Invoice #: ${o.invoice_no}`;invDate.textContent=`Date: ${o.invoice_date}`;
-    invCust.textContent=o.customer_name;invPhoneAddr.textContent=`${o.customer_phone} — ${o.customer_address||""}`;
-    invPayStatus.textContent=Number(o.due_amount)<=0?"PAID":"DUE";invPayMethod.textContent=o.payment_method;
-    const items=Array.isArray(o.items)?o.items:[];
-    invItems.innerHTML=items.map((it,idx)=>`<tr><td>${idx+1}</td><td>${it.name}</td><td>${it.qty}</td><td>${cur()}${Number(it.price).toFixed(0)}</td><td>${cur()}${Number(it.price*it.qty).toFixed(0)}</td></tr>`).join("");
-    invSub.textContent=cur()+Number(o.subtotal||0).toFixed(0);invDisc.textContent=cur()+Number(o.discount||0).toFixed(0);
-    invVat.textContent=cur()+Number(o.vat_amount||0).toFixed(0);invDel.textContent=cur()+Number(o.delivery_charge||0).toFixed(0);
-    invGross.textContent=cur()+Number(o.gross_total||o.total_amount||0).toFixed(0);invNet.textContent=cur()+Number(o.net_amount||o.total_amount||0).toFixed(0);
-    invPaid.textContent=cur()+Number(o.paid_amount||0).toFixed(0);invDue.textContent=cur()+Number(o.due_amount||0).toFixed(0);
-    invThanks.textContent=s.thank_you_note||"Thank you for shopping with us.";invMgrName.textContent=s.manager_name||"Manager Signature";
-    if(s.signature_url){invSigImg.src=s.signature_url;invSigImg.style.display="block";}else invSigImg.style.display="none";
-    invoiceModal.classList.add("open");
-  }
-  function closeInvoice(){invoiceModal.classList.remove("open");}
+async function loadExpenses(){ const { data } = await sb.from('expenses').select('*').order('created_at',{ascending:false}); expRows.innerHTML=(data||[]).map(e=>`<tr><td>${e.expense_date}</td><td>${e.title}</td><td>${e.payment_method}</td><td>${Number(e.amount).toFixed(2)}</td></tr>`).join(''); }
+async function addExpense(){ const { error } = await sb.from('expenses').insert({ title:expTitle.value.trim(), amount:Number(expAmount.value||0), payment_method:expMethod.value }); if(error)return alert(error.message); expTitle.value=expAmount.value=''; loadExpenses(); }
 
-  async function collectDue(){const ord=state.orders.find(x=>x.id===dueOrderSel.value),amt=Number(dueAmt.value||0);if(!ord||!amt)return;await sb.from("due_collections").insert([{order_id:ord.id,invoice_no:ord.invoice_no,customer_name:ord.customer_name,customer_phone:ord.customer_phone,amount:amt,payment_method:dueMethod.value,reference_no:dueRef.value.trim()||null}]);dueAmt.value="";loadAll();}
-  function renderDues(){dueTable.innerHTML=`<table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>Amount</th><th>Method</th></tr></thead><tbody>${state.dues.map(d=>`<tr><td>${d.collected_date}</td><td>${d.invoice_no||"-"}</td><td>${d.customer_name}</td><td>${cur()}${d.amount}</td><td>${d.payment_method}</td></tr>`).join("")}</tbody></table>`;}
-  async function addReturn(){const ord=state.orders.find(x=>x.id===retOrderSel.value),prod=state.products.find(x=>x.id===retProdSel.value);await sb.from("returns").insert([{order_id:ord?.id||null,invoice_no:ord?.invoice_no||null,product_id:prod?.id||null,product_name:prod?.name||"Returned Item",quantity:Number(retQty.value||1),refund_amount:Number(retAmt.value||0),refund_method:retMethod.value,reason:retReason.value.trim()}]);loadAll();}
-  function renderReturns(){returnTable.innerHTML=`<table><thead><tr><th>Date</th><th>Invoice</th><th>Item</th><th>Qty</th><th>Refund</th></tr></thead><tbody>${state.returns.map(r=>`<tr><td>${r.return_date}</td><td>${r.invoice_no||"-"}</td><td>${r.product_name}</td><td>${r.quantity}</td><td>${cur()}${r.refund_amount}</td></tr>`).join("")}</tbody></table>`;}
-  async function addCash(){if(!clTitle.value.trim()||!Number(clAmount.value))return;await sb.from("cash_logs").insert([{log_type:clType.value,title:clTitle.value.trim(),amount:Number(clAmount.value),payment_method:clMethod.value}]);clTitle.value="";clAmount.value="";loadAll();}
-  function renderCash(){cashTable.innerHTML=`<table><thead><tr><th>Date</th><th>Type</th><th>Title</th><th>Amount</th><th>Method</th><th>Del</th></tr></thead><tbody>${state.cash.map(c=>`<tr><td>${c.log_date}</td><td>${c.log_type}</td><td>${c.title}</td><td>${cur()}${c.amount}</td><td>${c.payment_method}</td><td><button class="btn btn-sm btn-danger" onclick="delRow('cash_logs','${c.id}')">Del</button></td></tr>`).join("")}</tbody></table>`;}
+async function loadCoupons(){ const { data } = await sb.from('coupons').select('*').order('created_at',{ascending:false}); cpRows.innerHTML=(data||[]).map(c=>`<tr><td>${c.code}</td><td>${c.discount_type}</td><td>${c.discount_value}</td><td>${c.used_count}/${c.usage_limit||'∞'}</td><td><button class="danger" onclick="delCoupon('${c.id}')">Del</button></td></tr>`).join(''); }
+async function addCoupon(){ const { error } = await sb.from('coupons').insert({ code:cpCode.value.trim().toUpperCase(), discount_type:cpType.value, discount_value:Number(cpVal.value||0), min_order:Number(cpMin.value||0), usage_limit:cpLimit.value?parseInt(cpLimit.value,10):null }); if(error)return alert(error.message); cpCode.value=cpVal.value=''; loadCoupons(); }
+async function delCoupon(id){ await sb.from('coupons').delete().eq('id',id); loadCoupons(); }
 
-  async function runDayClosing(){const{data,error}=await sb.rpc("generate_day_closing_summary",{p_date:closeDate.value});if(error)return alert(error.message);renderCloseCards(data);loadAll();}
-  function renderCloseCards(d){if(!d)return;closeSummaryCards.innerHTML=`<div class="kpi"><small>ATM Card</small><strong>${cur()}${Number(d.card_total||0).toFixed(0)}</strong></div><div class="kpi em"><small>Cash</small><strong>${cur()}${Number(d.cash_total||0).toFixed(0)}</strong></div><div class="kpi pl"><small>Online</small><strong>${cur()}${Number(d.online_total||0).toFixed(0)}</strong></div><div class="kpi rs"><small>Due</small><strong>${cur()}${Number(d.due_total||0).toFixed(0)}</strong></div><div class="kpi"><small>Return</small><strong>${cur()}${Number(d.return_total||0).toFixed(0)}</strong></div><div class="kpi"><small>Discount</small><strong>${cur()}${Number(d.discount_total||0).toFixed(0)}</strong></div><div class="kpi"><small>VAT</small><strong>${cur()}${Number(d.vat_total||0).toFixed(0)}</strong></div><div class="kpi"><small>Units Sold</small><strong>${d.units_sold||0}</strong></div><div class="kpi em"><small>Total Sales</small><strong>${cur()}${Number(d.net_sales||0).toFixed(0)}</strong></div>`;}
-  function renderClosings(){if(state.closings[0])renderCloseCards(state.closings[0]);closingTable.innerHTML=`<table><thead><tr><th>Date</th><th>Cash</th><th>Card</th><th>Online</th><th>Due</th><th>Return</th><th>VAT</th><th>Units</th><th>Net Sales</th></tr></thead><tbody>${state.closings.map(c=>`<tr><td>${c.close_date}</td><td>${cur()}${c.cash_total}</td><td>${cur()}${c.card_total}</td><td>${cur()}${c.online_total}</td><td>${cur()}${c.due_total}</td><td>${cur()}${c.return_total}</td><td>${cur()}${c.vat_total}</td><td>${c.units_sold}</td><td>${cur()}${c.net_sales}</td></tr>`).join("")}</tbody></table>`;}
-  function renderReportTable(){const rows=state[repType.value]||[];reportTable.innerHTML=`<table><thead><tr><th>Period</th><th>Orders</th><th>Units</th><th>Discount</th><th>VAT</th><th>Due</th><th>Net Sales</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.period_start}</td><td>${r.orders_count}</td><td>${r.units_sold}</td><td>${cur()}${r.discount_total}</td><td>${cur()}${r.vat_total}</td><td>${cur()}${r.due_total}</td><td>${cur()}${r.net_sales}</td></tr>`).join("")}</tbody></table>`;}
+async function loadBannersAdmin(){ const { data } = await sb.from('banners').select('*').order('sort_order'); banRows.innerHTML=(data||[]).map(b=>`<tr><td>${b.title}</td><td>${b.is_active?'Active':'Hidden'}</td><td><button class="sec" onclick="toggleBan('${b.id}',${!b.is_active})">${b.is_active?'Hide':'Show'}</button> <button class="danger" onclick="delBan('${b.id}')">Del</button></td></tr>`).join(''); }
+function resetBan(){ banId.value=banTitle.value=banBadge.value=banImgUrl.value=banSub.value=banLink.value=''; banPrev.style.display='none'; }
+async function saveBanner(){ const payload={ title:banTitle.value.trim(), badge_text:banBadge.value.trim()||'OFFER', image_url:banImgUrl.value.trim(), subtitle:banSub.value.trim(), link_url:banLink.value.trim() }; const res=banId.value?await sb.from('banners').update(payload).eq('id',banId.value):await sb.from('banners').insert(payload); if(res.error)return alert(res.error.message); resetBan(); loadBannersAdmin(); }
+async function toggleBan(id,v){ await sb.from('banners').update({is_active:v}).eq('id',id); loadBannersAdmin(); }
+async function delBan(id){ await sb.from('banners').delete().eq('id',id); loadBannersAdmin(); }
 
-  function fillSettingsForm(){const s=state.settings;sName.value=s.shop_name||"Ayesha Fashion Beauty Shop";sPhone.value=s.shop_phone||"";sMgr.value=s.manager_name||"";sVat.value=s.vat_percent??0;sBkash.value=s.bkash_number||"";sNagad.value=s.nagad_number||"";sIn.value=s.delivery_inside??60;sOut.value=s.delivery_outside??120;sAddr.value=s.shop_address||"";sThanks.value=s.thank_you_note||"";}
-  async function saveSettings(){
-    const s=state.settings,lf=sLogoFile.files[0],bf=sBannerFile.files[0],sf=sSigFile.files[0];
-    const payload={id:1,shop_name:sName.value.trim(),shop_phone:sPhone.value.trim(),manager_name:sMgr.value.trim(),vat_percent:Number(sVat.value||0),bkash_number:sBkash.value.trim(),nagad_number:sNagad.value.trim(),delivery_inside:Number(sIn.value||60),delivery_outside:Number(sOut.value||120),shop_address:sAddr.value.trim(),thank_you_note:sThanks.value.trim(),logo_url:lf?await uploadAsset(lf,"branding"):(s.logo_url||null),hero_banner_url:bf?await uploadAsset(bf,"branding"):(s.hero_banner_url||null),signature_url:sf?await uploadAsset(sf,"branding"):(s.signature_url||null)};
-    const{error}=await sb.from("settings").upsert([payload]);sMsg.textContent=error?error.message:"Saved!";if(!error)loadAll();
-  }
-  async function delRow(table,id){if(!confirm("Delete this record?"))return;await sb.from(table).delete().eq("id",id);loadAll();}
-  checkAuth();
+async function loadReviewsAdmin(){ const { data } = await sb.from('product_reviews').select('*').order('created_at',{ascending:false}); revRows.innerHTML=(data||[]).map(r=>`<tr><td>${r.customer_name}</td><td>${r.rating}★</td><td>${r.comment}</td><td>${r.is_approved?'Yes':'No'}</td><td><button class="sec" onclick="toggleRev('${r.id}',${!r.is_approved})">Toggle</button> <button class="danger" onclick="delRev('${r.id}')">Del</button></td></tr>`).join(''); }
+async function toggleRev(id,v){ await sb.from('product_reviews').update({is_approved:v}).eq('id',id); loadReviewsAdmin(); }
+async function delRev(id){ await sb.from('product_reviews').delete().eq('id',id); loadReviewsAdmin(); }
+
+async function captureSnapshot(){ await sb.rpc('capture_stock_snapshot',{ p_date:new Date().toISOString().slice(0,10) }); loadErpReports(); }
+async function loadErpReports(){
+  const period = repPeriod.value;
+  const [{ data:p }, { data:snaps }, { data:o }, { data:pur }, { data:exp }, { data:ret }] = await Promise.all([
+    sb.from('products').select('stock,price,discount_price,cost_price').eq('is_active',true),
+    sb.from('stock_snapshots').select('*').order('snapshot_date',{ascending:false}).limit(60),
+    sb.from('orders').select('total_amount,created_at'), sb.from('purchases').select('total_cost,purchase_date'),
+    sb.from('expenses').select('amount,expense_date'), sb.from('returns').select('refund_amount,return_date')
+  ]);
+  const curCost = (p||[]).reduce((s,x)=>s+Number(x.stock||0)*Number(x.cost_price||x.discount_price||x.price||0),0);
+  const curRetail = (p||[]).reduce((s,x)=>s+Number(x.stock||0)*Number(x.discount_price||x.price||0),0);
+  const openVal = snaps?.[0] ? Number(snaps[0].opening_cost_value) : curCost;
+  stockValueCards.innerHTML = `<div class="kpi"><div>Opening Stock</div><strong>${openVal.toFixed(2)}</strong></div><div class="kpi"><div>Current Cost</div><strong>${curCost.toFixed(2)}</strong></div><div class="kpi"><div>Current Retail</div><strong>${curRetail.toFixed(2)}</strong></div>`;
+  const map={};
+  const key=(dStr)=>{ const d=new Date(dStr); if(period==='year')return String(d.getUTCFullYear()); if(period==='month')return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`; const day=d.getUTCDay(); return new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-day+(day===0?-6:1))).toISOString().slice(0,10); };
+  const get=(k)=>(map[k]||={orders:0,sales:0,pur:0,exp:0,ret:0});
+  (o||[]).forEach(x=>{const b=get(key(x.created_at));b.sales+=Number(x.total_amount||0);b.orders++;});
+  (pur||[]).forEach(x=>{get(key(x.purchase_date)).pur+=Number(x.total_cost||0);});
+  (exp||[]).forEach(x=>{get(key(x.expense_date)).exp+=Number(x.amount||0);});
+  (ret||[]).forEach(x=>{get(key(x.return_date)).ret+=Number(x.refund_amount||0);});
+  const keys=Object.keys(map).sort().reverse();
+  const tot=keys.reduce((a,k)=>{const b=map[k];a.sales+=b.sales;a.pur+=b.pur;a.exp+=b.exp;a.ret+=b.ret;return a;},{sales:0,pur:0,exp:0,ret:0});
+  periodSummaryText.innerHTML = `Sales: <strong>${tot.sales.toFixed(2)}</strong> | Purchases: <strong>${tot.pur.toFixed(2)}</strong> | Expenses: <strong>${tot.exp.toFixed(2)}</strong> | Returns: <strong>${tot.ret.toFixed(2)}</strong> | Net: <strong>${(tot.sales-tot.exp-tot.ret).toFixed(2)}</strong>`;
+  periodReportRows.innerHTML = keys.map(k=>{const b=map[k];const net=b.sales-b.exp-b.ret;return `<tr><td>${k}</td><td>${b.orders}</td><td>${b.sales.toFixed(2)}</td><td>${b.pur.toFixed(2)}</td><td>${b.exp.toFixed(2)}</td><td>${b.ret.toFixed(2)}</td><td><strong>${net.toFixed(2)}</strong></td></tr>`;}).join('');
+}
+
+async function saveChannel(){ const { error } = await sb.from('payment_channels').insert({ country_code:selCountry.value, channel_key:chKey.value.trim().toLowerCase().replace(/\s+/g,'_'), label_en:chLabel.value.trim(), category:chCat.value, sort_order:channels.length+1 }); if(error)return alert(error.message); chKey.value=chLabel.value=''; loadChannelsAndExpected(); }
+async function toggleCh(id,v){ await sb.from('payment_channels').update({is_active:v}).eq('id',id); loadChannelsAndExpected(); }
+async function loadChannelsAndExpected(){
+  const country=selCountry.value, today=new Date().toISOString().slice(0,10);
+  const [{ data:ch }, { data:last }, { data:exp }, { data:dc }, { data:ord }] = await Promise.all([
+    sb.from('payment_channels').select('*').eq('country_code',country).order('sort_order'),
+    sb.from('day_closings').select('closing_cash').order('closing_date',{ascending:false}).limit(1).maybeSingle(),
+    sb.from('expenses').select('amount').eq('expense_date',today),
+    sb.from('due_collections').select('amount,payment_method').gte('collected_at',today+'T00:00:00'),
+    sb.from('orders').select('payment_method,paid_amount').eq('country_code',country).gte('created_at',today+'T00:00:00')
+  ]);
+  channels=ch||[]; openingCash=Number(last?.closing_cash||0);
+  cashOutToday=(exp||[]).reduce((s,x)=>s+Number(x.amount||0),0);
+  dueCollectedToday=(dc||[]).reduce((s,x)=>s+Number(x.amount||0),0);
+  expectedMap={}; totalSalesToday=0;
+  (ord||[]).forEach(o=>{const k=(o.payment_method||'cash').toLowerCase();expectedMap[k]=(expectedMap[k]||0)+Number(o.paid_amount||0);totalSalesToday+=Number(o.paid_amount||0);});
+  (dc||[]).forEach(d=>{const k=(d.payment_method||'cash').toLowerCase();expectedMap[k]=(expectedMap[k]||0)+Number(d.amount||0);});
+  chList.innerHTML = channels.map(c=>`<div style="display:flex;justify-content:space-between;padding:5px 0"><span>${c.label_en} (${c.channel_key})</span><button class="sec" onclick="toggleCh('${c.id}',${!c.is_active})">${c.is_active?'Disable':'Enable'}</button></div>`).join('');
+  channelCountInputs.innerHTML = channels.filter(c=>c.is_active).map(c=>`<label style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);padding:10px 12px;border-radius:10px;border:1px solid var(--border)"><span>${c.label_en} (Exp: ${(expectedMap[c.channel_key]||0).toFixed(2)})</span><input type="number" step="0.01" data-key="${c.channel_key}" value="0.00" oninput="recalcClosing()" style="width:110px" /></label>`).join('');
+  recalcClosing();
+}
+function recalcClosing(){
+  const cnt={}; document.querySelectorAll('#channelCountInputs input[data-key]').forEach(i=>cnt[i.dataset.key]=parseFloat(i.value||0)||0);
+  const expectedCash = openingCash + (expectedMap.cash||0) - cashOutToday;
+  const diff = (cnt.cash||0) - expectedCash;
+  closingSummary.innerHTML = `Opening: <strong>${openingCash.toFixed(2)}</strong> | Cash-Out: <strong>${cashOutToday.toFixed(2)}</strong> | Expected Cash: <strong>${expectedCash.toFixed(2)}</strong> | Diff: <strong>${(diff>=0?'+':'')+diff.toFixed(2)}</strong>`;
+  return { cnt, expectedCash, diff };
+}
+async function closeRegister(){
+  const { cnt, expectedCash, diff } = recalcClosing();
+  const zNo='Z-'+Date.now().toString().slice(-6), country=selCountry.value, today=new Date().toISOString().slice(0,10);
+  const { data:sess, error } = await sb.from('register_sessions').insert({ country_code:country, status:'CLOSED', closed_at:new Date().toISOString(), opening_balance:openingCash, total_sales:totalSalesToday, cash_out:cashOutToday, due_collected:dueCollectedToday, expected_cash:expectedCash, counted_cash:cnt.cash||0, difference:diff, expected_breakdown:expectedMap, counted_breakdown:cnt, z_report_no:zNo }).select().single();
+  if (error) return alert(error.message);
+  await sb.from('day_closings').upsert({ closing_date:today, country_code:country, session_id:sess.id, closing_cash:cnt.cash||0, z_report_no:zNo }, { onConflict:'closing_date' });
+  await sb.rpc('capture_stock_snapshot', { p_date:today });
+  await audit('CLOSE_REGISTER','register_sessions',sess.id,{zNo,diff});
+  zReportBox.style.display='block';
+  zReportBox.innerHTML = `<strong>Z-Report: ${zNo}</strong><br>Opening: ${openingCash.toFixed(2)} | Expected: ${expectedCash.toFixed(2)} | Counted: ${(cnt.cash||0).toFixed(2)} | Diff: ${(diff>=0?'+':'')+diff.toFixed(2)}<br><button class="sec" style="margin-top:10px" onclick="window.print()">Print Z-Report</button>`;
+}
+
+async function loadSettings(){ const { data } = await sb.from('site_settings').select('*').eq('id',1).single(); if(!data)return; stName.value=data.shop_name; stCurrency.value=data.currency; stVat.value=data.vat_percent; stDelivery.value=data.delivery_fee; }
+async function saveSettings(){ const { error } = await sb.from('site_settings').update({ shop_name:stName.value, currency:stCurrency.value, vat_percent:Number(stVat.value||0), delivery_fee:Number(stDelivery.value||0), updated_at:new Date().toISOString() }).eq('id',1); if(error)return alert(error.message); alert('Saved'); }
+
+sb.auth.getSession().then(({ data })=>{ if(data.session) checkAdminGuard(data.session.user.id); });
 </script>
 </body>
 </html>
